@@ -84,60 +84,79 @@ tempo de casa curto.
 
 ## Passo 5 · Threshold com economia
 
+> **Revisto em 12/12/2026 com a trilha de Negócios.** A primeira versão contava uma oferta (1 mês grátis ou 30% por 3
+> meses) em todo contato do Caminho B e chegava aos cortes de 0,45 (esporádicos) e 0,55 (geral). Agora **o Caminho B
+> não leva oferta**: na campanha de agosto, o cupom não mudou a saída do esporádico (−0,2 pp, sem significância), e o
+> briefing de GenAI proíbe desconto. As ofertas ficam só no CS do Caminho A.
+
+| Persona | Canal no Caminho B | Custo de um FP |
+| :-- | :-- | --: |
+| Esporádico com renovação à vista | WhatsApp sem oferta | R$ 0,40 |
+| Novato recém-chegado | push de desafio (o único efeito medido nele: −7,2 pp) | R$ 0,00 |
+| Ativo regular | push e e-mail | R$ 0,01 |
+| Pagante parado | nenhum ("não acordar") | — |
+
 - **Custo de um FN:** valor potencial mediano (margem de 12 meses + CAC de R$ 118) = **R$ 474,64**.
-- **Custo de um FP:** WhatsApp (R$ 0,40) mais a oferta do CS dada a quem ficaria (R$ 25 no anual, R$ 35,91 no mensal).
 - **Tetos:** WhatsApp 1.500, CS 300 e CRM R$ 40 mil por mês. O Caminho A vem antes: 292 atendimentos de CS por mês
   (de 300), a R$ 13,5 mil.
 
-A tabela completa (0,20 a 0,80) está em `saidas/modelo/thresholds.csv`. O custo total é mínimo por volta de 0,25 a
-0,35, mas nessa faixa o volume da base de 30/09 estoura o orçamento. **Quem decide o corte geral é o teto.**
+A tabela completa (0,20 a 0,80) está em `saidas/modelo/thresholds.csv`; a curva, em `saidas/modelo/custo_threshold.png`.
 
-| Corte | Recorte | Precisão | Recall | FP | FN | Custo total | Contatos/mês em 30/09 |
-| --: | :-- | --: | --: | --: | --: | --: | --: |
-| **0,55** | Geral | 19,5% | 36,5% | 1.056 | 446 | R$ 249 mil | 620 |
-| **0,45** | Esporádicos | 23,2% | 93,4% | 328 | 7 | R$ 14 mil | 159 |
+**Uma escolha, não uma lista.** Sem a oferta, o corte de **menor custo** cai para o piso: 0,25 nos esporádicos (recall
+de 100%, precisão de 18,8%) e 0,20 em novatos e ativos (precisão de 10,6%, igual à média). Com o contato quase de
+graça, a conta manda falar com quase todos. **Não adotamos esse corte**, porque o custo de um falso positivo não é só o
+do canal: há o cansaço com mensagens, o opt-out, a minimização de dados da LGPD e o risco de "acordar" quem ficaria. A
+decisão, tomada com a trilha de Negócios, segue duas regras:
 
-Com os dois cortes juntos, o mês fica em CS 292 de 300, WhatsApp 660 de 1.500 e **R$ 37,1 mil de R$ 40 mil**.
+| Recorte | Regra | Corte | Precisão | Recall | FP | FN | Contatos por mês em 30/09 |
+| :-- | :-- | --: | --: | --: | --: | --: | --: |
+| **Esporádicos** (WhatsApp) | maior recall com precisão de pelo menos 20% | **0,40** | 21,1% | 95,3% | 377 | 5 | 176 WhatsApps |
+| Novatos e Ativos (push e e-mail) | 0,55: não mandar push a quem o modelo não distingue | **0,55** | 16,9% | 26,5% | 744 | 418 | 501 pushes |
+
+O mês fica em CS 292 de 300, WhatsApp 176 de 1.500, Caminho B a R$ 72,76 e **R$ 13,6 mil de R$ 40 mil** no total.
+O teto não aperta mais: o que limita a lista é a regra de precisão.
 
 > **Para o segmento Esporádico, acreditamos que o recall pesa mais porque** cada esporádico perdido leva o seu
-> valor potencial (R$ 475), enquanto um contato a mais custa R$ 0,40 de WhatsApp e, no pior caso, R$ 25 a R$ 36 de
-> oferta. Como o grupo responde por 38% das saídas, deixar um esporádico de fora custa muito mais que falar com um
-> que ficaria. **Queremos verificar** se o WhatsApp, com o relógio como segundo canal, reduz a saída dos esporádicos
-> com renovação ligada e score acima de 0,45 contra um grupo controle sorteado, já que push e e-mail não mudaram nada
-> nesse grupo na campanha de agosto.
+> valor potencial (R$ 475), enquanto um WhatsApp a mais custa R$ 0,40. Como o grupo responde por 38% das saídas,
+> deixar um esporádico de fora custa centenas de vezes mais que falar com um que ficaria. Por isso o corte é o de
+> maior recall que ainda mantém pelo menos 1 em cada 5 contatados entre os que sairiam. **Queremos verificar** se o
+> WhatsApp sem oferta, nas duas variantes do briefing (desafio de duas semanas e treino de retomada de 20 minutos),
+> faz o esporádico registrar um treino em 7 dias e reduz a saída em 60 dias, contra 20% de controle sorteado.
 
-No geral, o corte é mais alto: Ativos e Novatos saem pouco e respondem a push e desafio, que são grátis. Ali a
-precisão pesa mais.
+Nos Novatos e Ativos, a **precisão** pesa mais: o modelo quase não distingue quem sai, e push em excesso cansa.
 
 ## Passo 6 · A base de 30/09
 
-O M2 pontuou os 14.753 pagantes de 30/09. Os Pagantes parados ficam fora de qualquer contato.
+O M2 pontuou os 14.753 pagantes de 30/09. O gatilho do Caminho B é **score acima do corte da persona e renovação
+ligada**. Para quem acaba de cruzar a faixa de 8 a 10 dias sem treinar, o contato sai nesse momento; quem já passou
+dela entra na primeira rodada. Os Pagantes parados ficam fora de qualquer contato.
 
-| Persona | Pagantes | Podem sair até 29/11 | Caminho A | Elegíveis ao B | Acima do corte | Contatados |
+| Persona | Pagantes | Podem sair até 29/11 | Caminho A (CS) | Elegíveis ao B | Acima do corte | Contatados |
 | :-- | --: | --: | --: | --: | --: | --: |
-| Esporádico com renovação à vista | 2.630 | 903 | 425 | 478 | 318 | 743 |
+| Esporádico com renovação à vista | 2.630 | 903 | 425 | 478 | 352 | 777 |
 | Ativo regular | 9.262 | 5.257 | 125 | 5.132 | 472 | 597 |
 | Novato recém-chegado | 2.040 | 1.263 | 35 | 1.228 | 530 | 565 |
 | Pagante parado | 821 | 204 | 119 | 85 | 85 | **0** |
-| **Total** | 14.753 | 7.627 | 704 | 6.923 | 1.405 | 1.905 |
+| **Total** | 14.753 | 7.627 | 704 | 6.923 | 1.439 | 1.939 |
 
 ## Passo 7 · Três clientes reais
 
 | Caso | user_id | Score | Corte | Persona | Plano | Canal | Dias sem treino | Corte | Ação |
 | :-- | :-- | --: | --: | :-- | :-- | :-- | --: | :-- | :-- |
-| (a) | u_0055bddd | 0,800 | 0,45 | Esporádico com renovação à vista | anual | web_pix | 70 | dentro | Caminho B: WhatsApp + oferta |
-| (b) | u_0597e6f3 | 0,550 | 0,55 | Novato recém-chegado | mensal | app_store | 3 | fora, por menos de 0,001 | push e e-mail de rotina: ficou de fora porque o Conselho aceitou esse risco |
-| (c) | u_b4613e1b | 0,775 | 0,55 | Pagante parado | anual | web_pix | 85 | acima | nenhum contato: "não acordar" |
+| (a) | u_0055bddd | 0,80 | 0,40 | Esporádico com renovação à vista | anual | web_pix | 70 | dentro | Caminho B: WhatsApp sem oferta |
+| (b) | u_b083cd64 | 0,38 | 0,40 | Esporádico com renovação à vista | mensal | app_store | 6 | fora | sem contato do Caminho B: ficou de fora porque o Conselho aceitou esse risco |
+| (c) | u_b4613e1b | 0,78 | 0,55 | Pagante parado | anual | web_pix | 85 | acima | nenhum contato: "não acordar" |
 
 ## Limites
 
 - **O M2 separa pouco** (ROC-AUC de 0,68). Ele serve para ordenar uma lista curta dentro do teto, não para cravar
   quem sai.
-- **O custo do FN é um teto:** supõe que o contato reteria a pessoa. O efeito do WhatsApp e da oferta ainda
-  precisa ser medido com grupo controle.
+- **O custo do FN é um teto:** supõe que o contato reteria a pessoa. Com o contato quase de graça, isso empurra o
+  corte de menor custo para o piso; por isso o corte final segue a regra de precisão. O efeito do WhatsApp sem oferta
+  ainda precisa ser medido com grupo controle.
 - **Uma janela só** (31/07 → 60 dias), que contém a campanha de 10/08. A janela de 30/09 está fora do case.
-- **Novatos:** 530 ficam acima do corte, mas o modelo quase não os separa. Vale avaliar se o desafio por push, que
-  é grátis e funcionou na campanha, substitui o WhatsApp com oferta para eles.
+- **Novatos:** 530 ficam acima do corte de 0,55, mas o modelo quase não os separa (AUC de 0,54 no segmento). Eles
+  recebem push de desafio, que é grátis e funcionou na campanha.
 - **Relógio e canal de aquisição** vêm do cadastro, um retrato, não um histórico na data do corte.
 - **O score ordena o risco; não é a probabilidade de sair** (pesos de classe). A taxa real acima de cada corte está
   na tabela de thresholds.

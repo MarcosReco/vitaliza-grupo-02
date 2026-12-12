@@ -1,4 +1,4 @@
 user_id,caso,score_m2,corte_aplicado,persona,plano,canal,dias_sem_treino,acao,dentro do corte,leitura
-u_0055bddd,(a),0.7998,0.45,Esporádico com renovação à vista,anual,web_pix,70,Caminho B: WhatsApp + oferta,dentro (acima),acima do corte: entra no Caminho B
-u_0597e6f3,(b),0.55,0.55,Novato recém-chegado,mensal,app_store,3,rotina: push e e-mail,fora (abaixo),ficou de fora porque o Conselho aceitou esse risco
+u_0055bddd,(a),0.7998,0.4,Esporádico com renovação à vista,anual,web_pix,70,Caminho B: WhatsApp sem oferta,dentro (acima),acima do corte: entra no Caminho B
+u_b083cd64,(b),0.3795,0.4,Esporádico com renovação à vista,mensal,app_store,6,abaixo do corte: sem contato do Caminho B (risco aceito),fora (abaixo),ficou de fora porque o Conselho aceitou esse risco
 u_b4613e1b,(c),0.7754,0.55,Pagante parado,anual,web_pix,85,nenhum contato (não acordar),dentro (acima),"score alto, mas fica fora por ser 'não acordar'"
