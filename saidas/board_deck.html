@@ -45,6 +45,10 @@ table.ab{font-size:.9em}table.ab td,table.ab th{padding:.34em .6em;line-height:1
 .passos div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75em .9em;font-size:.94em}
 .passos b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.3em;color:var(--red)}
 .pend{display:inline-block;font-size:.78em;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:20px;padding:.15em .7em}
+table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-height:1.3}
+.perf{display:block;font-size:.8em;color:var(--mute);font-weight:400;line-height:1.3}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
+@media (max-width:760px){.duas{grid-template-columns:1fr}}
 .vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
 .vazio h3{color:var(--ink);margin-bottom:.5em}
 .vazio ul{margin:.4em 0 0;padding-left:1.2em}
@@ -101,20 +105,25 @@ table.ab{font-size:.9em}table.ab td,table.ab th{padding:.34em .6em;line-height:1
   <div class="esq">
     <div class="kick">2 · Quem cancela</div>
     <p class="perg">O que os dados dizem?</p>
-    <h2 style="margin-top:.6em">Em construção</h2>
-    <p>Aguarda a reavaliação das personas do Artefato 1.</p>
+    <div class="num">39%</div>
+    <h2>das saídas vêm dos esporádicos, 1 em cada 5 pagantes</h2>
+    <p>Mais da metade deles sai em 60 dias. Entre os que passam de 8 dias sem treinar, 62% saem; com até 7 dias, 29%.</p>
+    <span class="pend" style="align-self:flex-start;margin-top:.9em">Revisto após a devolutiva do Artefato 1</span>
   </div>
   <div class="dir">
-    <div class="vazio">
-      <h3>O que este slide vai ter</h3>
-      <ul>
-        <li>De 3 a 4 segmentos, cada um com nome de comportamento, tamanho (n e % da base), churn, critério de valor e quadrante Valor × Risco</li>
-        <li>O grupo "não acordar" separado, com o motivo de ficar fora da ação</li>
-        <li>O que mudou desde o Artefato 1 (autoavaliação de 24/11 e devolutiva) e por quê</li>
-        <li>Indicação da célula ou do gráfico do notebook de onde sai cada número</li>
-      </ul>
+    <h3>Quatro personas, quatro decisões: priorizar o esporádico, proteger o ativo, manter o novato e não acordar o parado</h3>
+    <table class="seg">
+      <tr><th>Persona</th><th class="n">Hoje (30/09)</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th><th class="n">Valor/pessoa**</th><th>Decisão</th></tr>
+      <tr class="hl"><td>Esporádico com renovação à vista<span class="perf">1 treino a cada 2 semanas · 21 dias sem treinar · 82% no anual</span></td><td class="n">2.630 · 18%</td><td class="n">54%</td><td class="n">39%</td><td class="n">R$ 322</td><td>Priorizar</td></tr>
+      <tr><td>Ativo regular<span class="perf">2,4 treinos por semana · 10 meses de casa</span></td><td class="n">9.262 · 63%</td><td class="n">12%</td><td class="n">39%</td><td class="n">R$ 364</td><td>Proteger</td></tr>
+      <tr><td>Novato recém-chegado<span class="perf">27 dias de casa · 62% no mensal</span></td><td class="n">2.040 · 14%</td><td class="n">18%</td><td class="n">12%</td><td class="n">R$ 475</td><td>Manter</td></tr>
+      <tr><td>Pagante parado<span class="perf">167 dias sem treinar · 99% no anual</span></td><td class="n">821 · 6%</td><td class="n">67%</td><td class="n">11%</td><td class="n">R$ 322</td><td>Não acordar</td></tr>
+    </table>
+    <div class="duas">
+      <div class="caixa"><b>Por que não acordar o parado:</b> na campanha de 10/08, quem recebeu mensagem saiu mais que o controle (+8 pp, sem significância). Lembrar quem não usa de que paga pode antecipar a saída. Ficam sem contato, só monitorados.</div>
+      <div class="caixa"><b>O que mudou desde o Artefato 1:</b> quem não treinou em 12 semanas virou segmento por regra, e 295 assinantes trocaram de grupo. As decisões se mantiveram, mas o cupom no ativo de ambiente fechado perdeu significância (−4,2 → −3,4 pp), o que reforça: nada de cupom em massa.</div>
     </div>
-    <span class="pend">Pendente: reavaliação das personas</span>
+    <p class="fonte">* Entre quem podia sair nos 60 dias após 31/07 (14.032 pagantes); os tamanhos de hoje são os 14.753 de 30/09, classificados com o mesmo modelo. ** Mediana de margem de 12 meses + CAC de R$ 118 evitado. Fontes: <code>04b_personas_revisao.ipynb</code>, células 8, 14, 17 e 26; <code>segmentos_30set.csv</code> (notebook 05).</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>2 / 6</span></div>
 </div></section>
