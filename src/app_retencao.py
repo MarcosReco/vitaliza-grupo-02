@@ -42,11 +42,11 @@ def _(mo, pac):
             "Escolha um assinante. O **modelo de churn** (Random Forest do Grupo 2) diz o risco e a ação; "
             "a **IA generativa** escreve a mensagem de retenção seguindo o briefing de 7 campos daquela persona. "
             f"Cortes: **{pac['corte_esporadicos']:.2f}** para Esporádicos e **{pac['corte_geral']:.2f}** para as demais personas. "
-            "Pagantes parados nunca recebem contato.".replace("0.", "0,")
+            "Pagantes parados nunca recebem contato. O Caminho B não leva oferta: esporádico por WhatsApp, novato por push de desafio, ativo por push e e-mail.".replace("0.", "0,")
         ),
-        mo.callout(mo.md("**Briefing provisório.** Os briefings das personas ativas são provisórios até a versão "
-                         "final da trilha de Negócios (Board Deck). O texto gerado é um rascunho para revisão humana, "
-                         "não é enviado a ninguém."), kind="warn"),
+        mo.callout(mo.md("**Briefing do Esporádico:** a versão da trilha de Negócios (Board Deck, `board-deck-v1`). "
+                         "Os briefings de Novato e Ativo seguem provisórios. O texto gerado é um rascunho para revisão humana "
+                         "(as primeiras 50 mensagens passam por revisão antes do disparo) e não é enviado a ninguém."), kind="info"),
     ])
     return
 
@@ -151,7 +151,7 @@ def _(cliente, mo):
     mo.vstack([
         mo.md("## 2 · O que o modelo diz"),
         mo.hstack([mo.stat(f"{_s:.2f}".replace(".", ","), label="Score de churn", caption=_dentro),
-                   mo.stat(f"{_c:.2f}".replace(".", ","), label="Corte da persona", caption="Esporádicos 0,45 · demais 0,55"),
+                   mo.stat(f"{_c:.2f}".replace(".", ","), label="Corte da persona", caption="Esporádicos: maior recall com precisão ≥ 20% · demais 0,55"),
                    mo.stat(cliente["persona"], label="Persona"),
                    mo.stat(cliente["acao"].split(":")[0], label="Ação", caption=cliente["acao"].split(":")[-1].strip())], widths="equal"),
         _barra,
@@ -162,15 +162,23 @@ def _(cliente, mo):
 
 
 @app.cell(hide_code=True)
-def _(cliente, genai, mo):
-    mensagens, briefing = genai.montar_prompt(cliente)
+def _(briefings, mo):
+    variante = mo.ui.radio(options={f"{k} · {v}": k for k, v in briefings.VARIANTES.items()},
+                           value=f"A · {briefings.VARIANTES['A']}", label="Variante do teste (só Esporádico)", inline=False)
+    return (variante,)
+
+
+@app.cell(hide_code=True)
+def _(cliente, genai, mo, variante):
+    mensagens, briefing = genai.montar_prompt(cliente, variante.value)
     _b = briefing
-    _tag = "🟠 PROVISÓRIO (aguarda a versão de Negócios)" if _b["provisorio"] else "🟢 aprovado"
+    _tag = "🟠 PROVISÓRIO" if _b["provisorio"] else "🟢 versão de Negócios"
     _linhas = [("1. Segmento", _b["segmento"]), ("2. Objetivo", _b["objetivo"]), ("3. Canal e formato", _b["canal_formato"]),
                ("4. Tom", _b["tom"]), ("5. Dados permitidos", _b["dados_permitidos"]),
                ("6. O que nunca dizer", "; ".join(_b["nunca"])), ("7. Métrica e teste", _b["metrica_teste"])]
     mo.vstack([
         mo.md(f"## 3 · Briefing da persona · {_tag}"),
+        mo.md(f"<small>Fonte: {_b['fonte']}</small>"),
         mo.md("\n".join(f"- **{a}:** {b}" for a, b in _linhas)),
     ])
     return briefing, mensagens
@@ -184,21 +192,25 @@ def _(genai, mo):
 
 
 @app.cell(hide_code=True)
-def _(botao, cliente, genai, mo, modelo_ia):
+def _(botao, briefing, cliente, genai, mo, modelo_ia, variante):
     _avisos = []
     if cliente["persona"] == "Pagante parado":
         _avisos.append(mo.callout(mo.md("**Não acordar.** Pagante parado não recebe contato, mesmo com score alto. "
                                         "A campanha de agosto não mudou a saída desse grupo e o contato pode lembrá-lo de cancelar."), kind="danger"))
+    elif briefing["tipo"] == "outro":
+        _avisos.append(mo.callout(mo.md(f"**Sem mensagem.** {cliente['acao'].capitalize()}. O Caminho B só dispara com score "
+                                        "acima do corte da persona e renovação ligada."), kind="neutral"))
     elif not genai.tem_chave():
         _avisos.append(mo.callout(mo.md("Falta a chave `OPENROUTER_API_KEY` no `.env` da raiz do projeto."), kind="danger"))
     mo.vstack([mo.md("## 4 · Mensagem gerada pela IA"), *_avisos,
-               mo.hstack([modelo_ia, botao], justify="start") if not _avisos else mo.md("")])
+               (mo.vstack([variante, mo.hstack([modelo_ia, botao], justify="start")]) if briefing["contexto"]["variante"]
+                else mo.hstack([modelo_ia, botao], justify="start")) if not _avisos else mo.md("")])
     return
 
 
 @app.cell(hide_code=True)
 def _(AUTO, LOG, botao, briefing, cliente, datetime, genai, json, mensagens, mo, modelo_ia):
-    mo.stop(cliente["persona"] == "Pagante parado" or not genai.tem_chave())
+    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not genai.tem_chave())
     mo.stop(not (botao.value or AUTO), mo.md("_Clique em **Gerar mensagem** para chamar a IA com o prompt montado a partir deste assinante._"))
     with mo.status.spinner(title="A IA está escrevendo..."):
         try:
@@ -211,6 +223,7 @@ def _(AUTO, LOG, botao, briefing, cliente, datetime, genai, json, mensagens, mo,
             _f.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "user_id": cliente["user_id"],
                                  "persona": cliente["persona"], "score": round(float(cliente["score"]), 4),
                                  "corte": float(cliente["corte"]), "acao": cliente["acao"], "provisorio": briefing["provisorio"],
+                                 "variante": briefing["contexto"]["variante"],
                                  **gerado}, ensure_ascii=False) + "\n")
     return erro, gerado
 
@@ -218,7 +231,8 @@ def _(AUTO, LOG, botao, briefing, cliente, datetime, genai, json, mensagens, mo,
 @app.cell(hide_code=True)
 def _(briefing, cliente, erro, gerado, mensagens, mo):
     mo.stop(erro is not None, mo.callout(mo.md(f"Erro ao chamar a IA: {erro}"), kind="danger"))
-    _texto = gerado["texto"].replace("{primeiro_nome}", "<b>{primeiro_nome}</b>").replace("\n", "<br>")
+    _texto = (gerado["texto"].replace("{primeiro_nome}", "<b>{primeiro_nome}</b>")
+              .replace("{link_treino}", '<span style="color:#0b6bcb;text-decoration:underline">{link_treino}</span>').replace("\n", "<br>"))
     _canal = cliente["acao"].split(":")[-1].strip()
     _bolha = mo.Html(f"""
     <div style="max-width:560px;background:#e7f7dc;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;
@@ -228,10 +242,10 @@ def _(briefing, cliente, erro, gerado, mensagens, mo):
     mo.vstack([
         mo.md(f"**Entrou no prompt:** persona **{cliente['persona']}** · score **{cliente['score']:.2f}** ".replace(".", ",") +
               f"(corte {cliente['corte']:.2f})".replace(".", ",") + f" · ação **{cliente['acao']}** · assinante `{cliente['user_id']}`"),
-        mo.md(f"**Canal:** {_canal}"),
+        mo.md(f"**Canal:** {_canal}" + (f" · **Variante:** {briefing['contexto']['variante']}" if briefing["contexto"]["variante"] else "")),
         _bolha,
         mo.md(f"<small>{gerado['modelo']} · {gerado['tokens_entrada']} tokens de entrada, {gerado['tokens_saida']} de saída · "
-              f"{_custo} · {gerado['segundos']} s · briefing {'provisório' if briefing['provisorio'] else 'aprovado'}</small>"),
+              f"{_custo} · {gerado['segundos']} s · briefing {'provisório' if briefing['provisorio'] else 'de Negócios'}</small>"),
         mo.md("**Checagem automática contra o briefing**"),
         mo.md("\n".join(f"- {'✅' if ok else '❌'} {t}" for t, ok in _checks)),
         mo.accordion({"Ver o prompt enviado à IA": mo.md(f"```text\n{mensagens[0]['content']}\n\n{mensagens[1]['content']}\n```")}),

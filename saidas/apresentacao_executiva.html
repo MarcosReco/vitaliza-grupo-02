@@ -176,25 +176,25 @@ table.mod td{padding:.38em .65em}
 <section class="tela" id="s5"><div class="slide">
   <div class="esq">
     <div class="kick">5 · O corte</div>
-    <div class="num">0,45</div>
-    <h2>é o corte dos esporádicos: encontra 93% de quem vai sair</h2>
-    <p>Um esporádico perdido custa R$ 475 (12 meses de margem + CAC de R$ 118); um contato a mais custa R$ 0,40 de WhatsApp e até R$ 36 de oferta. Nas demais personas, o corte é 0,55, e quem o define é o teto de R$ 40 mil.</p>
+    <div class="num">0,40</div>
+    <h2>é o corte dos esporádicos: encontra 95% de quem vai sair</h2>
+    <p>Sem oferta no WhatsApp, o corte de menor custo cairia para 0,25 e mandaria mensagem a quase todos. Escolhemos o de maior recall com <b>precisão de pelo menos 20%</b>: 1 em cada 5 contatados sairia. Nas demais personas, o corte é 0,55, e o push não vai para quem o modelo não distingue.</p>
   </div>
   <div class="dir">
-    <h3>A base de 30/09 com os dois cortes: 1.905 contatos em 60 dias</h3>
+    <h3>A base de 30/09 com os dois cortes: 1.939 contatos em 60 dias</h3>
     <table class="mod">
       <tr><th>Persona</th><th class="n">Pagantes</th><th class="n">Caminho A (CS)</th><th class="n">Acima do corte (B)</th><th class="n">Contatados</th></tr>
-      <tr class="hl"><td>Esporádico com renovação à vista</td><td class="n">2.630</td><td class="n">425</td><td class="n">318</td><td class="n">743</td></tr>
+      <tr class="hl"><td>Esporádico com renovação à vista</td><td class="n">2.630</td><td class="n">425</td><td class="n">352</td><td class="n">777</td></tr>
       <tr><td>Ativo regular</td><td class="n">9.262</td><td class="n">125</td><td class="n">472</td><td class="n">597</td></tr>
       <tr><td>Novato recém-chegado</td><td class="n">2.040</td><td class="n">35</td><td class="n">530</td><td class="n">565</td></tr>
       <tr><td>Pagante parado · não acordar</td><td class="n">821</td><td class="n">119</td><td class="n">85</td><td class="n">0</td></tr>
     </table>
     <div class="passos">
       <div><b>292 / 300</b>atendimentos de CS por mês no Caminho A</div>
-      <div><b>660 / 1.500</b>WhatsApps por mês no Caminho B</div>
-      <div><b>R$ 37,1 mil</b>do teto de R$ 40 mil de CRM no mês</div>
+      <div><b>176 / 1.500</b>WhatsApps por mês no Caminho B, sem oferta</div>
+      <div><b>R$ 13,6 mil</b>do teto de R$ 40 mil de CRM no mês</div>
     </div>
-    <div class="caixa">Para o segmento <b>Esporádico</b>, acreditamos que o <b>recall</b> pesa mais porque deixá-lo de fora custa muito mais que falar com quem ficaria. Queremos verificar se o WhatsApp reduz a saída dos esporádicos acima do corte contra um grupo controle sorteado.</div>
+    <div class="caixa">Para o segmento <b>Esporádico</b>, acreditamos que o <b>recall</b> pesa mais porque perdê-lo custa R$ 475 e um WhatsApp a mais, R$ 0,40. Queremos verificar se o WhatsApp sem oferta faz o esporádico registrar um treino em 7 dias e reduz a saída em 60 dias contra 20% de controle sorteado.</div>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>5 / 6</span></div>
 </div></section>
@@ -205,13 +205,12 @@ table.mod td{padding:.38em .65em}
     <div class="kick">6 · Do score à mensagem</div>
     <div class="num">&lt;1<small>¢ de dólar</small></div>
     <h2>por mensagem de retenção escrita pela IA a partir do score</h2>
-    <p>O app carrega o modelo, mostra o score e a persona e monta o prompt com o briefing de 7 campos e as variáveis do assinante. A IA (via OpenRouter) escreve; uma checagem automática confere o texto contra o briefing.</p>
-    <span class="rev">Briefing provisório até a versão de Negócios</span>
+    <p>O app carrega o modelo, mostra o score e a persona e monta o prompt com o briefing de 7 campos da trilha de Negócios e as variáveis do assinante. A IA (via OpenRouter) escreve; uma checagem automática confere o texto contra o briefing.</p>
   </div>
   <div class="dir">
-    <img class="shot" src="modelo/app_cliente_a_slide.png" alt="App de retenção: cliente esporádico com score 0,80, acima do corte de 0,45, e a mensagem de WhatsApp gerada pela IA">
+    <img class="shot" src="modelo/app_cliente_a_slide.png" alt="App de retenção: cliente esporádico com score 0,80, acima do corte de 0,40, e a mensagem de WhatsApp gerada pela IA">
     <ul class="pts">
-      <li><b>Nunca diz</b> score, risco, segmento nem "cancelar"; usa só dados permitidos, sem nome, e-mail ou idade.</li>
+      <li><b>Nunca diz</b> score, segmento, preço, renovação nem dias parados; até 300 caracteres, um link e assinatura da Vitaliza. Duas variantes em teste A/B.</li>
       <li><b>Pagante parado:</b> o app bloqueia a geração, mesmo com score alto.</li>
       <li><b>Modelo encapsulado:</b> API local com <code>/saude</code> e <code>/prever</code>, que o app e o CRM podem chamar.</li>
     </ul>

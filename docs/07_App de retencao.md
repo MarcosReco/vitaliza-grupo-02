@@ -23,13 +23,14 @@ quebrar nenhuma regra do briefing?
 | Passo na tela | O que acontece |
 | :-- | :-- |
 | 1 · Escolher o assinante | Os três clientes do Board Deck, uma busca na base de 30/09 por persona (maior score primeiro) ou um cliente simulado com controles deslizantes |
-| 2 · O que o modelo diz | Score do M2, corte da persona (0,45 nos Esporádicos e 0,55 nas demais), persona, ação (Caminho A, Caminho B, rotina ou não acordar) e as variáveis do assinante |
-| 3 · Briefing da persona | Os 7 campos da Aula 9: segmento, objetivo, canal e formato, tom, dados permitidos, o que nunca dizer, métrica e teste |
-| 4 · Mensagem gerada | O prompt é montado com o briefing, a persona, o score, o corte, a ação e as variáveis do cliente. A IA escreve, e uma checagem automática confere o texto (termos proibidos, tamanho do canal, `{primeiro_nome}` e oferta certa) |
+| 2 · O que o modelo diz | Score do M2, corte da persona (0,40 nos Esporádicos e 0,55 nas demais), persona, ação (Caminho A, Caminho B com o canal, abaixo do corte ou não acordar) e as variáveis do assinante |
+| 3 · Briefing da persona | Os 7 campos da Aula 9: segmento, objetivo, canal e formato, tom, dados permitidos, o que nunca dizer, métrica e teste. O do Esporádico é o da trilha de Negócios, com a fonte na tela |
+| 4 · Mensagem gerada | O prompt é montado com o briefing, a persona, o score, o corte, a ação e as variáveis do cliente. No Esporádico, escolhe-se a variante do teste (A: desafio de duas semanas; B: treino de retomada de 20 minutos). A IA escreve, e uma checagem automática confere o texto (termos proibidos, inclusive preço, desconto, renovação e dias em número; até 300 caracteres; `{primeiro_nome}`; um único `{link_treino}`; assinatura da Vitaliza) |
 
 - **Pagante parado:** o app não gera mensagem, mesmo com score alto ("não acordar").
 - **Caminho A** (renovação já desligada): a IA escreve um roteiro para o CS, não uma mensagem automática.
-- **Abaixo do corte:** push de rotina, sem oferta.
+- **Caminho B sem oferta:** esporádico por WhatsApp, novato por push de desafio, ativo por push e e-mail. Gatilho: score acima do corte da persona e renovação ligada.
+- **Abaixo do corte ou fora da janela:** o app não gera mensagem (risco aceito pelo Conselho).
 - Cada geração fica registrada em `saidas/modelo/mensagens_geradas.jsonl`, com modelo, tokens, custo e tempo.
 
 ## Mesmo segmento, mesmo corte, mesmo briefing do deck
@@ -38,8 +39,9 @@ quebrar nenhuma regra do briefing?
   cortes gravados pelo notebook 06. O `prepara_base_app.py` confere que os 14.753 scores e ações são iguais aos de
   `scores_30set.csv`.
 - **Persona:** o mesmo mapeamento do notebook 04b.
-- **Briefing:** fica em `src/briefings.py`. Os briefings das personas ativas são **provisórios** até a versão de
-  Negócios; o app mostra a marca "PROVISÓRIO" na tela e no prompt.
+- **Briefing:** o do Esporádico é transcrito em `src/briefings.py` a partir da fonte única, `saidas/briefing_genai_esporadico.md`
+  no branch `board-deck-v1` (commit fffadbf), e o app mostra essa fonte na tela e no prompt. Os de Novato e Ativo
+  seguem **provisórios**, marcados como tal.
 
 ## A IA generativa
 
@@ -72,11 +74,11 @@ de cobrança, o tempo de casa, o uso e o relógio. Nome, e-mail, idade e cidade 
 | `POST /prever` | Score, persona, corte, se está acima do corte e a ação, para um cliente descrito pelas variáveis |
 | `GET /cliente/{user_id}` | O mesmo, para um pagante da base de 30/09 |
 
-Testado com o cliente (a): `/cliente/u_0055bddd` devolve score 0,7998, corte 0,45 e "Caminho B: WhatsApp + oferta".
+Testado com o cliente (a): `/cliente/u_0055bddd` devolve score 0,7998, corte 0,40 e "Caminho B: WhatsApp sem oferta".
 
 ## Limites
 
 - **O texto é um rascunho para revisão humana.** O app não envia nada a ninguém.
-- **A checagem automática é por palavras-chave.** Ela pega termo proibido, tamanho e oferta, mas não julga o tom.
-- **O briefing é provisório** até a versão de Negócios.
+- **A checagem automática é por palavras-chave.** Ela pega termo proibido, tamanho, link e assinatura, mas não julga o tom: as primeiras 50 mensagens passam por revisão humana.
+- **Os briefings de Novato e Ativo são provisórios.**
 - **O efeito da mensagem não foi medido.** O teste com grupo controle está no campo 7 do briefing.

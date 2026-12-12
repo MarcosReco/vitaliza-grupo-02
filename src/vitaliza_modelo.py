@@ -52,17 +52,17 @@ def matriz(d: pd.DataFrame, com_renov: bool = False) -> pd.DataFrame:
     return x
 
 
-def acao(persona: str, renov_desligada: bool, podia_sair: bool, acima: bool) -> str:
-    """Mesma regra do notebook 06 (célula C15)."""
+def acao(persona: str, segmento: str, renov_desligada: bool, podia_sair: bool, acima: bool) -> str:
+    """Mesma regra do notebook 06 (célula C15). O canal do Caminho B vem do modelo_rf.joblib e não leva oferta."""
     if persona == "Pagante parado":
         return "nenhum contato (não acordar)"
     if podia_sair and renov_desligada:
-        return "Caminho A: CS no intervalo até a expiração"
+        return "Caminho A: CS com oferta, no intervalo até a expiração"
     if acima:
-        return "Caminho B: WhatsApp + oferta"
+        return f"Caminho B: {pacote()['canal_b'][segmento]}"
     if not podia_sair:
         return "fora da janela (anual no meio do contrato)"
-    return "rotina: push e e-mail"
+    return "abaixo do corte: sem contato do Caminho B (risco aceito)"
 
 
 def prever(d: pd.DataFrame) -> pd.DataFrame:
@@ -75,7 +75,7 @@ def prever(d: pd.DataFrame) -> pd.DataFrame:
     d["corte"] = np.where(d["segmento"] == "Esporádicos", p["corte_esporadicos"], p["corte_geral"])
     elegivel = d["podia_sair_janela"].astype(bool) & ~d["renov_desligada"].astype(bool)
     d["acima_corte"] = elegivel & (d["score"] >= d["corte"])
-    d["acao"] = [acao(r.persona, bool(r.renov_desligada), bool(r.podia_sair_janela), bool(r.acima_corte))
+    d["acao"] = [acao(r.persona, r.segmento, bool(r.renov_desligada), bool(r.podia_sair_janela), bool(r.acima_corte))
                  for r in d.itertuples()]
     return d
 

@@ -1,7 +1,7 @@
 """Parte generativa do app: monta o prompt a partir do cliente e do briefing e chama a OpenRouter.
 
 A chave fica só no `.env` da raiz do projeto (OPENROUTER_API_KEY). Para o prompt vão apenas dados
-pseudonimizados: nada de nome, e-mail, idade ou cidade.
+pseudonimizados e permitidos pelo briefing: nada de nome, e-mail, telefone, localização ou saúde.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import time
 import httpx
 from dotenv import load_dotenv
 
-from briefings import BRIEFINGS, OFERTA, ROTEIRO_CS
+from briefings import BRIEFINGS, OFERTA_CS, ROTEIRO_CS, VARIANTES
 from vitaliza_modelo import RAIZ
 
 load_dotenv(RAIZ / ".env")
@@ -33,37 +33,65 @@ def tem_chave() -> bool:
     return bool(os.getenv("OPENROUTER_API_KEY"))
 
 
+def _tempo_casa(dias: float) -> str:
+    m = int(dias // 30)
+    if m < 3:
+        return "chegou há pouco"
+    if m < 9:
+        return "há alguns meses com a gente"
+    if m < 15:
+        return "há quase um ano com a gente" if m < 12 else "há mais de um ano com a gente"
+    return "há bastante tempo com a gente"
+
+
 def contexto(c: dict) -> dict:
     """Variáveis do cliente que entram no prompt (dinâmicas)."""
     pct = c.get("pct_ar_livre")
-    tipo = "sem treino nas últimas 12 semanas" if pct is None or pct != pct or pct < 0 else (
-        "mais ao ar livre (corrida, pedal, caminhada)" if pct >= 0.5 else "mais em ambiente fechado (força, HIIT)")
+    tipo = "ainda sem preferência registrada" if pct is None or pct != pct or pct < 0 else (
+        "ao ar livre (corrida, pedal, caminhada)" if pct >= 0.5 else "em ambiente fechado (força, funcional, yoga)")
+    d = int(c["dias_sem_treino"])
     return {
         "user_id": c["user_id"], "persona": c["persona"], "segmento": c["segmento"],
         "score": round(float(c["score"]), 3), "corte": float(c["corte"]), "acao": c["acao"],
-        "plano": c["plano"], "canal_cobranca": c["canal"], "tempo_casa_meses": int(c["tempo_casa_dias"] // 30),
-        "treinos_semana": round(float(c["treinos_semana"]), 1), "dias_sem_treino": int(c["dias_sem_treino"]),
-        "tipo_treino": tipo, "relogio": "sim" if c["relogio"] else "não",
-        "oferta": OFERTA.get(c["plano"], ""),
+        "plano": c["plano"], "tempo_casa": _tempo_casa(float(c["tempo_casa_dias"])),
+        "tempo_sem_treino": "treinou nos últimos dias" if d < 8 else ("faz um tempinho (acaba de cruzar a faixa de 8 a 10 dias)" if d <= 10 else "faz um tempinho"),
+        "dias_sem_treino": d, "tipo_treino": tipo, "relogio": "sim" if c["relogio"] else "não",
     }
 
 
-def montar_prompt(c: dict) -> tuple[list[dict], dict]:
+def montar_prompt(c: dict, variante: str = "A") -> tuple[list[dict], dict]:
     """Devolve as mensagens para a API e o briefing efetivo (com canal ajustado pela ação)."""
     ctx = contexto(c)
     b = dict(BRIEFINGS[ctx["persona"]])
-    if ctx["acao"].startswith("Caminho A"):
+    b["tipo"] = "B" if ctx["acao"].startswith("Caminho B") else "A" if ctx["acao"].startswith("Caminho A") else "outro"
+    oferta = "nenhuma: o Caminho B não leva cupom, desconto nem preço"
+    if b["tipo"] == "A":
         b.update(ROTEIRO_CS)
-    elif ctx["acao"].startswith("rotina") or ctx["acao"].startswith("fora"):
-        b["canal_formato"] = "Push de até 120 caracteres, sem oferta (contato de rotina, abaixo do corte)."
-        ctx["oferta"] = "nenhuma (contato de rotina)"
+        oferta = OFERTA_CS.get(ctx["plano"], "")
+    elif b["tipo"] == "outro":
+        b["canal_formato"] = "Nenhuma mensagem do Caminho B (abaixo do corte ou fora da janela)."
+    ctx["oferta"] = oferta
+    esporadico_b = ctx["persona"].startswith("Esporádico") and b["tipo"] == "B"
+    ctx["variante"] = VARIANTES[variante] if esporadico_b else None
     sistema = (
         "Você é redator de CRM da Vitaliza, um app de assinatura para quem treina. Escreve mensagens de retenção "
-        "seguindo à risca o briefing de 7 campos. Responda só com o texto final da mensagem, pronto para envio, "
-        "usando {primeiro_nome} no lugar do nome."
+        "seguindo à risca o briefing de 7 campos. Responda só com o texto final, pronto para envio, usando "
+        "{primeiro_nome} no lugar do nome" + (" e {link_treino} no lugar do link" if esporadico_b else "") + "."
     )
     nunca = "\n".join(f"  - {n}" for n in b["nunca"])
-    usuario = f"""BRIEFING ({'PROVISÓRIO' if b['provisorio'] else 'aprovado'})
+    linhas_cliente = [
+        f"- [interno, só para o tom] persona: {ctx['persona']} · score de churn {ctx['score']} (corte {ctx['corte']:.2f}) · ação: {ctx['acao']}",
+        f"- [interno] tempo sem treinar: {ctx['tempo_sem_treino']} (nunca em número no texto)",
+        f"- tipo de treino preferido: {ctx['tipo_treino']}",
+        f"- tempo de casa: {ctx['tempo_casa']}",
+    ]
+    if b["tipo"] == "A":
+        linhas_cliente.append(f"- plano: {ctx['plano']} · oferta autorizada para o CS: {ctx['oferta']}")
+    else:
+        linhas_cliente.append(f"- oferta: {ctx['oferta']}")
+    if ctx["variante"]:
+        linhas_cliente.append(f"- variante do teste: {variante} · {ctx['variante']}")
+    usuario = f"""BRIEFING ({'PROVISÓRIO' if b['provisorio'] else 'aprovado'} · fonte: {b['fonte']})
 1. Segmento: {b['segmento']}
 2. Objetivo: {b['objetivo']}
 3. Canal e formato: {b['canal_formato']}
@@ -73,37 +101,38 @@ def montar_prompt(c: dict) -> tuple[list[dict], dict]:
 {nunca}
 7. Métrica e teste: {b['metrica_teste']}
 
-CLIENTE (uso interno: serve para calibrar a mensagem; os itens marcados [interno] nunca aparecem no texto)
-- [interno] persona: {ctx['persona']} (segmento {ctx['segmento']})
-- [interno] score de churn do modelo: {ctx['score']} (corte {ctx['corte']:.2f}) · ação: {ctx['acao']}
-- [interno] dias sem treinar: {ctx['dias_sem_treino']} · treinos por semana nas últimas 12 semanas: {ctx['treinos_semana']}
-- plano: {ctx['plano']} · tempo de casa: {ctx['tempo_casa_meses']} meses
-- tipo de treino que mais faz: {ctx['tipo_treino']} · relógio conectado: {ctx['relogio']}
-- oferta autorizada: {ctx['oferta']}
+CLIENTE (os itens marcados [interno] calibram o tom e nunca aparecem no texto)
+{chr(10).join(linhas_cliente)}
 
 Escreva a mensagem."""
     return [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}], {**b, "contexto": ctx}
 
 
 PROIBIDOS = [r"\bscore\b", r"\brisco\b", r"probabilidade", r"\bmodelo\b", r"algoritmo", r"previs", r"cancel",
-             r"esporádic", r"parad[oa]\b", r"persona", r"segmento", r"\bchurn\b", r"\d+\s*dias? sem trein"]
+             r"esporádic", r"parad[oa]\b", r"persona", r"segmento", r"\bchurn\b", r"\d+\s*dias?\b",
+             r"emagre", r"\bpeso\b", r"última chance", r"só hoje"]
+SEM_OFERTA = [r"desconto", r"cupom", r"grátis", r"gratuit", r"\d+\s*%", r"r\$", r"preç", r"renova", r"cobran", r"plano anual", r"plano mensal"]
 
 
 def conferir(texto: str, b: dict) -> list[tuple[str, bool]]:
     """Checagem automática do texto contra o briefing (não substitui a revisão humana)."""
     t = texto.lower()
-    acao = b["contexto"]["acao"]
-    limite = 450 if acao.startswith("Caminho B") else 900 if acao.startswith("Caminho A") else 120
-    achados = [p for p in PROIBIDOS if re.search(p, t)]
-    oferta = b["contexto"]["oferta"]
+    ctx = b["contexto"]
+    proib = PROIBIDOS + (SEM_OFERTA if b["tipo"] == "B" else [])
+    achados = [p for p in proib if re.search(p, t)]
+    esporadico_b = ctx["persona"].startswith("Esporádico") and b["tipo"] == "B"
+    limite = 300 if esporadico_b else 900 if b["tipo"] == "A" else 120
     itens = [
         (f"Nenhum termo proibido ({', '.join(achados) if achados else 'ok'})", not achados),
         (f"Tamanho: {len(texto)} caracteres (limite {limite})", len(texto) <= limite),
         ("Usa {primeiro_nome} no lugar do nome", "{primeiro_nome}" in texto),
     ]
-    if oferta and not oferta.startswith("nenhuma"):
-        chave = "1 mês" if "1 mês" in oferta else "30%"
-        itens.append((f"Cita a oferta autorizada ({chave})", chave in texto))
+    if esporadico_b:
+        itens.append(("Um único link ({link_treino})", texto.count("{link_treino}") == 1))
+        itens.append(("Assinada pela Vitaliza", "vitaliza" in t))
+    if b["tipo"] == "A":
+        chave = "1 mês" if "1 mês" in ctx["oferta"] else "30%"
+        itens.append((f"Cita a oferta autorizada para o CS ({chave})", chave in texto))
     return itens
 
 
@@ -113,8 +142,8 @@ def gerar(mensagens: list[dict], modelo: str = PADRAO) -> dict:
         raise RuntimeError("Falta OPENROUTER_API_KEY no .env da raiz do projeto.")
     t0 = time.time()
     r = httpx.post(URL, timeout=90, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - retencao"},
-                   json={"model": modelo, "messages": mensagens, "temperature": 0.7, "max_tokens": 2500, "reasoning": {"effort": "low", "exclude": True},
-                         "usage": {"include": True}})
+                   json={"model": modelo, "messages": mensagens, "temperature": 0.7, "max_tokens": 800,
+                         "reasoning": {"effort": "low", "exclude": True}, "usage": {"include": True}})
     if r.status_code != 200:
         raise RuntimeError(f"OpenRouter respondeu {r.status_code}: {r.text[:300]}")
     j = r.json()
