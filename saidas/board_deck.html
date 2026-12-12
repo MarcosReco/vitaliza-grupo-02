@@ -49,6 +49,7 @@ table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-heig
 .perf{display:block;font-size:.8em;color:var(--mute);font-weight:400;line-height:1.3}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
 @media (max-width:760px){.duas{grid-template-columns:1fr}}
+table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!important}#s6 .dir{gap:.7em;padding-top:4%}table.rk td:first-child{width:22%!important;color:var(--ink)}
 #s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
 .vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
 .vazio h3{color:var(--ink);margin-bottom:.5em}
@@ -209,19 +210,21 @@ table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-heig
   <div class="esq">
     <div class="kick">6 · Riscos</div>
     <p class="perg">O que pode dar errado e qual é o plano B?</p>
-    <h2 style="margin-top:.6em">Em construção</h2>
-    <p>Fecha depois da recomendação.</p>
+    <div class="num">−0,2<small> pp</small></div>
+    <h2>foi o efeito do cupom de agosto no esporádico: a mensagem automática não o segura</h2>
+    <p>Por isso a aposta é o CS, que ninguém testou ainda. Se o piloto não mostrar ganho contra o controle na semana 6, o orçamento vai para o novato, o único grupo em que o desafio funcionou (−7,2 pp).</p>
   </div>
   <div class="dir">
-    <div class="vazio">
-      <h3>O que este slide vai ter</h3>
-      <ul>
-        <li>Os 3 ou 4 riscos que mais ameaçam a recomendação, e por que esses</li>
-        <li>Para cada um: impacto em R$, sinal de alerta e plano B</li>
-        <li>O que acontece com a recomendação se a premissa mais frágil falhar</li>
-      </ul>
-    </div>
-    <span class="pend">Pendente: Slide 4</span>
+    <h3>Quatro riscos, cada um com sinal e plano B; o mais grave é o CS não segurar o esporádico</h3>
+    <table class="ab rk">
+      <tr><th>Risco</th><th>Impacto</th><th>Sinal de alerta</th><th>Plano B</th></tr>
+      <tr class="hl"><td>O CS não muda a decisão do esporádico</td><td>R$ 10,7 mil por mês em CS e ofertas sem retorno</td><td>Na semana 6, a saída do piloto não fica abaixo da do controle</td><td>Orçamento vai para o novato; fica só o WhatsApp, que é barato</td></tr>
+      <tr><td>Acordar o pagante parado</td><td>Cerca de R$ 22 mil a cada disparo por engano</td><td>A saída dos parados passa a do controle deles</td><td>Lista de exclusão no CRM antes de qualquer envio em massa</td></tr>
+      <tr><td>O score atrasa ou envelhece</td><td>O B não chega na semana 10, e 48% das saídas seguem sem aviso</td><td>Dados de uso com mais de 7 dias de atraso; a precisão do mês cai</td><td>O A ampliado segue sozinho; o modelo é retreinado a cada trimestre</td></tr>
+      <tr><td>LGPD</td><td>Dado de saúde (art. 11) e oferta decidida por score (art. 20): multa de até 2% do faturamento</td><td>Reclamações ou opt-outs acima do normal</td><td>Só dados permitidos no prompt, revisão humana antes do envio e opt-out em toda mensagem</td></tr>
+    </table>
+    <div class="caixa"><b>Por que estes quatro:</b> cada um derruba uma peça da recomendação: quem tratar (1), quem não tratar (2), quando tratar (3) e se podemos tratar (4). O Strava e o reajuste de preço pesam no churn, mas não mudam a escolha entre A e B.</div>
+    <p class="fonte">Fontes: <code>04b</code>, célula 17 (campanha de 10/08: esporádico com cupom −0,2 pp, novato com desafio −7,2 pp, parado +8 pp, sem significância), célula 29 (orçamento) e célula 11 (48% sem aviso). Parado: +8 pp × 821 × R$ 322 (premissa do grupo). LGPD, Lei 13.709/2018.</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>6 / 6</span></div>
 </div></section>
