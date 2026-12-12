@@ -59,31 +59,34 @@ Fora da dobra, na população toda: M1 ROC-AUC 0,831 e PR-AUC 0,724; M2 ROC-AUC 
 
 | Número | Valor | Origem |
 | :-- | --: | :-- |
-| Custo de um FN, geral (valor potencial mediano, CAC R$ 118) | R$ 474,64 | C12 |
-| Custo de um FN, esporádicos | R$ 474,64 | C12 |
-| Custo de um FP | WhatsApp R$ 0,40 + oferta (R$ 25 anual, R$ 35,91 mensal) | C13 |
-| Corte geral | 0,55 | C14 |
-| Precisão / recall no corte geral | 19,5% / 36,5% | C13, C14 |
-| Corte dos Esporádicos | 0,45 | C14 |
-| Precisão / recall no corte dos Esporádicos | 23,2% / 93,4% | C13, C14 |
+| Custo de um FN, esporádicos (valor potencial mediano, CAC R$ 118) | R$ 474,64 | C12 |
+| Custo de um FN, novatos e ativos | R$ 474,64 | C12 |
+| Custo de um FP (Caminho B, sem oferta) | WhatsApp R$ 0,40 (esporádico) · push R$ 0 (novato) · push e e-mail R$ 0,01 (ativo) | C12 |
+| Corte de Novatos e Ativos (decisão: 0,55) | 0,55 | C14 |
+| Corte de menor custo, só referência (esporádicos / novatos e ativos) | 0,25 / 0,20 | C14 |
+| Precisão / recall no corte de Novatos e Ativos | 16,9% / 26,5% | C13, C14 |
+| Corte dos Esporádicos (maior recall com precisão de 20% ou mais) | 0,40 | C14 |
+| Precisão / recall no corte dos Esporádicos | 21,1% / 95,3% | C13, C14 |
 | Caminho A: atendimentos de CS por mês | 292 de 300 | C12 |
-| Caminho B: WhatsApps por mês | 660 de 1.500 | C14 |
-| Custo do mês (A + B) | R$ 37.131 de R$ 40.000 | C14 |
+| Caminho B: WhatsApps por mês (esporádicos) | 176 de 1.500 | C14 |
+| Caminho B: push e e-mail por mês (novatos e ativos) | 501 | C14 |
+| Custo do Caminho B no mês | R$ 72,76 | C14 |
+| Custo do mês (A + B) | R$ 13.583 de R$ 40.000 | C14 |
 
 ## Base de 30/09/2026 (14.753 pagantes), por persona
 
 | Persona | Pagantes | Podem sair até 29/11 | Caminho A | Elegíveis ao B | Acima do corte | Contatados | Origem |
 | :-- | --: | --: | --: | --: | --: | --: | :-- |
-| Esporádico com renovação à vista | 2.630 | 903 | 425 | 478 | 318 | 743 | C15 |
+| Esporádico com renovação à vista | 2.630 | 903 | 425 | 478 | 352 | 777 | C15 |
 | Ativo regular | 9.262 | 5.257 | 125 | 5.132 | 472 | 597 | C15 |
 | Novato recém-chegado | 2.040 | 1.263 | 35 | 1.228 | 530 | 565 | C15 |
 | Pagante parado | 821 | 204 | 119 | 85 | 85 | 0 | C15 |
-| Total | 14.753 | 7.627 | 704 | 6.923 | 1.405 | 1.905 | C15 |
+| Total | 14.753 | 7.627 | 704 | 6.923 | 1.439 | 1.939 | C15 |
 
 ## Três clientes de 30/09
 
 | Caso | user_id | Score | Corte | Persona | Plano | Canal | Dias sem treino | Corte | Ação | Origem |
 | :-- | :-- | --: | --: | :-- | :-- | :-- | --: | :-- | :-- | :-- |
-| (a) | u_0055bddd | 0,800 | 0,45 | Esporádico com renovação à vista | anual | web_pix | 70 | dentro (acima) | Caminho B: WhatsApp + oferta | C16 |
-| (b) | u_0597e6f3 | 0,550 | 0,55 | Novato recém-chegado | mensal | app_store | 3 | fora (abaixo) | rotina: push e e-mail | C16 |
+| (a) | u_0055bddd | 0,800 | 0,40 | Esporádico com renovação à vista | anual | web_pix | 70 | dentro (acima) | Caminho B: WhatsApp sem oferta | C16 |
+| (b) | u_b083cd64 | 0,380 | 0,40 | Esporádico com renovação à vista | mensal | app_store | 6 | fora (abaixo) | abaixo do corte: sem contato do Caminho B (risco aceito) | C16 |
 | (c) | u_b4613e1b | 0,775 | 0,55 | Pagante parado | anual | web_pix | 85 | dentro (acima) | nenhum contato (não acordar) | C16 |
