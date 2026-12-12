@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitaliza · Grupo 2 · Board Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--mute:#6b6b6b;--line:#ece8e0;--red:#d6453d;--red-soft:#fbeceb;--card:#fbfaf6;--areia:#f6f3ec;--fundo:#ebe8e1}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.tela{min-height:100vh;display:grid;place-items:center;padding:3vh 3vw;scroll-snap-align:center}
+.slide{width:min(1280px,94vw,calc(94vh * 16 / 9));aspect-ratio:16/9;background:#fff;box-shadow:0 12px 44px rgba(40,30,15,.10);display:grid;grid-template-columns:38% 62%;position:relative;overflow:hidden;font-size:clamp(9px,min(1.12vw,1.99vh),17px)}
+.esq{background:var(--areia);padding:8% 7% 9%;display:flex;flex-direction:column;justify-content:center}
+.dir{padding:5% 6% 8.5% 5.5%;display:flex;flex-direction:column;justify-content:center;gap:1em}
+.kick{font-size:.9em;font-weight:600;color:var(--red);letter-spacing:.02em}
+.perg{font-size:.95em;color:var(--mute);font-style:italic;margin:.2em 0 0}
+.num{font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--red);font-size:6.6em;line-height:.95;margin:.14em 0 .1em}
+.num small{font-size:.38em;font-weight:500;margin-left:.08em}
+.esq h2{font-size:1.9em;line-height:1.15}
+.esq p{color:var(--mute);font-size:1.08em;margin:.8em 0 0}
+.dir h3{font-size:1.45em;line-height:1.2}
+.dir p{margin:0;font-size:1.05em}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:.6em}
+ul.pts li{padding-left:1.1em;position:relative;font-size:1.04em}
+ul.pts li:before{content:"";position:absolute;left:0;top:.6em;width:.45em;height:.45em;border-radius:50%;background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{padding:.42em .7em;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.84em;color:var(--mute);font-weight:600;background:#f5f3ed}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--red-soft);font-weight:600}
+table.ab td:first-child{font-weight:600;white-space:nowrap;color:var(--mute);font-size:.92em}
+table.ab td{width:42%}table.ab td:first-child{width:16%}
+table.ab b{color:var(--red)}
+table.ab{font-size:.9em}table.ab td,table.ab th{padding:.34em .6em;line-height:1.35}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8em 1.05em;font-size:.98em}
+.caixa b{color:var(--red)}
+.nota{font-size:.8em;color:var(--mute)}
+.fonte{font-size:.74em;color:var(--mute);border-top:1px solid var(--line);padding-top:.5em;margin-top:.2em}
+.pe{position:absolute;left:4%;right:4%;bottom:3.2%;display:flex;justify-content:space-between;font-size:.8em;color:var(--mute)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.passos div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75em .9em;font-size:.94em}
+.passos b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.3em;color:var(--red)}
+.pend{display:inline-block;font-size:.78em;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:20px;padding:.15em .7em}
+.vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
+.vazio h3{color:var(--ink);margin-bottom:.5em}
+.vazio ul{margin:.4em 0 0;padding-left:1.2em}
+.ajuda{position:fixed;right:16px;bottom:12px;font-size:12px;color:var(--mute)}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  .tela{min-height:auto;padding:16px}
+  .slide{aspect-ratio:auto;grid-template-columns:1fr;font-size:13px;width:100%}
+  .esq{padding:28px 22px}.dir{padding:22px 18px 48px}
+  .num{font-size:5em}
+  .passos{grid-template-columns:1fr}
+  table.ab td:first-child{white-space:normal}
+  .ajuda{display:none}
+}
+@media print{
+  @page{size:16in 9in;margin:0}
+  html{scroll-snap-type:none}body{background:#fff}
+  .tela{min-height:0;padding:0;page-break-after:always;break-after:page;display:block}
+  .slide{width:16in;height:9in;aspect-ratio:auto;box-shadow:none;font-size:15px}
+  .ajuda{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 · Diagnóstico -->
+<section class="tela" id="s1"><div class="slide">
+  <div class="esq">
+    <div class="kick">1 · Diagnóstico</div>
+    <p class="perg">O que está acontecendo e por que agir agora?</p>
+    <div class="num">R$ 110<small> mil/mês</small></div>
+    <h2>em aquisição só para repor os assinantes que saem</h2>
+    <p>São cerca de 930 cancelamentos por mês em 2026. Cada um custa um CAC de R$ 118 para ser reposto: cerca de três mensalidades e meia de receita líquida da loja.</p>
+  </div>
+  <div class="dir">
+    <h3>O churn subiu em 2026, e a Vitaliza só enxerga 1 de cada 3 saídas a tempo de agir</h3>
+    <div class="passos">
+      <div><b>6,6%/mês</b>de churn em 2026, contra 5,6% em 2025. O pico foi abril: 8,1%</div>
+      <div><b>14.753</b>assinantes pagantes em 30/09/2026. A base cresceu, a perda cresceu junto</div>
+      <div><b>67%</b>das saídas de 2026 vieram da loja (App Store e Google Play), fora do alcance de uma oferta no app</div>
+    </div>
+    <ul class="pts">
+      <li><b>Por que agora:</b> o Strava transforma dados de treino em análise individual desde 2024 e comprou o app de planos Runna em 2025. Personalização virou o padrão do mercado.</li>
+      <li><b>A alta tem pistas sem teste:</b> o reajuste do mensal (R$ 34,90 → R$ 39,90 em 01/03) veio antes do pico de abril, e a campanha de 10/08 nunca foi medida.</li>
+    </ul>
+    <div class="caixa"><b>A pergunta deste deck:</b> em qual caminho investir o Plano de Inteligência de Retenção: reagir quando o assinante pede para sair (A) ou prever a saída e agir antes (B)?</div>
+    <p class="fonte">Fontes: enunciado do case (seções 01 e 03); base limpa do grupo, <code>dados/processados/assinaturas.csv</code>: 8.399 saídas de jan a set/2026, média de 933 por mês; 66,6% por App Store ou Google Play. R$ 110 mil = 933 × CAC de R$ 118 (conta do grupo). Os números de referência do kick-off (27.901 assinantes, churn de 10,2%) contam outra base; usamos a nossa, limpa e com corte em 30/09, como orientou o prof. Fábio.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>1 / 6</span></div>
+</div></section>
+
+<!-- 2 · Quem cancela -->
+<section class="tela" id="s2"><div class="slide">
+  <div class="esq">
+    <div class="kick">2 · Quem cancela</div>
+    <p class="perg">O que os dados dizem?</p>
+    <h2 style="margin-top:.6em">Em construção</h2>
+    <p>Aguarda a reavaliação das personas do Artefato 1.</p>
+  </div>
+  <div class="dir">
+    <div class="vazio">
+      <h3>O que este slide vai ter</h3>
+      <ul>
+        <li>De 3 a 4 segmentos, cada um com nome de comportamento, tamanho (n e % da base), churn, critério de valor e quadrante Valor × Risco</li>
+        <li>O grupo "não acordar" separado, com o motivo de ficar fora da ação</li>
+        <li>O que mudou desde o Artefato 1 (autoavaliação de 24/11 e devolutiva) e por quê</li>
+        <li>Indicação da célula ou do gráfico do notebook de onde sai cada número</li>
+      </ul>
+    </div>
+    <span class="pend">Pendente: reavaliação das personas</span>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>2 / 6</span></div>
+</div></section>
+
+<!-- 3 · As duas apostas -->
+<section class="tela" id="s3"><div class="slide">
+  <div class="esq">
+    <div class="kick">3 · As duas apostas</div>
+    <p class="perg">O que cada caminho entrega?</p>
+    <div class="num">2 de 3</div>
+    <h2>saídas de 2026 passaram pela loja, onde o Caminho A não chega</h2>
+    <p>O case estima o ponto cego do A em um terço dos cancelamentos. Na nossa base ele é o dobro: só quem paga pelo site cancela por um botão que a Vitaliza controla.</p>
+  </div>
+  <div class="dir">
+    <h3>A é mais rápido e mais barato; B é o único que alcança quem sai pela loja</h3>
+    <table class="ab">
+      <tr><th></th><th>Caminho A · reter no cancelamento</th><th>Caminho B · prever e agir antes</th></tr>
+      <tr><td>Como funciona</td><td>Oferta quando o assinante clica em Cancelar</td><td>Score de risco por assinante, a partir do uso; ação antes da saída</td></tr>
+      <tr><td>Alcance</td><td>Só quem cancela pelo site: <b>33% das saídas</b> de 2026 (cerca de 310 por mês)</td><td>Toda a base pagante, inclusive os <b>67%</b> que saem pela loja</td></tr>
+      <tr><td>Impacto</td><td>Recupera de 15% a 25% de quem clica: <b>47 a 78 assinantes por mês</b>, ou R$ 5,5 mil a R$ 9,2 mil de CAC evitado por mês</td><td>Prevenção mais ampla; o tamanho depende do uplift contra grupo controle <span class="pend">Slide 5</span></td></tr>
+      <tr><td>Prazo</td><td>MVP em 4 semanas</td><td>6 semanas de engenharia de dados + cerca de 4 de modelo</td></tr>
+      <tr><td>Risco</td><td>Ponto cego de 2/3 das saídas; ensina o assinante a clicar em Cancelar para ganhar desconto</td><td>Acordar quem a ação faz sair (os parados, 6% da base); depende de pipeline de dados e de um modelo que envelhece</td></tr>
+      <tr><td>Frente ao Strava</td><td>Defensivo: não muda a experiência de quem ainda está na base</td><td>Constrói a personalização que o Strava já vende</td></tr>
+    </table>
+    <p class="fonte">Fontes: alcance da base limpa do grupo (<code>assinaturas.csv</code>, saídas de jan a set/2026 por canal: site 33,4%, loja 66,6%). Recuperação de 15% a 25%, prazos e ponto cego de "um terço": case, via passo a passo do Artefato 2. Impacto do A: 310 × 15% e 25% × CAC de R$ 118 (conta do grupo). Parados: <code>saidas/perfis.md</code>.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>3 / 6</span></div>
+</div></section>
+
+<!-- 4 · A recomendação -->
+<section class="tela" id="s4"><div class="slide">
+  <div class="esq">
+    <div class="kick">4 · A recomendação</div>
+    <p class="perg">O que vocês propõem?</p>
+    <h2 style="margin-top:.6em">Em construção</h2>
+    <p>Depende do threshold do modelo e das personas revistas.</p>
+  </div>
+  <div class="dir">
+    <div class="vazio">
+      <h3>O que este slide vai ter</h3>
+      <ul>
+        <li>Caminho escolhido (A, B ou faseado) em até três argumentos, respondendo à melhor objeção do caminho descartado</li>
+        <li>Threshold, com a frase de precisão ou recall de 24/11 e o antes e depois da calibração de 26/11</li>
+        <li>Segmento atacado primeiro e marcos das semanas 4, 6 e 10</li>
+        <li>Três clientes reais do arquivo: score, segmento, dentro ou fora do corte e a ação</li>
+      </ul>
+    </div>
+    <span class="pend">Pendente: score, precisão e recall do modelo</span>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>4 / 6</span></div>
+</div></section>
+
+<!-- 5 · Plano e métricas -->
+<section class="tela" id="s5"><div class="slide">
+  <div class="esq">
+    <div class="kick">5 · Plano e métricas</div>
+    <p class="perg">Quanto custa, quanto volta e como acompanhamos?</p>
+    <h2 style="margin-top:.6em">Em construção</h2>
+    <p>Depende dos segmentos e do threshold.</p>
+  </div>
+  <div class="dir">
+    <div class="vazio">
+      <h3>O que este slide vai ter</h3>
+      <ul>
+        <li>Playbook: uma linha por segmento (gatilho, degrau e canal, oferta, custo por contato, métrica)</li>
+        <li>ROI com premissas escritas e três cenários de taxa de reversão, dentro do teto de CRM de R$ 40 mil por mês</li>
+        <li>KPIs (churn por segmento, uplift contra controle, payback) e data de reavaliação</li>
+        <li>Mensagem gerada pelo app para um dos três clientes</li>
+      </ul>
+    </div>
+    <span class="pend">Pendente: Slides 2 e 4</span>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>5 / 6</span></div>
+</div></section>
+
+<!-- 6 · Riscos -->
+<section class="tela" id="s6"><div class="slide">
+  <div class="esq">
+    <div class="kick">6 · Riscos</div>
+    <p class="perg">O que pode dar errado e qual é o plano B?</p>
+    <h2 style="margin-top:.6em">Em construção</h2>
+    <p>Fecha depois da recomendação.</p>
+  </div>
+  <div class="dir">
+    <div class="vazio">
+      <h3>O que este slide vai ter</h3>
+      <ul>
+        <li>Os 3 ou 4 riscos que mais ameaçam a recomendação, e por que esses</li>
+        <li>Para cada um: impacto em R$, sinal de alerta e plano B</li>
+        <li>O que acontece com a recomendação se a premissa mais frágil falhar</li>
+      </ul>
+    </div>
+    <span class="pend">Pendente: Slide 4</span>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>6 / 6</span></div>
+</div></section>
+
+<div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>
+<script>
+const telas=[...document.querySelectorAll('.tela')];
+function atual(){let m=0,d=Infinity;telas.forEach((t,i)=>{const v=Math.abs(t.getBoundingClientRect().top);if(v<d){d=v;m=i}});return m}
+document.addEventListener('keydown',e=>{
+  const proxima=['ArrowRight','ArrowDown','PageDown',' '].includes(e.key), anterior=['ArrowLeft','ArrowUp','PageUp'].includes(e.key);
+  if(!proxima&&!anterior)return;
+  e.preventDefault();
+  const i=Math.max(0,Math.min(telas.length-1,atual()+(proxima?1:-1)));
+  telas[i].scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
