@@ -58,6 +58,13 @@ tr.hl td{background:var(--red-soft);font-weight:600}
 }
 .bar{display:inline-block;height:.8em;background:#c9c3b7;border-radius:2px;margin-right:.5em;vertical-align:-.05em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 tr.hl .bar{background:var(--red)}
+.antes{font-size:.72em;color:var(--mute);text-decoration:line-through;margin-left:.35em;font-weight:400}
+.num .antes{font-family:Inter,system-ui,sans-serif;font-size:.16em;vertical-align:.4em;margin-left:.6em}
+.perf{display:block;font-size:.72em;color:var(--mute);font-weight:400;line-height:1.25;margin-top:.05em}
+.rev{display:inline-block;font-size:.78em;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:20px;padding:.15em .7em;margin-top:.9em}
+table.seg td{padding:.3em .65em}
+#s2 .dir{gap:.8em;padding-top:4.5%;padding-bottom:8%}
+#s2 .nota{font-size:.8em}
 </style>
 </head>
 <body>
@@ -77,59 +84,61 @@ tr.hl .bar{background:var(--red)}
       <li><b>70% pagam pela loja</b> (App Store ou Google Play): o cancelamento acontece fora do app, sem motivo declarado.</li>
       <li>Para agir antes, a Vitaliza precisa de <b>sinais de uso</b>, não da pesquisa de saída, que só 10% respondem.</li>
     </ul>
+    <p class="nota" style="margin-bottom:-.4em">Quem são os assinantes de 31/07</p>
     <div class="passos">
-      <div><b>14.753</b>a base limpa reproduz o número oficial do case</div>
-      <div><b>3</b>problemas de qualidade corrigidos, como a tabela de uso que ignorava treinos de relógio</div>
-      <div><b>28</b>decisões registradas, cada uma com critério e linhas afetadas</div>
+      <div><b>59%</b>no plano anual, que só pode sair na renovação</div>
+      <div><b>62%</b>sem relógio conectado: o uso que a Vitaliza vê é o do app</div>
+      <div><b>27%</b>entraram por saúde, física ou mental; só 15% por desempenho</div>
     </div>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia</span><span>1 / 3</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>1 / 3</span></div>
 </div></section>
 
 <!-- 2 -->
 <section class="tela" id="s2"><div class="slide">
   <div class="esq">
     <div class="kick">2 · O que os dados mostram</div>
-    <div class="num">37%</div>
-    <h2>das saídas vêm dos esporádicos, só 20% da base</h2>
+    <div class="num">38%<span class="antes">37%</span></div>
+    <h2>das saídas vêm dos esporádicos, só 21% da base</h2>
     <p>Assinantes antigos, quase todos do plano anual, que foram parando de treinar.</p>
+    <span class="rev">Revisto após a correção do professor</span>
   </div>
   <div class="dir">
     <h3>Cinco grupos de comportamento entre os 14.032 pagantes de 31/07</h3>
-    <table>
+    <table class="seg">
       <tr><th>Segmento</th><th class="n">% da base</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th></tr>
-      <tr><td>Ativos ao ar livre</td><td class="n">34%</td><td class="n"><span class="bar" style="width:1.16em"></span>13%</td><td class="n">23%</td></tr>
-      <tr><td>Ativos em ambiente fechado</td><td class="n">28%</td><td class="n"><span class="bar" style="width:0.99em"></span>11%</td><td class="n">17%</td></tr>
-      <tr><td>Novatos</td><td class="n">12%</td><td class="n"><span class="bar" style="width:1.61em"></span>18%</td><td class="n">13%</td></tr>
-      <tr class="hl"><td>Esporádicos</td><td class="n">20%</td><td class="n"><span class="bar" style="width:4.66em"></span>52%</td><td class="n">37%</td></tr>
-      <tr><td>Parados</td><td class="n">6%</td><td class="n"><span class="bar" style="width:6.00em"></span>67%</td><td class="n">11%</td></tr>
+      <tr><td>Ativos ao ar livre<span class="perf">2,5 treinos/semana, 81% correndo ou pedalando · 10 meses de casa · metade no anual</span></td><td class="n">34%</td><td class="n"><span class="bar" style="width:1.12em"></span>13%</td><td class="n">22%<span class="antes">23%</span></td></tr>
+      <tr><td>Ativos em ambiente fechado<span class="perf">2,3 treinos/semana, 86% em força, funcional e yoga · 10 meses · metade no anual</span></td><td class="n">28%</td><td class="n"><span class="bar" style="width:0.96em"></span>11%</td><td class="n">16%<span class="antes">17%</span></td></tr>
+      <tr><td>Novatos<span class="perf">1 mês de casa, menos de 1 treino/semana · 62% no mensal · 28% vieram por influenciador</span></td><td class="n">12%</td><td class="n"><span class="bar" style="width:1.58em"></span>18%</td><td class="n">12%<span class="antes">13%</span></td></tr>
+      <tr class="hl"><td>Esporádicos<span class="perf">1 treino a cada 2 semanas, 3 semanas sem treinar · 10 meses · 82% no anual</span></td><td class="n">21%<span class="antes">20%</span></td><td class="n"><span class="bar" style="width:4.84em"></span>54%<span class="antes">52%</span></td><td class="n">38%<span class="antes">37%</span></td></tr>
+      <tr><td>Parados<span class="perf">nenhum treino em 12 semanas · 99% no anual · quase não procuram o suporte</span></td><td class="n">6%</td><td class="n"><span class="bar" style="width:6.00em"></span>67%</td><td class="n">11%</td></tr>
     </table>
-    <div class="caixa"><b>O sinal de alerta:</b> até 7 dias sem treinar, a saída fica abaixo da média; a partir de 8 dias, ela dobra (de 12% para 22% ou mais). E 56% de quem saiu no trimestre não tinha desligado a renovação quando ele começou: para eles, o uso é o único aviso.</div>
-    <p class="nota">* Entre quem podia sair: mensais e anuais com renovação na janela. O anual só sai na renovação; sem essa correção, ele pareceria reter mais do que retém.</p>
+    <p class="nota">* Entre quem podia sair (mensais e anuais com renovação na janela). <b>Riscado: número da entrega de 13/11.</b> Após a correção, quem não treinou virou segmento por regra e os minutos por treino saíram do agrupamento; 2% dos assinantes trocaram de segmento.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia</span><span>2 / 3</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>2 / 3</span></div>
 </div></section>
 
 <!-- 3 -->
 <section class="tela" id="s3"><div class="slide">
   <div class="esq">
     <div class="kick">3 · A decisão</div>
-    <div class="num">8<small> dias</small></div>
+    <div class="num">8–10<small> dias</small><span class="antes">8 dias</span></div>
     <h2>sem treinar é o gatilho para agir</h2>
-    <p>Começando pelos esporádicos, antes da renovação.</p>
+    <p>Em três janelas, o salto da saída aparece entre o 8º e o 10º dia. Começando pelos esporádicos, antes da renovação.</p>
+    <span class="rev">Revisto após a correção do professor</span>
   </div>
   <div class="dir">
     <h3>O que a Vitaliza faria diferente com cada grupo</h3>
     <table class="dec">
       <tr><th>Segmento</th><th>Ação</th></tr>
-      <tr class="hl"><td>Esporádicos</td><td>Prioridade: contato a partir de 8 dias sem treino, começando por quem renova primeiro (o WhatsApp tem teto de 1.500 mensagens por mês)</td></tr>
-      <tr><td>Novatos</td><td>Boas-vindas e primeiro plano de treino</td></tr>
+      <tr class="hl"><td>Esporádicos</td><td>Prioridade: contato entre 8 e 10 dias sem treino, começando por quem renova primeiro; metade tem relógio, um canal direto (o WhatsApp tem teto de 1.500 mensagens por mês)</td></tr>
+      <tr><td>Novatos</td><td>Boas-vindas e primeiro plano de treino, na linguagem do influenciador que trouxe 28% deles</td></tr>
       <tr><td>Parados</td><td>Testar com grupo de controle: o contato pode lembrar que pagam por algo que não usam</td></tr>
-      <tr><td>Ativos</td><td>Manter por canais baratos: desafios para quem treina ao ar livre, conteúdo novo para quem treina em casa</td></tr>
+      <tr><td>Ativos</td><td>Manter por canais baratos: desafios e GPS que funcione para quem treina ao ar livre (16% abriram chamado, quase metade técnico), conteúdo novo para quem treina em casa</td></tr>
     </table>
-    <div class="caixa"><b>Limites:</b> o agrupamento descreve grupos, não prevê quem vai sair (um ativo pode sair, um parado pode renovar), e os grupos se tocam nas bordas (silhueta de 0,29). O próximo passo é o modelo de risco individual e a leitura da campanha de agosto, para saber se o contato muda o desfecho.</div>
+    <div class="caixa"><b>Limites:</b> o agrupamento descreve grupos, não prevê quem vai sair (um ativo pode sair, um parado pode renovar), e os grupos se tocam nas bordas (silhueta de 0,26<span class="antes">0,29</span>). O próximo passo é o modelo de risco individual e a leitura da campanha de agosto, para saber se o contato muda o desfecho.</div>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia</span><span>3 / 3</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>3 / 3</span></div>
 </div></section>
 
 <div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>

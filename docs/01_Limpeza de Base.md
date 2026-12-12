@@ -4,6 +4,8 @@ Registro do processo de limpeza da base da Vitaliza, em ordem cronológica. O ob
 claro **por que** cada passo foi dado, e não só o que foi feito. As decisões pontuais (motivo,
 critério e número de linhas) ficam também no [`decisoes.md`](../decisoes.md).
 
+> **Revisto em 12/12/2026, após a correção do professor.** As contas de teste saem só pelo e-mail `@vitaliza.com.br`, nas três tabelas, e o campo `sistema` foi padronizado. As tabelas de assinaturas e eventos não mudaram. Ver [`docs/05_Revisao pos-devolutiva.md`](05_Revisao%20pos-devolutiva.md).
+
 ---
 
 ## Etapa 1 · Partir da pergunta de negócio
