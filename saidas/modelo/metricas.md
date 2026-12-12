@@ -1,0 +1,89 @@
+# Métricas do modelo de churn · Grupo 2
+
+Gerado por `notebooks/06_modelo_churn.ipynb`. A coluna **Origem** indica a célula `[Cnn]` que produz o número.
+
+## População e rótulo
+
+| Número | Valor | Origem |
+| :-- | --: | :-- |
+| Pagantes em 31/07/2026 | 14.032 | C04 |
+| Saída em 60 dias, base toda | 10,5% | C04 |
+| Podiam sair na janela (treino do M1) | 7.089 | C04 |
+| Saída entre quem podia sair | 20,6% | C04 |
+| Podiam sair com a renovação ligada (treino do M2) | 6.306 | C05 |
+| Saída com a renovação ligada | 11,1% | C05 |
+| Saída com a renovação desligada | 96,7% | C04 |
+
+## Desempenho (teste de 25%, estratificado)
+
+| Modelo | Método | ROC-AUC CV | PR-AUC CV | ROC-AUC teste | PR-AUC teste | Origem |
+| :-- | :-- | --: | --: | --: | --: | :-- |
+| M1 (com renovação desligada) | Random Forest | 0.837 ± 0.015 | 0.742 ± 0.014 | 0,825 | 0,693 | C07 |
+| M1 (com renovação desligada) | Regressão logística | 0.835 ± 0.015 | 0.740 ± 0.017 | 0,813 | 0,693 | C07 |
+| M1 (com renovação desligada) | Regra: dias sem treino | — | — | 0,748 | 0,482 | C07 |
+| M1 (com renovação desligada) | Sorteio (saída média) | — | — | 0,500 | 0,206 | C07 |
+| M2 (sem renovação desligada) | Random Forest | 0.644 ± 0.018 | 0.207 ± 0.031 | 0,683 | 0,190 | C07 |
+| M2 (sem renovação desligada) | Regressão logística | 0.637 ± 0.019 | 0.195 ± 0.023 | 0,682 | 0,202 | C07 |
+| M2 (sem renovação desligada) | Regra: dias sem treino | — | — | 0,613 | 0,182 | C07 |
+| M2 (sem renovação desligada) | Sorteio (saída média) | — | — | 0,500 | 0,112 | C07 |
+
+Fora da dobra, na população toda: M1 ROC-AUC 0,831 e PR-AUC 0,724; M2 ROC-AUC 0,655 e PR-AUC 0,192 (C11).
+
+## Matriz de confusão no teste
+
+| Modelo | Regra | VP | FP | FN | VN | Precisão | Recall | Origem |
+| :-- | :-- | --: | --: | --: | --: | --: | --: | :-- |
+| M1 (com renovação desligada) | Random Forest, score ≥ 0,50 | 206 | 105 | 159 | 1303 | 66,2% | 56,4% | C08 |
+| M1 (com renovação desligada) | Logística, score ≥ 0,50 | 200 | 63 | 165 | 1345 | 76,0% | 54,8% | C08 |
+| M1 (com renovação desligada) | 8+ dias sem treino | 194 | 192 | 171 | 1216 | 50,3% | 53,2% | C08 |
+| M2 (sem renovação desligada) | Random Forest, score ≥ 0,50 | 103 | 429 | 73 | 972 | 19,4% | 58,5% | C08 |
+| M2 (sem renovação desligada) | Logística, score ≥ 0,50 | 122 | 570 | 54 | 831 | 17,6% | 69,3% | C08 |
+| M2 (sem renovação desligada) | 8+ dias sem treino | 48 | 202 | 128 | 1199 | 19,2% | 27,3% | C08 |
+
+## Variáveis mais importantes (queda da PR-AUC ao embaralhar, teste)
+
+| Modelo | Variável | Queda | Origem |
+| :-- | :-- | --: | :-- |
+| M2 | dias_sem_treino | 0,038 | C10 |
+| M2 | tempo_casa_dias | 0,024 | C10 |
+| M2 | treinos_semana | 0,008 | C10 |
+| M2 | sessoes_app_mes | 0,003 | C10 |
+| M2 | pct_ar_livre | 0,001 | C10 |
+| M1 | renov_desligada | 0,315 | C10 |
+| M1 | dias_sem_treino | 0,028 | C10 |
+| M1 | tempo_casa_dias | 0,014 | C10 |
+| M1 | pct_ar_livre | 0,003 | C10 |
+| M1 | sessoes_app_mes | 0,001 | C10 |
+
+## Economia e cortes
+
+| Número | Valor | Origem |
+| :-- | --: | :-- |
+| Custo de um FN, geral (valor potencial mediano, CAC R$ 118) | R$ 474,64 | C12 |
+| Custo de um FN, esporádicos | R$ 474,64 | C12 |
+| Custo de um FP | WhatsApp R$ 0,40 + oferta (R$ 25 anual, R$ 35,91 mensal) | C13 |
+| Corte geral | 0,55 | C14 |
+| Precisão / recall no corte geral | 19,5% / 36,5% | C13, C14 |
+| Corte dos Esporádicos | 0,45 | C14 |
+| Precisão / recall no corte dos Esporádicos | 23,2% / 93,4% | C13, C14 |
+| Caminho A: atendimentos de CS por mês | 292 de 300 | C12 |
+| Caminho B: WhatsApps por mês | 660 de 1.500 | C14 |
+| Custo do mês (A + B) | R$ 37.131 de R$ 40.000 | C14 |
+
+## Base de 30/09/2026 (14.753 pagantes), por persona
+
+| Persona | Pagantes | Podem sair até 29/11 | Caminho A | Elegíveis ao B | Acima do corte | Contatados | Origem |
+| :-- | --: | --: | --: | --: | --: | --: | :-- |
+| Esporádico com renovação à vista | 2.630 | 903 | 425 | 478 | 318 | 743 | C15 |
+| Ativo regular | 9.262 | 5.257 | 125 | 5.132 | 472 | 597 | C15 |
+| Novato recém-chegado | 2.040 | 1.263 | 35 | 1.228 | 530 | 565 | C15 |
+| Pagante parado | 821 | 204 | 119 | 85 | 85 | 0 | C15 |
+| Total | 14.753 | 7.627 | 704 | 6.923 | 1.405 | 1.905 | C15 |
+
+## Três clientes de 30/09
+
+| Caso | user_id | Score | Corte | Persona | Plano | Canal | Dias sem treino | Corte | Ação | Origem |
+| :-- | :-- | --: | --: | :-- | :-- | :-- | --: | :-- | :-- | :-- |
+| (a) | u_0055bddd | 0,800 | 0,45 | Esporádico com renovação à vista | anual | web_pix | 70 | dentro (acima) | Caminho B: WhatsApp + oferta | C16 |
+| (b) | u_0597e6f3 | 0,550 | 0,55 | Novato recém-chegado | mensal | app_store | 3 | fora (abaixo) | rotina: push e e-mail | C16 |
+| (c) | u_b4613e1b | 0,775 | 0,55 | Pagante parado | anual | web_pix | 85 | dentro (acima) | nenhum contato (não acordar) | C16 |
