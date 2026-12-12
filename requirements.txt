@@ -102,3 +102,9 @@ wcwidth==0.9.4
 webcolors==25.10.0
 webencodings==0.6.1
 websocket-client==1.9.2
+fastapi==0.168.0
+marimo==0.26.1
+pydantic==2.14.4
+python-dotenv==1.2.4
+starlette==1.10.0
+uvicorn==0.56.0

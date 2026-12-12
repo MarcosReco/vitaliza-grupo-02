@@ -65,6 +65,11 @@ tr.hl .bar{background:var(--red)}
 table.seg td{padding:.3em .65em}
 #s2 .dir{gap:.8em;padding-top:4.5%;padding-bottom:8%}
 #s2 .nota{font-size:.8em}
+table.mod td{padding:.38em .65em}
+.shot{width:100%;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px rgba(40,30,15,.08)}
+#s6 .dir{padding-top:3.5%;padding-bottom:8%;gap:.7em}
+#s6 ul.pts{gap:.45em}
+#s5 .dir,#s4 .dir{gap:.8em;padding-top:4%;padding-bottom:8%}
 </style>
 </head>
 <body>
@@ -91,7 +96,7 @@ table.seg td{padding:.3em .65em}
       <div><b>27%</b>entraram por saúde, física ou mental; só 15% por desempenho</div>
     </div>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>1 / 3</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>1 / 6</span></div>
 </div></section>
 
 <!-- 2 -->
@@ -115,7 +120,7 @@ table.seg td{padding:.3em .65em}
     </table>
     <p class="nota">* Entre quem podia sair (mensais e anuais com renovação na janela). <b>Riscado: número da entrega de 13/11.</b> Após a correção, quem não treinou virou segmento por regra e os minutos por treino saíram do agrupamento; 2% dos assinantes trocaram de segmento.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>2 / 3</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>2 / 6</span></div>
 </div></section>
 
 <!-- 3 -->
@@ -138,7 +143,80 @@ table.seg td{padding:.3em .65em}
     </table>
     <div class="caixa"><b>Limites:</b> o agrupamento descreve grupos, não prevê quem vai sair (um ativo pode sair, um parado pode renovar), e os grupos se tocam nas bordas (silhueta de 0,26<span class="antes">0,29</span>). O próximo passo é o modelo de risco individual e a leitura da campanha de agosto, para saber se o contato muda o desfecho.</div>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>3 / 3</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>3 / 6</span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="tela" id="s4"><div class="slide">
+  <div class="esq">
+    <div class="kick">4 · O modelo</div>
+    <div class="num">0,68</div>
+    <h2>de AUC para prever quem sai antes de desligar a renovação</h2>
+    <p>Random Forest treinado nos 6.306 pagantes de 31/07 que podiam sair em 60 dias e ainda estavam com a renovação ligada. Ordena o risco melhor que a regra dos dias sem treino.</p>
+  </div>
+  <div class="dir">
+    <h3>Quem já desligou a renovação sai em 97% dos casos: esse sinal dispensa modelo</h3>
+    <table class="mod">
+      <tr><th>Modelo (teste de 25%)</th><th class="n">ROC-AUC</th><th class="n">PR-AUC</th><th class="n">Sorteio</th></tr>
+      <tr><td>M1 · com a renovação desligada (7.089)</td><td class="n">0,83</td><td class="n">0,69</td><td class="n">0,21</td></tr>
+      <tr class="hl"><td>M2 · sem ela, modelo do Caminho B (6.306)</td><td class="n">0,68</td><td class="n">0,19</td><td class="n">0,11</td></tr>
+      <tr><td>Regressão logística (mesmas variáveis do M2)</td><td class="n">0,68</td><td class="n">0,20</td><td class="n"></td></tr>
+      <tr><td>Regra: dias sem treino (base do M2)</td><td class="n">0,61</td><td class="n">0,18</td><td class="n"></td></tr>
+    </table>
+    <ul class="pts">
+      <li><b>O que pesa:</b> dias sem treino, tempo de casa e treinos por semana. Segmento, canal, plano e indicação não acrescentam nada além do uso.</li>
+      <li><b>Onde acerta mais:</b> nos esporádicos (AUC de 0,67 no segmento, recall de 87%). Nos novatos quase não separa (0,54).</li>
+    </ul>
+    <div class="caixa"><b>Limites:</b> uma janela só (31/07 → 60 dias), que contém a campanha de agosto; o score ordena o risco, não é a probabilidade de sair; o Random Forest empata com a logística nesta base.</div>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>4 / 6</span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="tela" id="s5"><div class="slide">
+  <div class="esq">
+    <div class="kick">5 · O corte</div>
+    <div class="num">0,45</div>
+    <h2>é o corte dos esporádicos: encontra 93% de quem vai sair</h2>
+    <p>Um esporádico perdido custa R$ 475 (12 meses de margem + CAC de R$ 118); um contato a mais custa R$ 0,40 de WhatsApp e até R$ 36 de oferta. Nas demais personas, o corte é 0,55, e quem o define é o teto de R$ 40 mil.</p>
+  </div>
+  <div class="dir">
+    <h3>A base de 30/09 com os dois cortes: 1.905 contatos em 60 dias</h3>
+    <table class="mod">
+      <tr><th>Persona</th><th class="n">Pagantes</th><th class="n">Caminho A (CS)</th><th class="n">Acima do corte (B)</th><th class="n">Contatados</th></tr>
+      <tr class="hl"><td>Esporádico com renovação à vista</td><td class="n">2.630</td><td class="n">425</td><td class="n">318</td><td class="n">743</td></tr>
+      <tr><td>Ativo regular</td><td class="n">9.262</td><td class="n">125</td><td class="n">472</td><td class="n">597</td></tr>
+      <tr><td>Novato recém-chegado</td><td class="n">2.040</td><td class="n">35</td><td class="n">530</td><td class="n">565</td></tr>
+      <tr><td>Pagante parado · não acordar</td><td class="n">821</td><td class="n">119</td><td class="n">85</td><td class="n">0</td></tr>
+    </table>
+    <div class="passos">
+      <div><b>292 / 300</b>atendimentos de CS por mês no Caminho A</div>
+      <div><b>660 / 1.500</b>WhatsApps por mês no Caminho B</div>
+      <div><b>R$ 37,1 mil</b>do teto de R$ 40 mil de CRM no mês</div>
+    </div>
+    <div class="caixa">Para o segmento <b>Esporádico</b>, acreditamos que o <b>recall</b> pesa mais porque deixá-lo de fora custa muito mais que falar com quem ficaria. Queremos verificar se o WhatsApp reduz a saída dos esporádicos acima do corte contra um grupo controle sorteado.</div>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>5 / 6</span></div>
+</div></section>
+
+<!-- 6 -->
+<section class="tela" id="s6"><div class="slide">
+  <div class="esq">
+    <div class="kick">6 · Do score à mensagem</div>
+    <div class="num">&lt;1<small>¢ de dólar</small></div>
+    <h2>por mensagem de retenção escrita pela IA a partir do score</h2>
+    <p>O app carrega o modelo, mostra o score e a persona e monta o prompt com o briefing de 7 campos e as variáveis do assinante. A IA (via OpenRouter) escreve; uma checagem automática confere o texto contra o briefing.</p>
+    <span class="rev">Briefing provisório até a versão de Negócios</span>
+  </div>
+  <div class="dir">
+    <img class="shot" src="modelo/app_cliente_a_slide.png" alt="App de retenção: cliente esporádico com score 0,80, acima do corte de 0,45, e a mensagem de WhatsApp gerada pela IA">
+    <ul class="pts">
+      <li><b>Nunca diz</b> score, risco, segmento nem "cancelar"; usa só dados permitidos, sem nome, e-mail ou idade.</li>
+      <li><b>Pagante parado:</b> o app bloqueia a geração, mesmo com score alto.</li>
+      <li><b>Modelo encapsulado:</b> API local com <code>/saude</code> e <code>/prever</code>, que o app e o CRM podem chamar.</li>
+    </ul>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>6 / 6</span></div>
 </div></section>
 
 <div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>

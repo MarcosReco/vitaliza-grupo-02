@@ -32,3 +32,10 @@ arquivos localmente.
 - `CLAUDE.md`: aponta para o `AGENTS.md`.
 - `decisoes.md`: registro de toda decisão de limpeza, com motivo, critério e linhas afetadas.
 - `.gitignore`: o que fica fora do repositório (dados, `.env`, ambiente virtual, caches).
+
+## Artefato 2 · Tecnologia
+
+- **Modelo de churn:** `notebooks/06_modelo_churn.ipynb` e `docs/06_Modelo de churn.md` (métricas em `saidas/modelo/metricas.md`).
+- **App de retenção** (modelo + IA generativa): dois cliques em `abrir_app.bat`. Como funciona: `docs/07_App de retencao.md`.
+- **Modelo encapsulado (API local):** dois cliques em `abrir_api.bat` (rotas `/saude` e `/prever`).
+- Antes da primeira vez: `.venv\Scripts\python src\prepara_base_app.py` e a chave `OPENROUTER_API_KEY` no `.env`.
