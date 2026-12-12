@@ -10,7 +10,7 @@ campos da Aula 9 (08/12/2026). É a segunda metade do Slide 5 do Board Deck. Ver
 - **Quantos são:** 2.630 assinantes em 30/09/2026 (18% dos 14.753 pagantes). Respondem por 39% das saídas, e
   54% deles saem em 60 dias. Fontes: `notebooks/04b_personas_revisao.ipynb`, células 8 e 14, e
   `segmentos_30set.csv`.
-- **Quando a mensagem dispara:** score do modelo M2 acima do corte (*valor final a confirmar pela Tecnologia*)
+- **Quando a mensagem dispara:** score do modelo M2 de 0,40 ou mais (corte do esporádico: maior recall com precisão de pelo menos 20%; `06_modelo_churn.ipynb`, C14)
   e renovação automática **ainda ligada**. Quem acaba de cruzar a faixa de 8 a 10 dias sem treinar recebe a
   mensagem nesse momento; quem já passou dela entra na primeira rodada. Quem já desligou a renovação vai para
   o CS (contato humano, Caminho A), não para a GenAI.

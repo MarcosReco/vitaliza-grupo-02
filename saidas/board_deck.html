@@ -50,7 +50,7 @@ table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-heig
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
 @media (max-width:760px){.duas{grid-template-columns:1fr}}
 table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!important}#s6 .dir{gap:.7em;padding-top:4%}table.rk td:first-child{width:22%!important;color:var(--ink)}
-#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
+#s4 .caixa,#s4 .pts{font-size:.9em}#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
 .vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
 .vazio h3{color:var(--ink);margin-bottom:.5em}
 .vazio ul{margin:.4em 0 0;padding-left:1.2em}
@@ -165,19 +165,19 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <p>Quem desliga a renovação sai em 97% dos casos, e a loja avisa a Vitaliza. Entre esse aviso e o fim do período pago, a pessoa ainda é assinante.</p>
   </div>
   <div class="dir">
-    <h3>Recomendamos um caminho faseado: agir já no aviso de renovação desligada e, até a semana 10, prever a saída antes dele</h3>
+    <h3>Recomendamos um caminho faseado: agir já no aviso de renovação desligada e prever a saída antes dele até a semana 10</h3>
     <ul class="pts">
-      <li><b>Retém antes do modelo ficar pronto:</b> o contato entre os dois avisos alcança metade das saídas, inclusive pela loja. Responde ao prazo do B.</li>
-      <li><b>O modelo pega o esporádico antes de ele decidir:</b> com 8 a 10 dias sem treinar, antes de desligar a renovação. Responde ao ponto cego do A.</li>
+      <li><b>Retém antes do modelo ficar pronto:</b> o contato entre os avisos alcança metade das saídas, inclusive pela loja.</li>
+      <li><b>O modelo pega o esporádico antes de ele decidir:</b> antes de ele desligar a renovação. Fecha o ponto cego do A.</li>
       <li><b>Primeiro alvo: o esporádico com renovação à vista</b> (39% das saídas). O parado fica fora de todo contato.</li>
     </ul>
-    <div class="caixa"><b>Threshold:</b> <span class="pend">corte · precisão · recall · quantos o corte alcança</span><br><b>Nossa frase de 24/11 e a calibração de 26/11:</b> <span class="pend">a preencher</span></div>
+    <div class="caixa"><b>Corte do esporádico: 0,40</b>, o de maior recall com pelo menos 1 em 5 contatados saindo de fato (precisão de 21%, recall de 95%). O corte de menor custo (0,25) mandaria mensagem a muita gente que fica. Hoje alcança 352 esporádicos, além dos 425 no aviso. <b>Limite:</b> o score separa pouco (AUC de 0,68); ordena a fila, e o sinal forte segue sendo a renovação desligada. <span class="pend">Frase de 24/11: a preencher</span></div>
     <div class="passos">
       <div><b>Semana 4</b>CS liga para o esporádico no intervalo entre os avisos (até 300 por mês), com grupo controle sorteado</div>
       <div><b>Semana 6</b>Base de uso atualizada por dia e primeira leitura do piloto contra o controle</div>
       <div><b>Semana 10</b>Score semanal no ar, mensagem gerada pelo app e decisão de escalar ou parar pelo uplift</div>
     </div>
-    <p class="fonte">Três clientes reais com score e decisão: <span class="pend">a preencher com o modelo</span>. Fontes: renovação desligada em 31/07, com 783 pessoas, 96,7% de saída e 51,9% das saídas em 60 dias (<code>04b</code>, célula 11); os dois avisos da loja, no enunciado (lacuna 2).</p>
+    <p class="fonte">Três clientes e a mensagem do app: Anexo A1. Fontes: <code>04b</code>, célula 11; enunciado, lacuna 2; <code>06_modelo_churn.ipynb</code>, células C07, C14 e C15.</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>4 / 6</span></div>
 </div></section>
@@ -227,6 +227,27 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <p class="fonte">Fontes: <code>04b</code>, célula 17 (campanha de 10/08: esporádico com cupom −0,2 pp, novato com desafio −7,2 pp, parado +8 pp, sem significância), célula 29 (orçamento) e célula 11 (48% sem aviso). Parado: +8 pp × 821 × R$ 322 (premissa do grupo). LGPD, Lei 13.709/2018.</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>6 / 6</span></div>
+</div></section>
+
+<!-- Anexo A1 · Três clientes -->
+<section class="tela" id="a1"><div class="slide">
+  <div class="esq">
+    <div class="kick">Anexo A1 · Do score à mensagem</div>
+    <p class="perg">O que a Vitaliza faz com três clientes reais?</p>
+    <h2 style="margin-top:.6em">O mesmo corte decide quem recebe, e o app escreve a mensagem do esporádico</h2>
+    <p>O app lê o mesmo modelo, o mesmo corte e o mesmo briefing deste deck. O parado é bloqueado no próprio app.</p>
+  </div>
+  <div class="dir">
+    <table class="seg">
+      <tr><th>Cliente (30/09)</th><th class="n">Score</th><th class="n">Corte</th><th>Persona</th><th>O que a Vitaliza faz</th></tr>
+      <tr class="hl"><td>u_0055bddd<span class="perf">anual · Pix · 70 dias sem treino</span></td><td class="n">0,80</td><td class="n">0,40</td><td>Esporádico</td><td>Dentro do corte: WhatsApp sem oferta, com a mensagem abaixo</td></tr>
+      <tr><td>u_b083cd64<span class="perf">mensal · App Store · 6 dias sem treino</span></td><td class="n">0,38</td><td class="n">0,40</td><td>Esporádico</td><td>Fora do corte: sem contato. Ficou de fora porque o Conselho aceitou esse risco, não porque o modelo errou</td></tr>
+      <tr><td>u_b4613e1b<span class="perf">anual · Pix · 85 dias sem treino</span></td><td class="n">0,78</td><td class="n">0,55</td><td>Pagante parado</td><td>Score alto, mas nenhum contato: "não acordar"</td></tr>
+    </table>
+    <img src="modelo/app_cliente_a_slide.png" alt="Tela do app com o score 0,80, o corte 0,40, a persona Esporádico e a mensagem de WhatsApp gerada para o cliente u_0055bddd" style="width:100%;max-height:16em;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:10px">
+    <p class="fonte">Fontes: <code>saidas/modelo/tres_clientes.csv</code> e <code>06_modelo_churn.ipynb</code>, célula C16; captura do app de retenção (<code>src/app_retencao.py</code>, branch <code>app-v1</code>), com a mensagem gerada pelo Claude Sonnet 5.5 via OpenRouter, a US$ 0,004, a partir do briefing de Negócios (<code>saidas/briefing_genai_esporadico.md</code>).</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>Anexo A1</span></div>
 </div></section>
 
 <div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>
