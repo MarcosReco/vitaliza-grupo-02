@@ -26,9 +26,9 @@ URL = "https://openrouter.ai/api/alpha/decisions"
 MODELO = "typesafe/jev-1.13"
 CONF_MIN = 0.6
 ARQ_BANCO = RAIZ / "saidas" / "modelo" / "banco_mensagens.json"
-# Regra de fechamento do banco: fica no ar só o que TODOS os avaliadores aprovarem. Desligada até a revisão do
-# Marcos (issue #5); com ela desligada, valem todas as mensagens aprovadas nas checagens automáticas.
-EXIGIR_REVISAO = os.getenv("VITALIZA_EXIGIR_REVISAO") == "1"
+# Regra de fechamento do banco: fica no ar só o que TODOS os avaliadores aprovaram (Rogerio e Marcos, issue #5;
+# 23 de 54 em 15/12/2026). VITALIZA_EXIGIR_REVISAO=0 volta a aceitar tudo que passou nas checagens automáticas.
+EXIGIR_REVISAO = os.getenv("VITALIZA_EXIGIR_REVISAO", "1") != "0"
 ORDEM_TEMPO = ["chegou há pouco", "há alguns meses com a gente", "há quase um ano com a gente",
                "há mais de um ano com a gente", "há bastante tempo com a gente"]
 

@@ -63,12 +63,15 @@ push de Novato (fica fora) e os dois roteiros de CS do Esporádico (m49 e m50): 
 briefing do Esporádico a proibição de falar em desconto e renovação, e o roteiro saía sem a oferta. O prompt foi
 corrigido em 15/12/2026 e só essas duas mensagens foram geradas de novo (US$ 0,01); hoje 53 de 54 passam.
 
-**Revisão humana e regra de fechamento.** Fica no ar só o que os dois avaliadores aprovarem
-(`VITALIZA_EXIGIR_REVISAO=1` liga o filtro, depois da revisão do Marcos, issue #5). O Rogerio aprovou 31 das 51
-mensagens da primeira geração (15/12/2026); m49 e m50 esperam a revisão dos dois. Simulando o banco fechado só com as
-aprovações dele, todas as combinações têm candidata, exceto o CS do Esporádico até m49 e m50 serem aprovadas. Em 31
-combinações a regra por chave acha o texto exato e, nas outras 21, cai no texto aprovado mais próximo (mesmo tipo de
-treino e a faixa de tempo de casa vizinha).
+**Revisão humana e regra de fechamento.** Fica no ar só o que os dois avaliadores aprovaram. O banco foi fechado
+em 15/12/2026: o Rogerio aprovou 33 das 53 mensagens que passaram nas checagens, o Marcos aprovou 36 (issue #5) e
+**23 ficaram no ar**. O motivo de cada reprovação está em `revisao_humana`, no próprio banco; o mais comum foi
+"repetitivo". O filtro vem ligado no `jev_escolha.py` (`VITALIZA_EXIGIR_REVISAO=0` o desliga, só para teste).
+
+Com o banco fechado, todo grupo de persona, ação, variante e plano tem pelo menos uma candidata: o Jev nunca fica
+sem opção. Das 54 combinações de perfil do banco, 23 têm o texto exato aprovado; nas outras 31, a regra por chave (a
+que vale quando o Jev fica abaixo de 60% de confiança) cai no texto aprovado mais próximo: mesmo tipo de treino e a
+faixa de tempo de casa vizinha.
 
 **O que vai para o Jev:** persona, segmento, score, corte, ação, tipo de treino preferido e tempo de casa em faixa,
 além dos textos candidatos. Nada de nome, contato, `user_id` nem dado de saúde.
