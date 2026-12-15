@@ -12,7 +12,7 @@ import time
 import httpx
 from dotenv import load_dotenv
 
-from briefings import BRIEFINGS, OFERTA_CS, ROTEIRO_CS, VARIANTES
+from briefings import BRIEFINGS, OFERTA_CS, ROTEIRO_CS, VARIANTES, VARIANTES_POR_PERSONA
 from vitaliza_modelo import RAIZ
 
 load_dotenv(RAIZ / ".env")
@@ -76,11 +76,16 @@ def montar_prompt(c: dict, variante: str = "A") -> tuple[list[dict], dict]:
         b["canal_formato"] = "Nenhuma mensagem do Caminho B (abaixo do corte ou fora da janela)."
     ctx["oferta"] = oferta
     esporadico_b = ctx["persona"].startswith("Esporádico") and b["tipo"] == "B"
-    ctx["variante"] = VARIANTES[variante] if esporadico_b else None
+    ativo_b = ctx["persona"].startswith("Ativo") and b["tipo"] == "B"
+    vars_persona = VARIANTES_POR_PERSONA.get(ctx["persona"]) if b["tipo"] == "B" else None
+    ctx["variante"] = vars_persona[variante] if vars_persona else None
+    formato = (" Para este canal, responda exatamente em três linhas: 'PUSH: <texto do push>', 'ASSUNTO: <assunto do "
+               "e-mail>' e 'E-MAIL: <corpo do e-mail, assinado pela Vitaliza>'." if ativo_b else "")
     sistema = (
         "Você é redator de CRM da Vitaliza, um app de assinatura para quem treina. Escreve mensagens de retenção "
         "seguindo à risca o briefing de 7 campos. Responda só com o texto final, pronto para envio, usando "
-        "{primeiro_nome} no lugar do nome" + (" e {link_treino} no lugar do link" if esporadico_b else "") + "."
+        "{primeiro_nome} no lugar do nome" + (" e {link_treino} no lugar do link" if esporadico_b else "") + ". "
+        "Prazos do briefing (7 ou 14 dias) são a janela da métrica: nunca escreva número de dias no texto." + formato
     )
     nunca = "\n".join(f"  - {n}" for n in b["nunca"])
     linhas_cliente = [
@@ -118,12 +123,32 @@ PROIBIDOS = [r"\bscore\b", r"\brisco\b", r"probabilidade", r"\bmodelo\b", r"algo
 SEM_OFERTA = [r"desconto", r"cupom", r"grátis", r"gratuit", r"\d+\s*%", r"r\$", r"preç", r"renova", r"cobran", r"plano anual", r"plano mensal"]
 
 
+def partes_ativo(texto: str) -> dict:
+    """Separa a resposta do Ativo (push + e-mail) nas três partes: push, assunto e corpo."""
+    out = {}
+    for chave, rotulo in [("push", "PUSH"), ("assunto", "ASSUNTO"), ("email", "E-MAIL")]:
+        m = re.search(rf"^\s*\**{rotulo}\**\s*:\s*(.+?)(?=^\s*\**(?:PUSH|ASSUNTO|E-MAIL)\**\s*:|\Z)", texto, re.S | re.M)
+        out[chave] = m.group(1).strip() if m else ""
+    return out
+
+
 def conferir(texto: str, b: dict) -> list[tuple[str, bool]]:
     """Checagem automática do texto contra o briefing (não substitui a revisão humana)."""
     t = texto.lower()
     ctx = b["contexto"]
     proib = PROIBIDOS + (SEM_OFERTA if b["tipo"] == "B" else [])
     achados = [p for p in proib if re.search(p, t)]
+    if ctx["persona"].startswith("Ativo") and b["tipo"] == "B":
+        p = partes_ativo(texto)
+        return [
+            (f"Nenhum termo proibido ({', '.join(achados) if achados else 'ok'})", not achados),
+            ("Tem as três partes: push, assunto e e-mail", all(p.values())),
+            (f"Push: {len(p['push'])} caracteres (limite 120)", 0 < len(p["push"]) <= 120),
+            (f"Assunto: {len(p['assunto'])} caracteres (limite 50)", 0 < len(p["assunto"]) <= 50),
+            (f"E-mail: {len(p['email'])} caracteres (limite 400)", 0 < len(p["email"]) <= 400),
+            ("Usa {primeiro_nome} no push", "{primeiro_nome}" in p["push"]),
+            ("E-mail assinado pela Vitaliza", "vitaliza" in p["email"].lower()),
+        ]
     esporadico_b = ctx["persona"].startswith("Esporádico") and b["tipo"] == "B"
     limite = 300 if esporadico_b else 900 if b["tipo"] == "A" else 120
     itens = [

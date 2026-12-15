@@ -2,7 +2,7 @@
   "gerado_em": "2026-12-15T12:24:33",
   "modelo": "anthropic/claude-sonnet-5.5",
   "briefing_esporadico": "board-deck-v1 · saidas/briefing_genai_esporadico.md (commit fffadbf, 12/12/2026)",
-  "custo_total_usd": 0.2654,
+  "custo_total_usd": 0.7472,
   "mensagens": [
     {
       "id": "m01",
@@ -670,7 +670,8 @@
       "revisao_humana": {
         "Rogerio": "aprovada",
         "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m38",
@@ -688,7 +689,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m39",
@@ -706,7 +708,8 @@
       "revisao_humana": {
         "Rogerio": "aprovada",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m40",
@@ -724,7 +727,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m41",
@@ -742,7 +746,8 @@
       "revisao_humana": {
         "Rogerio": "aprovada",
         "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m42",
@@ -760,7 +765,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m43",
@@ -778,7 +784,8 @@
       "revisao_humana": {
         "Rogerio": "aprovada",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m44",
@@ -796,7 +803,8 @@
       "revisao_humana": {
         "Rogerio": "aprovada",
         "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m45",
@@ -814,7 +822,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m46",
@@ -832,7 +841,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m47",
@@ -850,7 +860,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m48",
@@ -868,7 +879,8 @@
       "revisao_humana": {
         "Rogerio": "reprovada: repetitivo",
         "Marcos": "aprovada"
-      }
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
     },
     {
       "id": "m49",
@@ -979,7 +991,449 @@
         "Rogerio": "aprovada",
         "Marcos": "aprovada"
       }
+    },
+    {
+      "id": "m55",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou e tem tudo a ver com seu treino ao ar livre. Topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Sua constância nesses meses com a gente é de dar orgulho. O desafio do mês já está aberto no app e combina com quem curte treinar ao ar livre, seja corrida, pedal ou caminhada. Que tal entrar nos próximos dias? É só abrir o desafio no app e começar. Bora? Um abraço, Vitaliza. Para não receber mais mensagens como esta, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005406,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m56",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra o que é constância, seja na corrida, no pedal ou na caminhada ao ar livre. O desafio do mês já começou e é o convite perfeito para manter esse ritmo. Abra o app, entre no desafio e bora juntos! Com carinho, Vitaliza. Para não receber mais e-mails como este, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00532,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m57",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começa agora; topa?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Quem curte treinar ao ar livre, seja correndo, pedalando ou caminhando, sabe como a constância faz diferença. E a sua está em dia, há mais de um ano com a gente. O desafio do mês já está aberto no app e a gente quer ver você nele. É só abrir, entrar e seguir no seu ritmo. Topa? Equipe Vitaliza. Para não receber mais e-mails como este, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005512,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m58",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos ao ar livre, seja na corrida, no pedal ou na caminhada, é de dar orgulho, e já faz bastante tempo que você está com a gente. Por isso, o desafio do mês é a sua cara. Abra o app, entre no desafio e bora seguir se movimentando com a gente. Topa? Um abraço, Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro abaixo.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005502,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m59",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que treino em dia é com você mesmo. Seja na força, no funcional ou no yoga, o desafio do mês é um bom jeito de manter esse ritmo. Entre pelo app nos próximos dias e bora treinar junto com a galera. Topa? Equipe Vitaliza. Para não receber mais mensagens como esta, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.005234,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m60",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tá em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra o que é constância, seja na força, no funcional ou no yoga. Por isso, queremos te ver no desafio do mês, que já está aberto no app. É só tocar no botão abaixo e entrar. Topa? Bora treinar junto! Abraço, Vitaliza. Para não receber mais e-mails como este, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005328,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m61",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, sua constância nos treinos de força, funcional e yoga é de dar orgulho. O desafio do mês já começou e queremos você nele. É só abrir o desafio no app e entrar, leva um minutinho. Topa? Um abraço, Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00524,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m62",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tá em dia! O desafio do mês já começou. Topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Quem treina com a gente há bastante tempo sabe o valor da constância, e a sua é de dar orgulho. O desafio do mês já está aberto no app, e seria muito bom ter você nele, seja na força, no funcional ou no yoga. É só abrir o desafio e entrar. Topa? Um abraço, Vitaliza. Para não receber mais e-mails como este, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00541,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m63",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que constância é com você mesmo. O desafio do mês já começou e queremos você nele. É só abrir o app e entrar, leva um instante. Bora? Um abraço, Vitaliza. Para não receber mais e-mails como este, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005022,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m64",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começa agora; topa?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra que constância é com você mesmo. Por isso, queremos te convidar para o desafio do mês, que já está aberto no app. É só tocar para entrar e acompanhar tudo por lá. Topa começar agora? Até já! Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no final deste e-mail.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005232,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m65",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tá em dia! O desafio do mês já abriu. Topa entrar?\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, você mostra o que é constância, e isso merece ser celebrado. O desafio do mês já está aberto no app e a gente quer você nele. É só abrir o desafio e entrar. Bora? Um abraço, Vitaliza. Para não receber mais e-mails como este, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005164,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m66",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou. Topa entrar? Toque e participe!\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Sua constância tem sido um exemplo, e quem está há bastante tempo com a gente sabe como é bom manter o ritmo. O desafio do mês já está aberto no app e a sua participação é muito bem-vinda. Entre agora, é só tocar no botão e começar. Topa? Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005264,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m67",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês chegou! Chame um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, bora no desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância tem sido um exemplo, e treinar ao ar livre fica ainda melhor com companhia. O desafio do mês já começou no app: chame um amigo para entrar com você e levem juntos a corrida, o pedal ou a caminhada para o próximo nível. Abra o desafio e faça o convite. Topa? Um abraço, Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.005572,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m68",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começa agora. Chama um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, o desafio é melhor em dupla\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, sua constância nos treinos ao ar livre é de inspirar. O desafio do mês já começou, e fica ainda mais divertido com companhia: chame um amigo para correr, pedalar ou caminhar junto e entrem os dois. Abra o desafio no app e convide quem topar. Bora? Equipe Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.005572,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m69",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês chegou! Chame um amigo e treinem juntos. Topa?\nASSUNTO: {primeiro_nome}, bora no desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância no treino ao ar livre é de inspirar. O desafio do mês já está aberto no app, e fica ainda mais divertido com companhia: chame um amigo para entrar junto e saiam para correr, pedalar ou caminhar lado a lado. Toque no botão e entre no desafio. Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005464,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m70",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou. Chame um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância ao ar livre, seja na corrida, no pedal ou na caminhada, mostra que você leva o treino a sério. O desafio do mês já começou e fica ainda mais divertido com companhia. Que tal chamar um amigo para treinar junto? É só abrir o desafio no app e convidar. Bora? Um abraço, Vitaliza. Para não receber mais e-mails como este, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005484,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m71",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou. Chama um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, bora no desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos de força, funcional e yoga já é de quem leva a sério. O desafio do mês começou e fica ainda mais animado com companhia: chame um amigo para treinar junto e entrem juntos pelo app. Topa? Abra o desafio no app e convide quem você quiser. Vitaliza. Para não receber mais e-mails, use o link de descadastro.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00533,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m72",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância merece o desafio do mês. Chama um amigo e topa?\nASSUNTO: {primeiro_nome}, desafio do mês com um amigo\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, sua constância nos treinos de força, funcional e yoga inspira. O desafio do mês já começou, e fica ainda mais animado em dupla. Chame um amigo para treinar junto e entrem os dois pelo app. Topa? Abra o desafio no app e participe. Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no fim do e-mail.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00544,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m73",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância inspira! O desafio do mês começou. Topa entrar com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, você mostra que constância é com você mesmo. Por isso, o desafio do mês é a sua cara: treino de força, funcional ou yoga fica ainda mais gostoso com companhia. Chame um amigo para entrar com você e topem juntos. É só abrir o desafio no app. Bora? Um abraço, Vitaliza. Para não receber mais mensagens como esta, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005572,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m74",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tem sido de respeito! O desafio do mês começou: topa entrar com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há bastante tempo com a gente, sua constância no treino é de inspirar. O desafio do mês já começou, e fica ainda melhor com companhia: chame um amigo para entrar com você e treinem juntos. Abra o desafio no app e entre nos próximos dias. Vitaliza. Para não receber mais mensagens como esta, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005268,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m75",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês já começou. Entra e chama um amigo pra treinar junto?\nASSUNTO: {primeiro_nome}, bora no desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Sua constância tem sido um exemplo, e o desafio do mês é a hora de levar isso adiante. Entre no desafio pelo app e convide um amigo para treinar junto: fica mais divertido e a gente comemora cada passo com vocês. Topa entrar agora? Um abraço, Vitaliza. Para não receber mais mensagens como esta, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005334,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m76",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tem sido inspiradora! O desafio do mês começou. Topa entrar com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra o que é constância, e isso merece ser celebrado. O desafio do mês já começou e fica ainda melhor em dupla: chame um amigo para treinar junto e entrem juntos pelo app. Topa? Abra o desafio no app e convide quem você quiser. Vitaliza. Para não receber mais e-mails, use o link de descadastro.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005454,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m77",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! Que tal topar o desafio do mês com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, você mostra que constância é com você mesmo. O desafio do mês está aberto e fica ainda melhor em dupla: convide um amigo para treinar junto e entrem nele juntos. É só abrir o desafio no app e chamar a pessoa. Topa? Um abraço, Vitaliza. Para não receber mais mensagens como esta, use o link de descadastro no rodapé.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005466,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
+    },
+    {
+      "id": "m78",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! Topa o desafio do mês com um amigo?\nASSUNTO: {primeiro_nome}, desafio do mês com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há bastante tempo com a gente, você mostra que constância é com você mesmo. Que tal levar isso para o desafio do mês? Chame um amigo para treinar junto: é mais divertido e um puxa o outro. Abra o desafio no app, entre e convide quem você quiser. Topa? Abraço, Vitaliza. Para não receber mais mensagens como esta, clique em descadastrar.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005376,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      }
     }
   ],
-  "regra_revisao": "fica no ar só o que os dois avaliadores aprovaram (fechado em 15/12/2026: 23 de 54; revisão do Marcos na issue #5)"
+  "regra_revisao": "fica no ar só o que os dois avaliadores aprovaram (fechado em 15/12/2026: 23 de 54; revisão do Marcos na issue #5)",
+  "regeracoes": [
+    {
+      "quando": "2026-12-15T17:36:07",
+      "persona": "Ativo regular",
+      "motivo": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)",
+      "modelo": "anthropic/claude-sonnet-5.5",
+      "custo_usd": 0.4818,
+      "obs": "reprovadas por citar '14 dias' geradas de novo com o prompt ajustado"
+    }
+  ]
 }

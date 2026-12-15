@@ -45,9 +45,8 @@ def _(mo, pac):
             f"Cortes: **{pac['corte_esporadicos']:.2f}** para Esporádicos e **{pac['corte_geral']:.2f}** para as demais personas. "
             "Pagantes parados nunca recebem contato. O Caminho B não leva oferta: esporádico por WhatsApp, novato por push de desafio, ativo por push e e-mail.".replace("0.", "0,")
         ),
-        mo.callout(mo.md("**Briefing do Esporádico:** a versão da trilha de Negócios (Board Deck, `board-deck-v1`). "
-                         "Os briefings de Novato e Ativo seguem provisórios. O banco de mensagens passa por revisão humana antes do "
-                         "primeiro disparo; o app não envia nada a ninguém."), kind="info"),
+        mo.callout(mo.md("**Briefings:** os do Esporádico, do Novato e do Ativo são da trilha de Negócios (`board-deck-v1`). "
+                         "O banco de mensagens passa por revisão humana antes do primeiro disparo; o app não envia nada a ninguém."), kind="info"),
     ])
     return
 
@@ -174,9 +173,10 @@ def _(cliente, mo):
 
 
 @app.cell(hide_code=True)
-def _(briefings, mo):
-    variante = mo.ui.radio(options={f"{k} · {v}": k for k, v in briefings.VARIANTES.items()},
-                           value=f"A · {briefings.VARIANTES['A']}", label="Variante do teste (só Esporádico)", inline=False)
+def _(briefings, cliente, mo):
+    _v = briefings.VARIANTES_POR_PERSONA.get(cliente["persona"], briefings.VARIANTES)
+    variante = mo.ui.radio(options={f"{k} · {v}": k for k, v in _v.items()},
+                           value=f"A · {_v['A']}", label="Variante do teste A/B", inline=False)
     return (variante,)
 
 
@@ -252,6 +252,7 @@ def _(briefing, cliente, erro, escolha, genai, jev, json, mensagens, mo):
     mo.stop(escolha["mensagem"] is None, mo.callout(mo.md("Nenhum texto do banco serve para este caso."), kind="warn"))
     _m = escolha["mensagem"]
     _texto = (_m["texto"].replace("{primeiro_nome}", "<b>{primeiro_nome}</b>")
+              .replace("PUSH:", "<b>Push:</b>").replace("ASSUNTO:", "<b>Assunto do e-mail:</b>").replace("E-MAIL:", "<b>E-mail:</b>")
               .replace("{link_treino}", '<span style="color:#0b6bcb;text-decoration:underline">{link_treino}</span>').replace("\n", "<br>"))
     _bolha = mo.Html(f"""
     <div style="max-width:560px;background:#e7f7dc;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;

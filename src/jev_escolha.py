@@ -62,7 +62,7 @@ def candidatos(ctx: dict, variante: str | None, exigir_revisao: bool | None = No
     caminho_a = ctx["acao"].startswith("Caminho A")
     out = []
     for m in banco()["mensagens"]:
-        if not m["checagens_ok"] or m["persona"] != ctx["persona"] or m["acao"] != ctx["acao"]:
+        if not m["checagens_ok"] or m.get("substituida") or m["persona"] != ctx["persona"] or m["acao"] != ctx["acao"]:
             continue
         if exigir_revisao and not aprovada(m):
             continue
@@ -92,7 +92,7 @@ def estado(ctx: dict) -> dict:
 def escolher(c: dict, variante: str = "A") -> dict:
     """Devolve a mensagem escolhida, quem decidiu (Jev ou regra), a confiança e o custo."""
     ctx = genai.contexto(c)
-    var = variante if ctx["persona"].startswith("Esporádico") and ctx["acao"].startswith("Caminho B") else None
+    var = variante if ctx["persona"] in genai.VARIANTES_POR_PERSONA and ctx["acao"].startswith("Caminho B") else None
     cands = candidatos(ctx, var)
     regra = regra_por_chave(ctx, cands)
     base = {"contexto": ctx, "variante": var, "n_candidatos": len(cands), "estado": estado(ctx),

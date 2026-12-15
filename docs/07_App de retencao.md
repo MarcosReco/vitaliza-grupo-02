@@ -39,9 +39,15 @@ quebrar nenhuma regra do briefing?
   cortes gravados pelo notebook 06. O `prepara_base_app.py` confere que os 14.753 scores e ações são iguais aos de
   `scores_30set.csv`.
 - **Persona:** o mesmo mapeamento do notebook 04b.
-- **Briefing:** o do Esporádico é transcrito em `src/briefings.py` a partir da fonte única, `saidas/briefing_genai_esporadico.md`
-  no branch `board-deck-v1` (commit fffadbf), e o app mostra essa fonte na tela e no prompt. Os de Novato e Ativo
-  seguem **provisórios**, marcados como tal.
+- **Briefing:** os três briefings do Caminho B são da trilha de Negócios, transcritos em `src/briefings.py` a partir das
+  fontes únicas no branch `board-deck-v1`: `saidas/briefing_genai_esporadico.md` (commit fffadbf) e
+  `saidas/briefing_genai_novato.md` e `saidas/briefing_genai_ativo.md` (commit 2b66175, 15/12/2026). O app mostra a fonte
+  na tela e no prompt. Cada persona tem duas variantes do teste A/B. O Ativo recebe push e e-mail: o texto vem em três
+  partes (push de até 120 caracteres, assunto de até 50 e corpo de até 400), e a checagem confere cada uma.
+- **Mudança de briefing em 15/12/2026.** O do Novato mudou pouco, e as mensagens aprovadas continuam: servem às duas
+  variantes. O do Ativo mudou de objetivo (de "indicar um amigo" para "entrar no desafio do mês em 14 dias"; a indicação
+  virou a variante B). As 12 mensagens antigas do Ativo ficaram no banco marcadas como `substituida`, fora da escolha,
+  e `src/gera_banco.py --persona "Ativo regular"` gerou 24 novas, que esperam a revisão do Rogerio e do Marcos.
 
 ## Banco de mensagens e Jev
 
@@ -108,8 +114,7 @@ Testado com o cliente (a): `/cliente/u_0055bddd` devolve score 0,7998, corte 0,4
 
 ## Limites
 
-- **O banco ainda não foi aprovado por pessoas** (`revisao_humana: pendente`). O app não envia nada a ninguém.
+- **Só fica no ar o que o Rogerio e o Marcos aprovaram;** as mensagens novas do Ativo esperam essa revisão. O app não envia nada a ninguém.
 - **A checagem automática é por palavras-chave.** Ela pega termo proibido, tamanho, link e assinatura, mas não julga o tom: por isso o banco passa por revisão humana.
-- **Os briefings de Novato e Ativo são provisórios.**
 - **O efeito da mensagem não foi medido.** O teste com grupo controle está no campo 7 do briefing.
 - **O Jev escolhe, não escreve.** Se nenhum texto do banco servir para um perfil novo, o banco precisa ganhar a combinação que falta.
