@@ -41,7 +41,8 @@ def _(mo, pac):
         mo.md("# Vitaliza · Retenção com IA"),
         mo.md(
             "Escolha um assinante. O **modelo de churn** (Random Forest do Grupo 2) diz o risco e a ação; "
-            "o **Jev**, um modelo de decisão, escolhe a mensagem num **banco** que uma IA generativa escreveu a partir do briefing de 7 campos daquela persona. "
+            "o **Jev**, um modelo de decisão, escolhe a mensagem num **banco** que uma IA generativa escreveu a partir do briefing de 7 campos daquela persona; "
+            "no passo 5, a **IA generativa** escreve ao vivo para o assinante, com o score e as variáveis dele no prompt. "
             f"Cortes: **{pac['corte_esporadicos']:.2f}** para Esporádicos e **{pac['corte_geral']:.2f}** para as demais personas. "
             "Pagantes parados nunca recebem contato. O Caminho B não leva oferta: esporádico por WhatsApp, novato por push de desafio, ativo por push e e-mail.".replace("0.", "0,")
         ),
@@ -284,6 +285,63 @@ def _(briefing, cliente, erro, escolha, genai, jev, json, mensagens, mo):
             f"Como o banco foi gerado ({_b['modelo']}, {_b['gerado_em'][:10]}, revisão humana: {', '.join(f'{k} {v}' for k, v in _m['revisao_humana'].items())})":
                 mo.md(f"```text\n{mensagens[0]['content']}\n\n{mensagens[1]['content']}\n```"),
         }),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(genai, mo):
+    modelo_ia = mo.ui.dropdown(options={v: k for k, v in genai.MODELOS.items()}, value=genai.MODELOS[genai.PADRAO],
+                               label="Modelo de IA generativa")
+    botao_ia = mo.ui.run_button(label="✍️ Gerar com a IA para este assinante, agora", kind="neutral")
+    return botao_ia, modelo_ia
+
+
+@app.cell(hide_code=True)
+def _(botao_ia, briefing, cliente, genai, mo, modelo_ia):
+    _bloqueado = cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not genai.tem_chave()
+    mo.vstack([
+        mo.md("## 5 · Geração ao vivo pela IA generativa"),
+        mo.md("O mesmo prompt que escreveu o banco, montado agora com os dados **deste** assinante: persona e segmento, "
+              "score e corte do modelo, ação, tipo de treino, tempo de casa e tempo sem treinar, mais o briefing de 7 campos. "
+              "Serve para comparar com a mensagem escolhida pelo Jev e para cobrir um perfil que o banco ainda não tem. "
+              "O texto gerado aqui **não** é enviado: só o que passou pela revisão humana vai para o banco."),
+        mo.md("_Sem mensagem para este assinante (parado, abaixo do corte, fora da janela ou sem chave)._") if _bloqueado
+        else mo.hstack([modelo_ia, botao_ia], justify="start"),
+    ])
+    return
+
+
+@app.cell(hide_code=True)
+def _(LOG, botao_ia, briefing, cliente, datetime, genai, json, mensagens, mo, modelo_ia):
+    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not genai.tem_chave())
+    mo.stop(not botao_ia.value, mo.md("_Clique no botão para a IA escrever uma mensagem para este assinante._"))
+    with mo.status.spinner(title="A IA está escrevendo..."):
+        try:
+            _g = genai.gerar(mensagens, modelo_ia.value)
+            _erro = None
+        except Exception as e:  # noqa: BLE001
+            _g, _erro = None, str(e)
+    mo.stop(_erro is not None, mo.callout(mo.md(f"Erro ao chamar a IA: {_erro}"), kind="danger"))
+    _chk = genai.conferir(_g["texto"], briefing)
+    with open(LOG, "a", encoding="utf-8") as _f:
+        _f.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "origem": "geracao_ao_vivo",
+                             "user_id": cliente["user_id"], "persona": cliente["persona"], "score": round(float(cliente["score"]), 4),
+                             "acao": cliente["acao"], "modelo": _g["modelo"], "texto": _g["texto"],
+                             "checagens_ok": all(ok for _, ok in _chk), "custo_usd": _g["custo_usd"]}, ensure_ascii=False) + "\n")
+    _texto = (_g["texto"].replace("{primeiro_nome}", "<b>{primeiro_nome}</b>")
+              .replace("PUSH:", "<b>Push:</b>").replace("ASSUNTO:", "<b>Assunto do e-mail:</b>").replace("E-MAIL:", "<b>E-mail:</b>")
+              .replace("{link_treino}", '<span style="color:#0b6bcb;text-decoration:underline">{link_treino}</span>').replace("\n", "<br>"))
+    _custo = f"US$ {_g['custo_usd']:.4f}" if _g.get("custo_usd") else "US$ —"
+    mo.vstack([
+        mo.Html(f"""<div style="max-width:560px;background:#eef3fb;border-radius:12px;padding:14px 16px;font-size:15px;
+                    line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.15)">{_texto}</div>"""),
+        mo.md(f"<small>Gerou: **{_g['modelo']}** · {_custo} · {_g['segundos']} s · {_g['tokens_entrada']} tokens de entrada e "
+              f"{_g['tokens_saida']} de saída</small>"),
+        mo.md("**Checagem automática do texto gerado**"),
+        mo.md("\n".join(f"- {'✅' if ok else '❌'} {t}" for t, ok in _chk)),
+        mo.accordion({"Ver o prompt enviado à IA (montado com os dados deste assinante)":
+                      mo.md(f"```text\n{mensagens[0]['content']}\n\n{mensagens[1]['content']}\n```")}),
     ])
     return
 

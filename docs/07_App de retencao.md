@@ -100,9 +100,23 @@ vários textos servem quase igual, ele fica indeciso e diz isso: a confiança ba
 não importa muito, e aí a regra decide.
 
 **Comparação dos modelos que escrevem o banco** (`src/compara_modelos.py`, 15/12/2026): Haiku 5.5, Gemini 3.8
-Flash e GPT-5.6 Terra passaram em 100% das checagens; Sonnet 5.5 em 93%; DeepSeek V4 Pro foi descartado. A escolha
-final segue a regra do `decisoes.md` e espera as notas cegas; se outro modelo vencer, basta rodar
-`gera_banco.py --modelo` com ele.
+Flash e GPT-5.6 Terra passaram em 100% das checagens; Sonnet 5.5 em 93%; DeepSeek V4 Pro foi descartado. Com as notas
+cegas do Rogerio e do Marcos, nenhum modelo passou na regra (média ≥ 4), e o Sonnet continua escrevendo o banco
+(`decisoes.md`); para trocar, basta rodar `gera_banco.py --modelo` com outro.
+
+
+### Geração ao vivo (passo 5 do app)
+
+Além da escolha no banco, o app tem o botão **"Gerar com a IA para este assinante, agora"**. Ele chama a IA generativa
+(OpenRouter; Claude Sonnet 5.5 por padrão, com os outros modelos da comparação num seletor) com o mesmo prompt que
+escreveu o banco, montado na hora com os dados do assinante: persona e segmento, score e corte do modelo, ação,
+tipo de treino, tempo de casa, tempo sem treinar e o briefing de 7 campos. O app mostra o texto, a checagem
+automática, o custo e o prompt enviado. No teste com o cliente (a), em 15/12/2026, o texto saiu com 218 caracteres,
+passou em todas as checagens e custou US$ 0,004 em 2,1 s.
+
+O texto gerado ao vivo **não** é enviado ao cliente: serve para comparar com a mensagem do banco e para cobrir um
+perfil que o banco ainda não tem. Só vai ao cliente o que passou pela revisão humana. Cada geração fica registrada
+em `saidas/modelo/mensagens_geradas.jsonl`, com `origem: geracao_ao_vivo`.
 
 ## Modelo encapsulado (API)
 

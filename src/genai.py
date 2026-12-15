@@ -90,7 +90,7 @@ def montar_prompt(c: dict, variante: str = "A") -> tuple[list[dict], dict]:
     )
     nunca = "\n".join(f"  - {n}" for n in b["nunca"])
     linhas_cliente = [
-        f"- [interno, só para o tom] persona: {ctx['persona']} · score de churn {ctx['score']} (corte {ctx['corte']:.2f}) · ação: {ctx['acao']}",
+        f"- [interno, só para o tom] persona: {ctx['persona']} (segmento {ctx['segmento']}) · score de churn {ctx['score']} (corte {ctx['corte']:.2f}) · ação: {ctx['acao']}",
         f"- [interno] tempo sem treinar: {ctx['tempo_sem_treino']} (nunca em número no texto)",
         f"- tipo de treino preferido: {ctx['tipo_treino']}",
         f"- tempo de casa: {ctx['tempo_casa']}",
