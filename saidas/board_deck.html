@@ -177,7 +177,7 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <div class="passos">
       <div><b>Semana 4</b>CS liga para o esporádico no intervalo entre os avisos (até 300 por mês), com grupo controle sorteado</div>
       <div><b>Semana 6</b>Base de uso atualizada por dia e primeira leitura do piloto contra o controle</div>
-      <div><b>Semana 10</b>Score semanal no ar, mensagem gerada pelo app e decisão de escalar ou parar pelo uplift</div>
+      <div><b>Semana 10</b>Score semanal no ar, mensagem escolhida pelo app num banco aprovado e decisão de escalar ou parar pelo uplift</div>
     </div>
     <p class="fonte">Três clientes e a mensagem do app: Anexo C. Fontes: <code>04b</code>, célula 11; enunciado, lacuna 2; <code>06_modelo_churn.ipynb</code>, células C07, C07b, C11, C14 e C15. Novato e ativo: 0,55 (precisão de 17% contra 11% de saída média), cerca de 500 push por mês.</p>
   </div>
@@ -197,7 +197,7 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <h3>Contato humano para poucos, mensagem para muitos e nenhum contato para o parado</h3>
     <table class="ab pb">
       <tr><th>Persona</th><th>Sinal e gatilho</th><th>Canal e oferta</th><th class="n">Custo/contato</th><th>Métrica contra controle</th></tr>
-      <tr class="hl"><td>Esporádico</td><td>Renovação desligada; ou score ≥ 0,40</td><td>CS com oferta (anual: 1 mês grátis; mensal: 30% por 3 meses); ou WhatsApp da GenAI sem oferta</td><td class="n">R$ 18 + oferta; R$ 0,40</td><td>Religa em 15 dias; treina em 7</td></tr>
+      <tr class="hl"><td>Esporádico</td><td>Renovação desligada; ou score ≥ 0,40</td><td>CS com oferta (anual: 1 mês grátis; mensal: 30% por 3 meses); ou WhatsApp do banco, sem oferta</td><td class="n">R$ 18 + oferta; R$ 0,40</td><td>Religa em 15 dias; treina em 7</td></tr>
       <tr><td>Novato</td><td>Score ≥ 0,55</td><td>Push de desafio de duas semanas</td><td class="n">≈ R$ 0</td><td>Treina em 7 dias</td></tr>
       <tr><td>Ativo regular</td><td>Score ≥ 0,55</td><td>Push e e-mail de conteúdo</td><td class="n">R$ 0,01</td><td>Abre o app em 14 dias</td></tr>
       <tr><td>Pagante parado</td><td>Nenhum</td><td>Lista de exclusão</td><td class="n">R$ 0</td><td>Churn igual ao do controle</td></tr>
@@ -245,19 +245,19 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
   <div class="esq">
     <div class="kick">Anexo C · Do score à mensagem</div>
     <p class="perg">O que a Vitaliza faz com três clientes reais?</p>
-    <h2 style="margin-top:.6em">O mesmo corte decide quem recebe, e o app escreve a mensagem do esporádico</h2>
-    <p>O app lê o mesmo modelo, o mesmo corte e o mesmo briefing deste deck. O parado é bloqueado no próprio app.</p>
+    <h2 style="margin-top:.6em">O mesmo corte decide quem recebe, e o app escolhe a mensagem num banco escrito a partir do briefing</h2>
+    <p>O app lê o mesmo modelo, o mesmo corte e o mesmo briefing deste deck. A IA escreveu, uma vez, um banco de 54 mensagens revisado pelo grupo; o Jev escolhe a de cada assinante. O parado é bloqueado.</p>
     <div class="caixa"><b>Briefing da GenAI (7 campos):</b> esporádico com score ≥ 0,40 e renovação ligada; objetivo é um treino em 7 dias; WhatsApp de até 300 caracteres, tom de parceiro de treino; nada de dado de saúde; nunca cupom, preço, cancelamento ou urgência; duas variantes contra 20% de controle.</div>
   </div>
   <div class="dir">
     <table class="seg">
       <tr><th>Cliente (30/09)</th><th class="n">Score</th><th class="n">Corte</th><th>Persona</th><th>O que a Vitaliza faz</th></tr>
-      <tr class="hl"><td>u_0055bddd<span class="perf">anual · Pix · 70 dias sem treino</span></td><td class="n">0,80</td><td class="n">0,40</td><td>Esporádico</td><td>Dentro do corte: WhatsApp sem oferta, com a mensagem abaixo</td></tr>
+      <tr class="hl"><td>u_0055bddd<span class="perf">anual · Pix · 70 dias sem treino</span></td><td class="n">0,80</td><td class="n">0,40</td><td>Esporádico</td><td>Dentro do corte: WhatsApp sem oferta, com a mensagem m03 do banco</td></tr>
       <tr><td>u_b083cd64<span class="perf">mensal · App Store · 6 dias sem treino</span></td><td class="n">0,38</td><td class="n">0,40</td><td>Esporádico</td><td>Fora do corte: sem contato. Ficou de fora porque o Conselho aceitou esse risco, não porque o modelo errou</td></tr>
       <tr><td>u_b4613e1b<span class="perf">anual · Pix · 85 dias sem treino</span></td><td class="n">0,78</td><td class="n">0,55</td><td>Pagante parado</td><td>Score alto, mas nenhum contato: "não acordar"</td></tr>
     </table>
-    <img src="modelo/app_cliente_a_slide.png" alt="Tela do app com o score 0,80, o corte 0,40, a persona Esporádico e a mensagem de WhatsApp gerada para o cliente u_0055bddd" style="width:100%;max-height:15em;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:10px">
-    <p class="fonte">Fontes: <code>saidas/modelo/tres_clientes.csv</code> e <code>06_modelo_churn.ipynb</code>, célula C16; captura do app de retenção (<code>src/app_retencao.py</code>, branch <code>app-v1</code>), com a mensagem gerada pelo Claude Sonnet 5.5 via OpenRouter, a US$ 0,004, a partir do briefing de Negócios (<code>saidas/briefing_genai_esporadico.md</code>).</p>
+    <img src="modelo/app_cliente_a_slide.png" alt="Tela do app com o score 0,80, o corte 0,40, a persona Esporádico e a mensagem de WhatsApp escolhida pelo Jev para o cliente u_0055bddd" style="width:100%;max-height:14em;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:10px">
+    <p class="fonte">Fontes: <code>saidas/modelo/tres_clientes.csv</code> e <code>06_modelo_churn.ipynb</code>, célula C16; captura do app de retenção (<code>src/app_retencao.py</code>, branch <code>app-v1</code>), banco de 54 mensagens escrito pelo Claude Sonnet 5.5 a partir do briefing de Negócios (US$ 0,25, uma vez; 51 passaram nas checagens) e escolha pelo Jev (typesafe/jev-1.13), com 75% de confiança, a US$ 0,00007 por assinante.</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>Anexo C</span></div>
 </div></section>
