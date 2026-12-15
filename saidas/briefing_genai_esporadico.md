@@ -23,7 +23,7 @@ cancelar.
 ## 3. Canal e formato
 
 - **WhatsApp:** no máximo 300 caracteres e um único link, que abre o treino sugerido no app. O teto é de
-  1.500 mensagens por mês; o orçamento do grupo usa cerca de 190.
+  1.500 mensagens por mês; o plano usa cerca de 176 (Slide 5).
 - **Push (alternativa):** no máximo 120 caracteres.
 
 ## 4. Tom de voz
@@ -64,6 +64,6 @@ localização, e-mail e telefone (minimização).
   retomada, de 20 minutos.
 - **Grupo controle:** 20% dos elegíveis, sorteados, sem mensagem.
 - **Métricas:** treino registrado em 7 dias (sinal rápido) e saída em 60 dias, comparada com o controle
-  (uplift). A decisão de escalar ou parar sai da leitura da semana 6 (Slide 4).
+  (uplift). A leitura do CS sai na semana 6, e a decisão de escalar ou parar as mensagens, na semana 10 (Slide 4).
 - **Revisão humana:** as primeiras 50 mensagens geradas passam por revisão antes do disparo. Depois, uma
   amostra semanal. A pessoa pode sair da lista respondendo "sair".

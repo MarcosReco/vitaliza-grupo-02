@@ -49,8 +49,9 @@ table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-heig
 .perf{display:block;font-size:.8em;color:var(--mute);font-weight:400;line-height:1.3}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
 @media (max-width:760px){.duas{grid-template-columns:1fr}}
+.serie{display:flex;gap:.35em;align-items:flex-end;height:2.9em;margin:.2em 0}.serie .b{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;font-size:.62em;color:var(--mut,#777)}.serie .b i{display:block;width:70%;background:#c9c2b6;border-radius:3px 3px 0 0}.serie .b.pk i{background:var(--red)}.serie .b.pk span{color:var(--red);font-weight:700}.serie em{font-style:normal}
 table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!important}#s6 .dir{gap:.7em;padding-top:4%}table.rk td:first-child{width:22%!important;color:var(--ink)}
-#s4 .caixa,#s4 .pts{font-size:.9em}#s5 .dir{gap:.6em;padding-top:3%}table.pb,table.roi{font-size:.8em}table.pb td,table.roi td{width:auto!important;white-space:normal!important}table.pb td:first-child{width:14%!important;color:var(--ink)}.kpi{font-size:.85em;margin:0}#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
+#s4 .caixa,#s4 .pts{font-size:.9em}#s5 .dir{gap:.6em;padding-top:3%}table.pb,table.roi{font-size:.77em}table.pb td,table.roi td{width:auto!important;white-space:normal!important}table.pb td:first-child{width:14%!important;color:var(--ink)}.kpi{font-size:.85em;margin:0}#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
 .vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
 .vazio h3{color:var(--ink);margin-bottom:.5em}
 .vazio ul{margin:.4em 0 0;padding-left:1.2em}
@@ -83,23 +84,24 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <p class="perg">O que está acontecendo e por que agir agora?</p>
     <div class="num">R$ 110<small> mil/mês</small></div>
     <h2>em aquisição só para repor os assinantes que saem</h2>
-    <p>São cerca de 930 cancelamentos por mês em 2026. Cada um custa um CAC de R$ 118 para ser reposto: cerca de três mensalidades e meia de receita líquida da loja.</p>
+    <p>São cerca de 930 cancelamentos por mês em 2026, e cada um custa um CAC de R$ 118 para ser reposto: três mensalidades e meia de receita líquida.</p>
   </div>
   <div class="dir">
     <h3>O churn subiu em 2026, e a Vitaliza só enxerga 1 de cada 3 saídas a tempo de agir</h3>
     <div class="passos">
-      <div><b>6,6%/mês</b>de churn em 2026, contra 5,6% em 2025. O pico foi abril: 8,1%</div>
-      <div><b>14.753</b>assinantes pagantes em 30/09/2026. A base cresceu, a perda cresceu junto</div>
-      <div><b>67%</b>das saídas de 2026 vieram da loja (App Store e Google Play), fora do alcance de uma oferta no app</div>
+      <div><b>6,6%/mês</b>de churn médio em 2026, contra 5,6% em 2025</div>
+      <div><b>14.753</b>pagantes em 30/09/2026; a perda cresceu com a base</div>
+      <div><b>67%</b>das saídas vieram da loja, fora do alcance de uma oferta no app</div>
     </div>
+    <div class="serie" aria-label="Churn mensal de 2026, em %"><div class="b"><span>7,4</span><i style="height:91%"></i><em>jan</em></div><div class="b"><span>6,1</span><i style="height:75%"></i><em>fev</em></div><div class="b"><span>7,1</span><i style="height:88%"></i><em>mar</em></div><div class="b pk"><span>8,1</span><i style="height:100%"></i><em>abr</em></div><div class="b"><span>7,3</span><i style="height:90%"></i><em>mai</em></div><div class="b"><span>6,2</span><i style="height:77%"></i><em>jun</em></div><div class="b"><span>6,8</span><i style="height:84%"></i><em>jul</em></div><div class="b"><span>6,0</span><i style="height:74%"></i><em>ago</em></div><div class="b"><span>5,0</span><i style="height:62%"></i><em>set</em></div></div>
     <ul class="pts">
-      <li><b>Por que agora:</b> o Strava transforma dados de treino em análise individual desde 2024 e comprou o app de planos Runna em 2025. Personalização virou o padrão do mercado.</li>
-      <li><b>A alta tem pistas sem teste:</b> o reajuste do mensal (R$ 34,90 → R$ 39,90 em 01/03) veio antes do pico de abril, e a campanha de 10/08 nunca foi medida.</li>
+      <li><b>Por que agora:</b> o Strava personaliza o treino desde 2024 e comprou o Runna em 2025. Personalização virou o padrão.</li>
+      <li><b>Hipótese para abril:</b> o salto veio do mensal (9,2% em fevereiro → 14,5%), e o anual caiu. Bate com o reajuste do mensal em 01/03 (R$ 34,90 → R$ 39,90). É associação, não prova.</li>
     </ul>
     <div class="caixa"><b>A pergunta deste deck:</b> em qual caminho investir o Plano de Inteligência de Retenção: reagir quando o assinante pede para sair (A) ou prever a saída e agir antes (B)?</div>
-    <p class="fonte">Fontes: enunciado do case (seções 01 e 03); base limpa do grupo, <code>dados/processados/assinaturas.csv</code>: 8.399 saídas de jan a set/2026, média de 933 por mês; 66,6% por App Store ou Google Play. R$ 110 mil = 933 × CAC de R$ 118 (conta do grupo). Os números de referência do kick-off (27.901 assinantes, churn de 10,2%) contam outra base; usamos a nossa, limpa e com corte em 30/09, como orientou o prof. Fábio.</p>
+    <p class="fonte">Fontes: enunciado (seções 01 e 03); base limpa do grupo, <code>dados/processados/assinaturas.csv</code>: 8.399 saídas de jan a set/2026, média de 933 por mês; 66,6% por App Store ou Google Play. R$ 110 mil = 933 × CAC de R$ 118 (conta do grupo). Churn mensal = saídas do mês ÷ pagantes no dia 1. Números do case v1.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>1 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>1 / 6</span></div>
 </div></section>
 
 <!-- 2 · Quem cancela -->
@@ -115,7 +117,7 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
   <div class="dir">
     <h3>Quatro personas, quatro decisões: priorizar o esporádico, proteger o ativo, manter o novato e não acordar o parado</h3>
     <table class="seg">
-      <tr><th>Persona</th><th class="n">Hoje (30/09)</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th><th class="n">Valor/pessoa**</th><th>Decisão</th></tr>
+      <tr><th>Persona</th><th class="n">30/09 (est.)</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th><th class="n">Valor/pessoa**</th><th>Decisão</th></tr>
       <tr class="hl"><td>Esporádico com renovação à vista<span class="perf">1 treino a cada 2 semanas · 21 dias sem treinar · 82% no anual</span></td><td class="n">2.630 · 18%</td><td class="n">54%</td><td class="n">39%</td><td class="n">R$ 322</td><td>Priorizar</td></tr>
       <tr><td>Ativo regular<span class="perf">2,4 treinos por semana · 10 meses de casa</span></td><td class="n">9.262 · 63%</td><td class="n">12%</td><td class="n">39%</td><td class="n">R$ 364</td><td>Proteger</td></tr>
       <tr><td>Novato recém-chegado<span class="perf">27 dias de casa · 62% no mensal</span></td><td class="n">2.040 · 14%</td><td class="n">18%</td><td class="n">12%</td><td class="n">R$ 475</td><td>Manter</td></tr>
@@ -123,11 +125,11 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     </table>
     <div class="duas">
       <div class="caixa"><b>Por que não acordar o parado:</b> na campanha de 10/08, quem recebeu mensagem saiu mais que o controle (+8 pp, sem significância). Lembrar quem não usa de que paga pode antecipar a saída. Ficam sem contato, só monitorados.</div>
-      <div class="caixa"><b>O que mudou desde o Artefato 1:</b> quem não treinou em 12 semanas virou segmento por regra, e 295 assinantes trocaram de grupo. As decisões se mantiveram, mas o cupom no ativo de ambiente fechado perdeu significância (−4,2 → −3,4 pp), o que reforça: nada de cupom em massa.</div>
+      <div class="caixa"><b>O que mudou desde o Artefato 1:</b> quem não treinou em 12 semanas virou segmento por regra, e 295 assinantes trocaram de grupo. As decisões ficaram; o cupom no ativo de ambiente fechado perdeu significância (−4,2 → −3,4 pp).</div>
     </div>
-    <p class="fonte">* Entre quem podia sair nos 60 dias após 31/07 (14.032 pagantes); os tamanhos de hoje são os 14.753 de 30/09, classificados com o mesmo modelo. ** Mediana de margem de 12 meses + CAC de R$ 118 evitado. Fontes: <code>04b_personas_revisao.ipynb</code>, células 8, 14, 17 e 26; <code>segmentos_30set.csv</code> (notebook 05).</p>
+    <p class="fonte">* Entre quem podia sair nos 60 dias após 31/07 (14.032 pagantes); os tamanhos de hoje são os 14.753 de 30/09, classificados pelo mesmo modelo (estimativa). Saída e valor são associação, não efeito da persona. ** Mediana de margem de 12 meses + CAC de R$ 118 evitado. Fontes: <code>04b_personas_revisao.ipynb</code>, células 8, 14, 17 e 26; <code>segmentos_30set.csv</code> (notebook 05).</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>2 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>2 / 6</span></div>
 </div></section>
 
 <!-- 3 · As duas apostas -->
@@ -152,7 +154,7 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     </table>
     <p class="fonte">Fontes: alcance da base limpa do grupo (<code>assinaturas.csv</code>, saídas de jan a set/2026 por canal: site 33,4%, loja 66,6%). Recuperação de 15% a 25%, prazos e ponto cego de "um terço": case, via passo a passo do Artefato 2. Impacto do A: 310 × 15% e 25% × CAC de R$ 118 (conta do grupo). Parados: <code>saidas/perfis.md</code>.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>3 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>3 / 6</span></div>
 </div></section>
 
 <!-- 4 · A recomendação -->
@@ -169,17 +171,17 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <ul class="pts">
       <li><b>Retém antes do modelo ficar pronto:</b> o contato entre os avisos alcança metade das saídas, inclusive pela loja.</li>
       <li><b>O modelo pega o esporádico antes de ele decidir:</b> antes de ele desligar a renovação. Fecha o ponto cego do A.</li>
-      <li><b>Primeiro alvo: o esporádico com renovação à vista</b> (39% das saídas). O parado fica fora de todo contato.</li>
+      <li><b>Primeiro alvo: o esporádico</b> (39% das saídas). O parado fica fora de todo contato.</li>
     </ul>
-    <div class="caixa"><b>Corte do esporádico: 0,40</b>, o de maior recall com pelo menos 1 em 5 contatados saindo de fato (precisão de 21%, recall de 95%). O corte de menor custo (0,25) mandaria mensagem a muita gente que fica. Hoje alcança 352 esporádicos, além dos 425 no aviso. <b>Limite:</b> o score separa pouco (AUC de 0,68), e XGBoost e rede neural não fizeram melhor: o limite está nos dados. Ele ordena a fila; o sinal forte segue sendo a renovação desligada. <span class="pend">Frase de 24/11: a preencher</span></div>
+    <div class="caixa"><b>Nossa frase, validada com a Tecnologia:</b> no esporádico, perder alguém custa R$ 475 e um contato, R$ 0,40; priorizamos o recall. O corte de 0,40 pega 95% de quem sairia, e 4 em 5 contatados ficariam. <b>Por que não 0,25:</b> +85 contatos para +5 saídas pegas; se a mensagem fizer sair 1 em 17 deles (no parado, deu +8 pp), a troca perde. <b>Limite:</b> o score separa pouco (PR-AUC 0,19 contra 0,11 do sorteio; AUC 0,64 na validação cruzada). Ele ordena a fila; o sinal forte é a renovação desligada.</div>
     <div class="passos">
       <div><b>Semana 4</b>CS liga para o esporádico no intervalo entre os avisos (até 300 por mês), com grupo controle sorteado</div>
       <div><b>Semana 6</b>Base de uso atualizada por dia e primeira leitura do piloto contra o controle</div>
       <div><b>Semana 10</b>Score semanal no ar, mensagem gerada pelo app e decisão de escalar ou parar pelo uplift</div>
     </div>
-    <p class="fonte">Três clientes e a mensagem do app: Anexo A1. Fontes: <code>04b</code>, célula 11; enunciado, lacuna 2; <code>06_modelo_churn.ipynb</code>, células C07, C07b, C14 e C15.</p>
+    <p class="fonte">Três clientes e a mensagem do app: Anexo A1. Fontes: <code>04b</code>, célula 11; enunciado, lacuna 2; <code>06_modelo_churn.ipynb</code>, células C07, C07b, C11, C14 e C15. Novato e ativo: 0,55 (precisão de 17% contra 11% de saída média), cerca de 500 push por mês.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>4 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>4 / 6</span></div>
 </div></section>
 
 <!-- 5 · Plano e métricas -->
@@ -194,23 +196,23 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
   <div class="dir">
     <h3>Contato humano para poucos, mensagem para muitos e nenhum contato para o parado</h3>
     <table class="ab pb">
-      <tr><th>Persona</th><th>Sinal e gatilho</th><th>Canal e oferta</th><th>Resposta esperada</th></tr>
-      <tr class="hl"><td>Esporádico</td><td>Renovação desligada; ou score ≥ 0,40 com renovação ligada</td><td>CS com oferta (1 mês grátis no anual, 30% por 3 meses no mensal); ou WhatsApp da GenAI, sem oferta</td><td>Religa em até 15 dias; ou treina em 7 dias</td></tr>
-      <tr><td>Novato</td><td>Score ≥ 0,55</td><td>Push de desafio de duas semanas</td><td>Treina em 7 dias</td></tr>
-      <tr><td>Ativo regular</td><td>Score ≥ 0,55; renovação desligada vai ao CS</td><td>Push e e-mail de conteúdo; oferta só no CS</td><td>Abre o app em 14 dias</td></tr>
-      <tr><td>Pagante parado</td><td>Nenhum</td><td>Lista de exclusão: nenhum contato</td><td>Churn igual ao do controle</td></tr>
+      <tr><th>Persona</th><th>Sinal e gatilho</th><th>Canal e oferta</th><th class="n">Custo/contato</th><th>Métrica contra controle</th></tr>
+      <tr class="hl"><td>Esporádico</td><td>Renovação desligada; ou score ≥ 0,40</td><td>CS com oferta (anual: 1 mês grátis; mensal: 30% por 3 meses); ou WhatsApp da GenAI sem oferta</td><td class="n">R$ 18 + oferta; R$ 0,40</td><td>Religa em 15 dias; treina em 7</td></tr>
+      <tr><td>Novato</td><td>Score ≥ 0,55</td><td>Push de desafio de duas semanas</td><td class="n">≈ R$ 0</td><td>Treina em 7 dias</td></tr>
+      <tr><td>Ativo regular</td><td>Score ≥ 0,55</td><td>Push e e-mail de conteúdo</td><td class="n">R$ 0,01</td><td>Abre o app em 14 dias</td></tr>
+      <tr><td>Pagante parado</td><td>Nenhum</td><td>Lista de exclusão</td><td class="n">R$ 0</td><td>Churn igual ao do controle</td></tr>
     </table>
     <table class="ab roi">
       <tr><th>Por mês</th><th class="n">Pessimista</th><th class="n">Realista</th><th class="n">Otimista</th></tr>
       <tr><td>Reversão no CS · nas mensagens <i>(premissas)</i></td><td class="n">10% · 0%</td><td class="n">15% · 10%</td><td class="n">25% · 25%</td></tr>
       <tr><td>Cancelamentos evitados</td><td class="n">28</td><td class="n">54</td><td class="n">101</td></tr>
-      <tr><td>Valor preservado (12 meses de margem + CAC)</td><td class="n">R$ 13,4 mil</td><td class="n">R$ 25,9 mil</td><td class="n">R$ 48,0 mil</td></tr>
+      <tr><td>Valor retido (12 meses de margem + CAC, premissa)</td><td class="n">R$ 13,4 mil</td><td class="n">R$ 25,9 mil</td><td class="n">R$ 48,0 mil</td></tr>
       <tr class="hl"><td>ROI · payback</td><td class="n">−11% · 14 meses</td><td class="n">+72% · 5 meses</td><td class="n">+218% · 1 mês</td></tr>
     </table>
-    <p class="kpi"><b>KPIs:</b> churn por persona, uplift contra controle de 20% sorteado, retenção da campanha e payback. <b>Reavaliação:</b> semana 6 (CS acima de 11%?) e semana 10 (uplift das mensagens).</p>
-    <p class="fonte">Alcance: 292 no CS (96,7% sairiam), 176 WhatsApps (21% sairiam) e 501 push e e-mail (17%), de <code>06_modelo_churn.ipynb</code>, C12 e C14. Custo: CS e ofertas R$ 13,5 mil; mensagens R$ 73; tokens R$ 4 (US$ 0,004 por mensagem); infraestrutura R$ 1,5 mil (premissa do grupo). Reversão pessimista nas mensagens = campanha de 10/08 no esporádico (−0,2 pp). Fórmulas abertas em <code>roi_board_deck.xlsx</code>; mensagem do app no Anexo A1.</p>
+    <p class="kpi"><b>KPIs:</b> churn por persona, uplift contra 20% de controle, retenção e payback. <b>Reavaliação:</b> semana 6 (CS acima do mínimo de 11%?) e semana 10 (mensagens).</p>
+    <p class="fonte">Alcance e custo: <code>06</code>, C12 e C14 (292 no CS, 96,7% sairiam; 176 WhatsApps, 21%; 501 push, 17%). Infraestrutura de R$ 1,5 mil e câmbio de R$ 5,50 são premissas do grupo. Fórmulas em <code>roi_board_deck.xlsx</code>.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>5 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>5 / 6</span></div>
 </div></section>
 
 <!-- 6 · Riscos -->
@@ -226,15 +228,15 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <h3>Quatro riscos, cada um com sinal e plano B; o mais grave é o CS não segurar o esporádico</h3>
     <table class="ab rk">
       <tr><th>Risco</th><th>Impacto</th><th>Sinal de alerta</th><th>Plano B</th></tr>
-      <tr class="hl"><td>O CS não muda a decisão do esporádico</td><td>R$ 13,5 mil por mês em CS e ofertas sem retorno (ROI de −11% no pessimista)</td><td>Na semana 6, a saída do piloto não fica abaixo da do controle</td><td>Orçamento vai para o novato; fica só o WhatsApp, que é barato</td></tr>
+      <tr class="hl"><td>O CS não muda a decisão do esporádico</td><td>R$ 13,5 mil/mês sem retorno (ROI −11% no pessimista)</td><td>Semana 6: piloto não fica abaixo do controle</td><td>Orçamento vai para o novato; fica só o WhatsApp, que é barato</td></tr>
       <tr><td>Acordar o pagante parado</td><td>Cerca de R$ 22 mil a cada disparo por engano</td><td>A saída dos parados passa a do controle deles</td><td>Lista de exclusão no CRM antes de qualquer envio em massa</td></tr>
-      <tr><td>O score atrasa ou envelhece</td><td>O B não chega na semana 10, e 48% das saídas seguem sem aviso</td><td>Dados de uso com mais de 7 dias de atraso; a precisão do mês cai</td><td>O A ampliado segue sozinho; o modelo é retreinado a cada trimestre</td></tr>
-      <tr><td>LGPD</td><td>Dado de saúde (art. 11) e oferta decidida por score (art. 20): multa de até 2% do faturamento</td><td>Reclamações ou opt-outs acima do normal</td><td>Só dados permitidos no prompt, revisão humana antes do envio e opt-out em toda mensagem</td></tr>
+      <tr><td>Limites do dado e do modelo</td><td>Score fraco (AUC 0,64), de uma janela só e que envelhece; associação, não causa. 48% das saídas ficam sem aviso</td><td>Dado de uso com 7+ dias de atraso; a precisão do mês cai</td><td>O A segue sozinho; só o uplift decide escalar; retreino trimestral</td></tr>
+      <tr><td>LGPD</td><td>Dado de saúde (art. 11) e oferta decidida por score (art. 20): multa de até 2% do faturamento</td><td>Reclamações ou opt-outs acima do normal</td><td>Base legal revista pelo jurídico; saúde fora do prompt; oferta igual por plano, nunca pelo score; opt-out</td></tr>
     </table>
-    <div class="caixa"><b>Por que estes quatro:</b> cada um derruba uma peça da recomendação: quem tratar (1), quem não tratar (2), quando tratar (3) e se podemos tratar (4). O Strava e o reajuste de preço pesam no churn, mas não mudam a escolha entre A e B.</div>
+    <div class="caixa"><b>Por que estes quatro:</b> cada um derruba uma peça da recomendação: quem tratar (1), quem não tratar (2), com que confiança tratar (3) e se podemos tratar (4). O Strava e o reajuste de preço pesam no churn, mas não mudam a escolha entre A e B.</div>
     <p class="fonte">Fontes: <code>04b</code>, célula 17 (campanha de 10/08: esporádico com cupom −0,2 pp, novato com desafio −7,2 pp, parado +8 pp, sem significância), <code>06</code>, C12 (custo do CS) e célula 11 (48% sem aviso). Parado: +8 pp × 821 × R$ 322 (premissa do grupo). LGPD, Lei 13.709/2018.</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>6 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>6 / 6</span></div>
 </div></section>
 
 <!-- Anexo A1 · Três clientes -->
@@ -244,6 +246,7 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <p class="perg">O que a Vitaliza faz com três clientes reais?</p>
     <h2 style="margin-top:.6em">O mesmo corte decide quem recebe, e o app escreve a mensagem do esporádico</h2>
     <p>O app lê o mesmo modelo, o mesmo corte e o mesmo briefing deste deck. O parado é bloqueado no próprio app.</p>
+    <div class="caixa"><b>Briefing da GenAI (7 campos):</b> esporádico com score ≥ 0,40 e renovação ligada; objetivo é um treino em 7 dias; WhatsApp de até 300 caracteres, tom de parceiro de treino; nada de dado de saúde; nunca cupom, preço, cancelamento ou urgência; duas variantes contra 20% de controle.</div>
   </div>
   <div class="dir">
     <table class="seg">
@@ -252,10 +255,10 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
       <tr><td>u_b083cd64<span class="perf">mensal · App Store · 6 dias sem treino</span></td><td class="n">0,38</td><td class="n">0,40</td><td>Esporádico</td><td>Fora do corte: sem contato. Ficou de fora porque o Conselho aceitou esse risco, não porque o modelo errou</td></tr>
       <tr><td>u_b4613e1b<span class="perf">anual · Pix · 85 dias sem treino</span></td><td class="n">0,78</td><td class="n">0,55</td><td>Pagante parado</td><td>Score alto, mas nenhum contato: "não acordar"</td></tr>
     </table>
-    <img src="modelo/app_cliente_a_slide.png" alt="Tela do app com o score 0,80, o corte 0,40, a persona Esporádico e a mensagem de WhatsApp gerada para o cliente u_0055bddd" style="width:100%;max-height:16em;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:10px">
+    <img src="modelo/app_cliente_a_slide.png" alt="Tela do app com o score 0,80, o corte 0,40, a persona Esporádico e a mensagem de WhatsApp gerada para o cliente u_0055bddd" style="width:100%;max-height:15em;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:10px">
     <p class="fonte">Fontes: <code>saidas/modelo/tres_clientes.csv</code> e <code>06_modelo_churn.ipynb</code>, célula C16; captura do app de retenção (<code>src/app_retencao.py</code>, branch <code>app-v1</code>), com a mensagem gerada pelo Claude Sonnet 5.5 via OpenRouter, a US$ 0,004, a partir do briefing de Negócios (<code>saidas/briefing_genai_esporadico.md</code>).</p>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>Anexo A1</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>Anexo A1</span></div>
 </div></section>
 
 <div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>
