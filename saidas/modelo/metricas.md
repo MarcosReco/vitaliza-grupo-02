@@ -14,6 +14,19 @@ Gerado por `notebooks/06_modelo_churn.ipynb`. A coluna **Origem** indica a célu
 | Saída com a renovação ligada | 11,1% | C05 |
 | Saída com a renovação desligada | 96,7% | C04 |
 
+## Três famílias de modelo (mesmo split e mesmas dobras; escolha pela PR-AUC média na CV do M2)
+
+| Modelo | Família | PR-AUC CV | ROC-AUC CV | ROC-AUC teste | PR-AUC teste | Origem |
+| :-- | :-- | --: | --: | --: | --: | :-- |
+| M2 (sem renovação desligada) | Random Forest | 0,207 ± 0,031 | 0,644 | 0,683 | 0,190 | C07b |
+| M2 (sem renovação desligada) | XGBoost | 0,205 ± 0,030 | 0,642 | 0,659 | 0,205 | C07b |
+| M2 (sem renovação desligada) | Rede neural (MLP) | 0,139 ± 0,015 | 0,558 | 0,548 | 0,132 | C07b |
+| M1 (com renovação desligada) | Random Forest | 0,742 ± 0,014 | 0,837 | 0,825 | 0,693 | C07b |
+| M1 (com renovação desligada) | XGBoost | 0,743 ± 0,015 | 0,838 | 0,824 | 0,699 | C07b |
+| M1 (com renovação desligada) | Rede neural (MLP) | 0,734 ± 0,020 | 0,829 | 0,792 | 0,676 | C07b |
+
+Escolhido: **Random Forest** (C07b).
+
 ## Desempenho (teste de 25%, estratificado)
 
 | Modelo | Método | ROC-AUC CV | PR-AUC CV | ROC-AUC teste | PR-AUC teste | Origem |

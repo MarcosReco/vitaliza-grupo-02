@@ -40,7 +40,28 @@ renovação desligada.
   antes de a pessoa desligar. Quem já desligou é o Caminho A (CS no intervalo até a expiração), que não precisa de
   modelo.
 
-## Passo 3 · Desempenho
+## Passo 3 · Três famílias de modelo antes de escolher
+
+Antes de escolher o algoritmo, testamos as três famílias vistas no curso **nas mesmas condições**: o mesmo split
+de 75/25, as mesmas 5 dobras estratificadas e a busca de hiperparâmetros pela PR-AUC, cada família com o seu
+tratamento do desbalanceamento (célula C07b). **A regra de escolha foi fixada antes de olhar o resultado:** a maior
+PR-AUC média na validação cruzada do M2, que é o modelo da ação. O teste de 25% só confirma.
+
+| Modelo | Família | PR-AUC (CV) | ROC-AUC (CV) | ROC-AUC (teste) | PR-AUC (teste) |
+| :-- | :-- | --: | --: | --: | --: |
+| **M2** | **Random Forest** | **0,207 ± 0,031** | **0,644** | 0,683 | 0,190 |
+| M2 | XGBoost | 0,205 ± 0,030 | 0,642 | 0,659 | 0,205 |
+| M2 | Rede neural (MLP) | 0,139 ± 0,015 | 0,558 | 0,548 | 0,132 |
+| M1 | Random Forest | 0,742 ± 0,014 | 0,837 | 0,825 | 0,693 |
+| M1 | XGBoost | 0,743 ± 0,015 | 0,838 | 0,824 | 0,699 |
+| M1 | Rede neural (MLP) | 0,734 ± 0,020 | 0,829 | 0,792 | 0,676 |
+
+- **Random Forest e XGBoost empatam:** no M2, a diferença é de 0,002, contra um desvio de 0,031 entre as dobras.
+- **A rede neural fica atrás no M2:** com 18 variáveis tabulares e 7 mil linhas, as árvores rendem mais que uma rede.
+- **Escolhido: Random Forest**, pela regra. Também é o mais simples de explicar ao Conselho e não pede padronização.
+- **O teto do M2 está nos dados, não no algoritmo:** trocar a família não muda o desempenho.
+
+## Passo 3b · Desempenho do Random Forest
 
 Split de 75% e 25% estratificado, validação cruzada de 5 dobras no treino para escolher os hiperparâmetros (pela
 PR-AUC) e pesos de classe `balanced_subsample`. Melhores parâmetros nos dois modelos: profundidade 8, 50% das
@@ -60,8 +81,8 @@ encontra 59% de quem sai, mas só 19% dos apontados saem (a média é 11%).
 
 **O que isso diz.** Quase toda a força do M1 vem do aviso de renovação desligada: sozinho, ele derruba a PR-AUC em
 0,32 quando é embaralhado. Sem ele, o comportamento até 31/07 separa pouco. O M2 bate a regra dos dias sem treino
-e o sorteio, mas empata com a regressão logística. **O Random Forest não ganha da logística nesta base.** Ficamos
-com ele porque é o algoritmo do grupo e porque não perde em nada.
+e o sorteio, mas empata com a regressão logística. **Nenhum algoritmo ganha nesta base:** o Random Forest empata com a
+logística e com o XGBoost (Passo 3). Ficamos com ele pela regra de escolha fixada antes do teste.
 
 ## Passo 4 · Interpretação
 
