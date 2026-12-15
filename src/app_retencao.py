@@ -19,8 +19,9 @@ def _():
     sys.path.insert(0, str(_src))
     import briefings
     import genai
+    import jev_escolha as jev
     import vitaliza_modelo as vm
-    return briefings, datetime, genai, json, mo, os, pd, vm
+    return briefings, datetime, genai, jev, json, mo, os, pd, vm
 
 
 @app.cell(hide_code=True)
@@ -40,13 +41,13 @@ def _(mo, pac):
         mo.md("# Vitaliza · Retenção com IA"),
         mo.md(
             "Escolha um assinante. O **modelo de churn** (Random Forest do Grupo 2) diz o risco e a ação; "
-            "a **IA generativa** escreve a mensagem de retenção seguindo o briefing de 7 campos daquela persona. "
+            "o **Jev**, um modelo de decisão, escolhe a mensagem num **banco** que uma IA generativa escreveu a partir do briefing de 7 campos daquela persona. "
             f"Cortes: **{pac['corte_esporadicos']:.2f}** para Esporádicos e **{pac['corte_geral']:.2f}** para as demais personas. "
             "Pagantes parados nunca recebem contato. O Caminho B não leva oferta: esporádico por WhatsApp, novato por push de desafio, ativo por push e e-mail.".replace("0.", "0,")
         ),
         mo.callout(mo.md("**Briefing do Esporádico:** a versão da trilha de Negócios (Board Deck, `board-deck-v1`). "
-                         "Os briefings de Novato e Ativo seguem provisórios. O texto gerado é um rascunho para revisão humana "
-                         "(as primeiras 50 mensagens passam por revisão antes do disparo) e não é enviado a ninguém."), kind="info"),
+                         "Os briefings de Novato e Ativo seguem provisórios. O banco de mensagens passa por revisão humana antes do "
+                         "primeiro disparo; o app não envia nada a ninguém."), kind="info"),
     ])
     return
 
@@ -185,14 +186,13 @@ def _(cliente, genai, mo, variante):
 
 
 @app.cell(hide_code=True)
-def _(genai, mo):
-    modelo_ia = mo.ui.dropdown(options={v: k for k, v in genai.MODELOS.items()}, value=genai.MODELOS[genai.PADRAO], label="Modelo de IA (OpenRouter)")
-    botao = mo.ui.run_button(label="✍️ Gerar mensagem", kind="success")
-    return botao, modelo_ia
+def _(mo):
+    botao = mo.ui.run_button(label="🎯 Escolher a mensagem com o Jev", kind="success")
+    return (botao,)
 
 
 @app.cell(hide_code=True)
-def _(botao, briefing, cliente, genai, mo, modelo_ia, variante):
+def _(botao, briefing, cliente, genai, jev, mo, variante):
     _avisos = []
     if cliente["persona"] == "Pagante parado":
         _avisos.append(mo.callout(mo.md("**Não acordar.** Pagante parado não recebe contato, mesmo com score alto. "
@@ -200,55 +200,78 @@ def _(botao, briefing, cliente, genai, mo, modelo_ia, variante):
     elif briefing["tipo"] == "outro":
         _avisos.append(mo.callout(mo.md(f"**Sem mensagem.** {cliente['acao'].capitalize()}. O Caminho B só dispara com score "
                                         "acima do corte da persona e renovação ligada."), kind="neutral"))
+    elif not jev.tem_banco():
+        _avisos.append(mo.callout(mo.md("Falta o banco de mensagens: rode `src/gera_banco.py`."), kind="danger"))
     elif not genai.tem_chave():
         _avisos.append(mo.callout(mo.md("Falta a chave `OPENROUTER_API_KEY` no `.env` da raiz do projeto."), kind="danger"))
-    mo.vstack([mo.md("## 4 · Mensagem gerada pela IA"), *_avisos,
-               (mo.vstack([variante, mo.hstack([modelo_ia, botao], justify="start")]) if briefing["contexto"]["variante"]
-                else mo.hstack([modelo_ia, botao], justify="start")) if not _avisos else mo.md("")])
+    _expl = mo.md("O texto não é escrito na hora. Uma IA generativa escreveu, uma única vez, um **banco de mensagens** a partir "
+                  "deste briefing; só entrou o que passou nas checagens, e o banco é revisado por pessoas. Para cada assinante, "
+                  "o **código** aplica as regras (persona, ação, variante, plano) e o **Jev**, um modelo de decisão, escolhe "
+                  "no banco o texto que melhor combina com o perfil, com a probabilidade de cada opção.")
+    mo.vstack([mo.md("## 4 · Mensagem escolhida pelo Jev no banco aprovado"), _expl, *_avisos,
+               (mo.vstack([variante, botao]) if briefing["contexto"]["variante"] else botao) if not _avisos else mo.md("")])
     return
 
 
 @app.cell(hide_code=True)
-def _(AUTO, LOG, botao, briefing, cliente, datetime, genai, json, mensagens, mo, modelo_ia):
-    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not genai.tem_chave())
-    mo.stop(not (botao.value or AUTO), mo.md("_Clique em **Gerar mensagem** para chamar a IA com o prompt montado a partir deste assinante._"))
-    with mo.status.spinner(title="A IA está escrevendo..."):
+def _(AUTO, LOG, botao, briefing, cliente, datetime, genai, jev, json, mo, variante):
+    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not jev.tem_banco() or not genai.tem_chave())
+    mo.stop(not (botao.value or AUTO), mo.md("_Clique no botão para o Jev escolher a mensagem deste assinante no banco._"))
+    with mo.status.spinner(title="O Jev está escolhendo..."):
         try:
-            gerado = genai.gerar(mensagens, modelo_ia.value)
+            escolha = jev.escolher(cliente, variante.value)
             erro = None
         except Exception as e:  # noqa: BLE001
-            gerado, erro = None, str(e)
-    if gerado:
+            escolha, erro = None, str(e)
+    if escolha and escolha["mensagem"]:
         with open(LOG, "a", encoding="utf-8") as _f:
             _f.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "user_id": cliente["user_id"],
                                  "persona": cliente["persona"], "score": round(float(cliente["score"]), 4),
-                                 "corte": float(cliente["corte"]), "acao": cliente["acao"], "provisorio": briefing["provisorio"],
-                                 "variante": briefing["contexto"]["variante"],
-                                 **gerado}, ensure_ascii=False) + "\n")
-    return erro, gerado
+                                 "corte": float(cliente["corte"]), "acao": cliente["acao"], "variante": escolha["variante"],
+                                 "mensagem_id": escolha["mensagem"]["id"], "texto": escolha["mensagem"]["texto"],
+                                 "quem_decidiu": escolha["quem_decidiu"], "confianca": escolha["confianca"],
+                                 "regra_id": escolha["regra_id"], "n_candidatos": escolha["n_candidatos"],
+                                 "custo_usd": escolha["custo_usd"], "ms": escolha["ms"]}, ensure_ascii=False) + "\n")
+    return erro, escolha
 
 
 @app.cell(hide_code=True)
-def _(briefing, cliente, erro, gerado, mensagens, mo):
-    mo.stop(erro is not None, mo.callout(mo.md(f"Erro ao chamar a IA: {erro}"), kind="danger"))
-    _texto = (gerado["texto"].replace("{primeiro_nome}", "<b>{primeiro_nome}</b>")
+def _(briefing, cliente, erro, escolha, genai, jev, json, mensagens, mo):
+    mo.stop(erro is not None, mo.callout(mo.md(f"Erro ao chamar o Jev: {erro}"), kind="danger"))
+    mo.stop(escolha["mensagem"] is None, mo.callout(mo.md("Nenhum texto do banco serve para este caso."), kind="warn"))
+    _m = escolha["mensagem"]
+    _texto = (_m["texto"].replace("{primeiro_nome}", "<b>{primeiro_nome}</b>")
               .replace("{link_treino}", '<span style="color:#0b6bcb;text-decoration:underline">{link_treino}</span>').replace("\n", "<br>"))
-    _canal = cliente["acao"].split(":")[-1].strip()
     _bolha = mo.Html(f"""
     <div style="max-width:560px;background:#e7f7dc;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;
                 box-shadow:0 1px 2px rgba(0,0,0,.15)">{_texto}</div>""")
-    _checks = genai.conferir(gerado["texto"], briefing)
-    _custo = f"US$ {gerado['custo_usd']:.4f}" if gerado.get("custo_usd") is not None else "—"
+    _canal = cliente["acao"].split(":")[-1].strip()
+    _conf = f"{escolha['confianca']:.0%}" if escolha["confianca"] is not None else "—"
+    _custo = f"US$ {escolha['custo_usd']:.6f}" if escolha.get("custo_usd") else "US$ 0"
+    _por_id = {m["id"]: m for m in jev.banco()["mensagens"]}
+    _top = [(k, v) for k, v in escolha["probabilidades"].items()][:3]
+    _tabela = "\n".join(["| Opção do banco | Probabilidade do Jev | Texto |", "| :-- | --: | :-- |"] +
+                        [f"| {k}{' ✔' if k == _m['id'] else ''} | {v:.0%} | {_por_id[k]['texto'][:110].replace(chr(10), ' ')}… |" for k, v in _top])
+    _regra = ("a regra por chave escolheria a mesma mensagem" if escolha["regra_id"] == _m["id"]
+              else f"a regra por chave (mesmo tipo de treino e tempo de casa) escolheria {escolha['regra_id']}")
+    _b = jev.banco()
     mo.vstack([
-        mo.md(f"**Entrou no prompt:** persona **{cliente['persona']}** · score **{cliente['score']:.2f}** ".replace(".", ",") +
-              f"(corte {cliente['corte']:.2f})".replace(".", ",") + f" · ação **{cliente['acao']}** · assinante `{cliente['user_id']}`"),
-        mo.md(f"**Canal:** {_canal}" + (f" · **Variante:** {briefing['contexto']['variante']}" if briefing["contexto"]["variante"] else "")),
+        mo.md(f"**Entrou no Jev:** persona **{cliente['persona']}** · score **{cliente['score']:.2f}** ".replace(".", ",") +
+              f"(corte {cliente['corte']:.2f})".replace(".", ",") + f" · ação **{cliente['acao']}** · "
+              f"treino **{escolha['contexto']['tipo_treino']}** · tempo de casa **{escolha['contexto']['tempo_casa']}**"),
+        mo.md(f"**Canal:** {_canal}" + (f" · **Variante:** {escolha['variante']}" if escolha["variante"] else "") +
+              f" · **{escolha['n_candidatos']} candidatas** no banco depois das regras"),
         _bolha,
-        mo.md(f"<small>{gerado['modelo']} · {gerado['tokens_entrada']} tokens de entrada, {gerado['tokens_saida']} de saída · "
-              f"{_custo} · {gerado['segundos']} s · briefing {'provisório' if briefing['provisorio'] else 'de Negócios'}</small>"),
-        mo.md("**Checagem automática contra o briefing**"),
-        mo.md("\n".join(f"- {'✅' if ok else '❌'} {t}" for t, ok in _checks)),
-        mo.accordion({"Ver o prompt enviado à IA": mo.md(f"```text\n{mensagens[0]['content']}\n\n{mensagens[1]['content']}\n```")}),
+        mo.md(f"<small>Decidiu: **{escolha['quem_decidiu']}** · confiança {_conf} · {_custo} · {escolha['ms']} ms · "
+              f"mensagem {_m['id']} · {_regra}</small>"),
+        mo.md(_tabela) if _top else mo.md(""),
+        mo.md("**Checagem automática do texto escolhido**"),
+        mo.md("\n".join(f"- {'✅' if ok else '❌'} {t}" for t, ok in genai.conferir(_m["texto"], briefing))),
+        mo.accordion({
+            "Ver o que foi enviado ao Jev (sem dado pessoal)": mo.md(f"```json\n{json.dumps(escolha['estado'], ensure_ascii=False, indent=2)}\n```"),
+            f"Como o banco foi gerado ({_b['modelo']}, {_b['gerado_em'][:10]}, revisão humana: {_m['revisao_humana']})":
+                mo.md(f"```text\n{mensagens[0]['content']}\n\n{mensagens[1]['content']}\n```"),
+        }),
     ])
     return
 

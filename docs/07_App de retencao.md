@@ -1,8 +1,8 @@
 # App de retenção preditivo-generativo
 
 Registro da sétima etapa, a entrega de Tecnologia do Artefato 2 (semana 10). O app junta o modelo de churn do
-[`docs/06_Modelo de churn.md`](06_Modelo%20de%20churn.md) com uma IA generativa que escreve a mensagem de
-retenção. O código está em `src/`, e o trabalho foi feito no branch `app-v1`.
+[`docs/06_Modelo de churn.md`](06_Modelo%20de%20churn.md) com um banco de mensagens escrito por uma IA generativa e com o **Jev**, um modelo de decisão que escolhe no banco a mensagem
+de cada assinante (mudança de 15/12/2026; antes, a IA escrevia na hora). O código está em `src/`, e o trabalho foi feito no branch `app-v1`.
 
 **Pergunta:** como a equipe de CRM passa do score de um assinante para uma mensagem pronta, no tom certo e sem
 quebrar nenhuma regra do briefing?
@@ -25,10 +25,10 @@ quebrar nenhuma regra do briefing?
 | 1 · Escolher o assinante | Os três clientes do Board Deck, uma busca na base de 30/09 por persona (maior score primeiro) ou um cliente simulado com controles deslizantes |
 | 2 · O que o modelo diz | Score do M2, corte da persona (0,40 nos Esporádicos e 0,55 nas demais), persona, ação (Caminho A, Caminho B com o canal, abaixo do corte ou não acordar) e as variáveis do assinante |
 | 3 · Briefing da persona | Os 7 campos da Aula 9: segmento, objetivo, canal e formato, tom, dados permitidos, o que nunca dizer, métrica e teste. O do Esporádico é o da trilha de Negócios, com a fonte na tela |
-| 4 · Mensagem gerada | O prompt é montado com o briefing, a persona, o score, o corte, a ação e as variáveis do cliente. No Esporádico, escolhe-se a variante do teste (A: desafio de duas semanas; B: treino de retomada de 20 minutos). A IA escreve, e uma checagem automática confere o texto (termos proibidos, inclusive preço, desconto, renovação e dias em número; até 300 caracteres; `{primeiro_nome}`; um único `{link_treino}`; assinatura da Vitaliza) |
+| 4 · Mensagem escolhida pelo Jev | O código filtra o banco pelas regras (persona, ação, variante do teste, plano) e manda ao Jev o perfil do assinante (persona, segmento, score, corte, ação, tipo de treino e tempo de casa) e os textos candidatos. O Jev devolve a escolha, a probabilidade de cada opção e a confiança; abaixo de 60% de confiança, vale a regra por chave. No Esporádico, escolhe-se a variante do teste (A: desafio de duas semanas; B: treino de retomada de 20 minutos). Uma checagem automática confere o texto escolhido (termos proibidos, inclusive preço, desconto, renovação e dias em número; até 300 caracteres; `{primeiro_nome}`; um único `{link_treino}`; assinatura da Vitaliza) |
 
 - **Pagante parado:** o app não gera mensagem, mesmo com score alto ("não acordar").
-- **Caminho A** (renovação já desligada): a IA escreve um roteiro para o CS, não uma mensagem automática.
+- **Caminho A** (renovação já desligada): o banco tem um roteiro de CS por persona e plano, não uma mensagem automática.
 - **Caminho B sem oferta:** esporádico por WhatsApp, novato por push de desafio, ativo por push e e-mail. Gatilho: score acima do corte da persona e renovação ligada.
 - **Abaixo do corte ou fora da janela:** o app não gera mensagem (risco aceito pelo Conselho).
 - Cada geração fica registrada em `saidas/modelo/mensagens_geradas.jsonl`, com modelo, tokens, custo e tempo.
@@ -43,26 +43,44 @@ quebrar nenhuma regra do briefing?
   no branch `board-deck-v1` (commit fffadbf), e o app mostra essa fonte na tela e no prompt. Os de Novato e Ativo
   seguem **provisórios**, marcados como tal.
 
-## A IA generativa
+## Banco de mensagens e Jev
 
-**Provedor: OpenRouter**, com uma chave própria do projeto e limite de gasto. A decisão (12/12/2026) busca a
-melhor qualidade de texto sem desprezar o custo. Uma chave só dá acesso a vários modelos, e o app deixa comparar.
+**Por que mudou (15/12/2026, decisão do Rogerio).** Escrever cada mensagem na hora custava pouco, mas cada texto
+saía diferente, ninguém o revisava antes do envio e o app dependia da IA generativa no ar. Agora o trabalho é dividido:
 
-| Modelo no app | Preço (US$ por milhão de tokens, entrada / saída) | Papel |
-| :-- | --: | :-- |
-| Claude Sonnet 5.5 | 2 / 10 | **Padrão:** melhor texto em português nos testes |
-| Gemini 3.8 Flash | 0,83 / 4,12 | Alternativa mais barata |
-| GPT-5.6 Terra | 2 / 12 | Comparação |
-| DeepSeek V4 Pro | 0,89 / 1,51 | Modelo aberto |
-| Claude Haiku 5.5 | 0,10 / 0,50 | O mais barato |
+| Etapa | Quem faz | Quando | Custo |
+| :-- | :-- | :-- | --: |
+| Escrever o banco | IA generativa (Claude Sonnet 5.5, via OpenRouter), com o prompt do briefing de 7 campos, que leva segmento, score e variáveis de um assinante típico de cada combinação | Uma vez (`src/gera_banco.py`) | US$ 0,25 por 54 textos |
+| Filtrar o banco | Checagem automática (até 3 tentativas por texto) | Na geração | — |
+| Aprovar o banco | Rogerio e Marcos | Uma vez, antes do primeiro disparo | — |
+| Aplicar as regras | Código: persona, ação, variante do teste, plano; Parado e abaixo do corte não recebem nada | A cada assinante | — |
+| Escolher o texto | **Jev** (`typesafe/jev-1.13`, via OpenRouter), pergunta do tipo *choice* com um texto por opção (`src/jev_escolha.py`) | A cada assinante | cerca de US$ 0,00007, em 0,5 s |
 
-Medido no cliente (a): o Sonnet 5.5 usou cerca de 1.040 tokens de entrada e 160 de saída, a **US$ 0,0037 por
-mensagem**, em 3 a 4 s. O Gemini 3.8 Flash ficou em US$ 0,0008. Os preços são os da lista pública da OpenRouter em
-12/12/2026.
+**O banco** (`saidas/modelo/banco_mensagens.json`) cobre o Esporádico (WhatsApp, variantes A e B × 3 tipos de treino
+× 5 faixas de tempo de casa = 30), o Novato (push, 6), o Ativo (push e e-mail, 12) e o roteiro de CS do Caminho A
+(3 personas × 2 planos = 6). Dos 54 textos, 51 passaram nas checagens; os 3 reprovados ficam fora do banco
+(Esporádico sem preferência de treino e com quase um ano de casa, nas duas variantes, e um Novato sem preferência).
 
-**Dados que vão para o prompt:** só o pseudônimo (`user_id`), a persona, o score, o corte, a ação, o plano, o canal
-de cobrança, o tempo de casa, o uso e o relógio. Nome, e-mail, idade e cidade não entram. O texto sai com
-`{primeiro_nome}`, que o CRM preenche no envio.
+**O que vai para o Jev:** persona, segmento, score, corte, ação, tipo de treino preferido e tempo de casa em faixa,
+além dos textos candidatos. Nada de nome, contato, `user_id` nem dado de saúde.
+
+**Medido em 15/12/2026, base de 30/09:**
+
+| Assinante | Variante | Candidatos | Escolha do Jev | Confiança | Quem decidiu |
+| :-- | :-- | --: | :-- | --: | :-- |
+| (a) u_0055bddd, esporádico, ar livre, quase um ano | A | 15 | m03 (ar livre, quase um ano) | 79% | Jev |
+| (a) u_0055bddd | B | 15 | m18 (ar livre, quase um ano) | 74% | Jev |
+| u_5bdd1a03, esporádico, ar livre, mais de um ano | A | 15 | m04 (ar livre, mais de um ano) | 80% | Jev |
+| u_22d2336d, esporádico, ar livre, bastante tempo | B | 15 | preferia m18 | 19% | Regra por chave (m20) |
+
+Quando o perfil tem um texto que bate, o Jev o acha com confiança alta e concorda com a regra por chave. Quando
+vários textos servem quase igual, ele fica indeciso e diz isso: a confiança baixa é a informação de que a escolha
+não importa muito, e aí a regra decide.
+
+**Comparação dos modelos que escrevem o banco** (`src/compara_modelos.py`, 15/12/2026): Haiku 5.5, Gemini 3.8
+Flash e GPT-5.6 Terra passaram em 100% das checagens; Sonnet 5.5 em 93%; DeepSeek V4 Pro foi descartado. A escolha
+final segue a regra do `decisoes.md` e espera as notas cegas; se outro modelo vencer, basta rodar
+`gera_banco.py --modelo` com ele.
 
 ## Modelo encapsulado (API)
 
@@ -78,7 +96,8 @@ Testado com o cliente (a): `/cliente/u_0055bddd` devolve score 0,7998, corte 0,4
 
 ## Limites
 
-- **O texto é um rascunho para revisão humana.** O app não envia nada a ninguém.
-- **A checagem automática é por palavras-chave.** Ela pega termo proibido, tamanho, link e assinatura, mas não julga o tom: as primeiras 50 mensagens passam por revisão humana.
+- **O banco ainda não foi aprovado por pessoas** (`revisao_humana: pendente`). O app não envia nada a ninguém.
+- **A checagem automática é por palavras-chave.** Ela pega termo proibido, tamanho, link e assinatura, mas não julga o tom: por isso o banco passa por revisão humana.
 - **Os briefings de Novato e Ativo são provisórios.**
 - **O efeito da mensagem não foi medido.** O teste com grupo controle está no campo 7 do briefing.
+- **O Jev escolhe, não escreve.** Se nenhum texto do banco servir para um perfil novo, o banco precisa ganhar a combinação que falta.

@@ -203,15 +203,15 @@ table.mod td{padding:.38em .65em}
 <section class="tela" id="s6"><div class="slide">
   <div class="esq">
     <div class="kick">6 · Do score à mensagem</div>
-    <div class="num">&lt;1<small>¢ de dólar</small></div>
-    <h2>por mensagem de retenção escrita pela IA a partir do score</h2>
-    <p>O app carrega o modelo, mostra o score e a persona e monta o prompt com o briefing de 7 campos da trilha de Negócios e as variáveis do assinante. A IA (via OpenRouter) escreve; uma checagem automática confere o texto contra o briefing.</p>
+    <div class="num">&lt;0,01<small>¢ de dólar</small></div>
+    <h2>por mensagem escolhida pelo Jev num banco aprovado</h2>
+    <p>A IA generativa escreveu uma vez um banco de 54 textos a partir do briefing de Negócios (US$ 0,25); 51 passaram nas checagens e vão à revisão humana. Para cada assinante, o código aplica as regras e o Jev, um modelo de decisão, escolhe o texto que combina com o perfil, com a probabilidade de cada opção.</p>
   </div>
   <div class="dir">
-    <img class="shot" src="modelo/app_cliente_a_slide.png" alt="App de retenção: cliente esporádico com score 0,80, acima do corte de 0,40, e a mensagem de WhatsApp gerada pela IA">
+    <img class="shot" src="modelo/app_cliente_a_slide.png" alt="App de retenção: cliente esporádico com score 0,80, acima do corte de 0,40, e a mensagem de WhatsApp escolhida pelo Jev no banco">
     <ul class="pts">
       <li><b>Nunca diz</b> score, segmento, preço, renovação nem dias parados; até 300 caracteres, um link e assinatura da Vitaliza. Duas variantes em teste A/B.</li>
-      <li><b>Pagante parado:</b> o app bloqueia a geração, mesmo com score alto.</li>
+      <li><b>Jev indeciso</b> (confiança abaixo de 60%): vale a regra por chave, e o app mostra quem decidiu. Pagante parado nunca recebe mensagem.</li>
       <li><b>Modelo encapsulado:</b> API local com <code>/saude</code> e <code>/prever</code>, que o app e o CRM podem chamar.</li>
     </ul>
   </div>
