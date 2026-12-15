@@ -47,6 +47,9 @@ table.ab{font-size:.9em}table.ab td,table.ab th{padding:.34em .6em;line-height:1
 .passos b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.3em;color:var(--red)}
 .pend{display:inline-block;font-size:.78em;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:20px;padding:.15em .7em}
 table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-height:1.3}
+#s2 table.seg td:first-child{width:40%}#s2 table.seg td.n,#s2 table.seg th.n{white-space:nowrap}#s2 table.seg td{vertical-align:middle}#s2 table.seg td b{font-weight:600}#s2 table.seg tr.hl td b{color:var(--red)}
+.dec{display:inline-block;white-space:nowrap;font-size:.82em;font-weight:600;padding:.15em .6em;border-radius:999px}.dec.pri{background:var(--red);color:#fff}.dec.pro{background:#1d1d1f;color:#fff}.dec.man{background:#e4e0d6;color:#1d1d1f}.dec.nao{border:1px solid var(--mute);color:var(--mute)}
+#s2 .fonte{font-size:.55em}
 .perf{display:block;font-size:.8em;color:var(--mute);font-weight:400;line-height:1.3}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
 @media (max-width:760px){.duas{grid-template-columns:1fr}}
@@ -118,11 +121,11 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
   <div class="dir">
     <h3>Quatro personas, quatro decisões: priorizar o esporádico, proteger o ativo, manter o novato e não acordar o parado</h3>
     <table class="seg">
-      <tr><th>Persona</th><th class="n">30/09 (est.)</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th><th class="n">Valor/pessoa**</th><th>Decisão</th></tr>
-      <tr class="hl"><td>Esporádico com renovação à vista<span class="perf">1 treino a cada 2 semanas · 21 dias sem treinar · 82% no anual</span></td><td class="n">2.630 · 18%</td><td class="n">54%</td><td class="n">39%</td><td class="n">R$ 322</td><td>Priorizar</td></tr>
-      <tr><td>Ativo regular<span class="perf">2,4 treinos por semana · 10 meses de casa</span></td><td class="n">9.262 · 63%</td><td class="n">12%</td><td class="n">39%</td><td class="n">R$ 364</td><td>Proteger</td></tr>
-      <tr><td>Novato recém-chegado<span class="perf">27 dias de casa · 62% no mensal</span></td><td class="n">2.040 · 14%</td><td class="n">18%</td><td class="n">12%</td><td class="n">R$ 475</td><td>Manter</td></tr>
-      <tr><td>Pagante parado<span class="perf">167 dias sem treinar · 99% no anual</span></td><td class="n">821 · 6%</td><td class="n">67%</td><td class="n">11%</td><td class="n">R$ 322</td><td>Não acordar</td></tr>
+      <tr><th>Persona</th><th class="n">Pagantes*</th><th class="n">Sai em 60 dias</th><th class="n">% das saídas</th><th class="n">Valor por pessoa**</th><th>Decisão</th></tr>
+      <tr class="hl"><td><b>Esporádico com renovação à vista</b><span class="perf">1 treino a cada 2 semanas · 21 dias sem treinar · 82% no anual</span></td><td class="n">2.630<span class="perf">18% da base</span></td><td class="n">54%</td><td class="n">39%</td><td class="n">R$ 322</td><td><span class="dec pri">Priorizar</span></td></tr>
+      <tr><td><b>Ativo regular</b><span class="perf">2,4 treinos por semana · 10 meses de casa</span></td><td class="n">9.262<span class="perf">63% da base</span></td><td class="n">12%</td><td class="n">39%</td><td class="n">R$ 364</td><td><span class="dec pro">Proteger</span></td></tr>
+      <tr><td><b>Novato recém-chegado</b><span class="perf">27 dias de casa · 62% no mensal</span></td><td class="n">2.040<span class="perf">14% da base</span></td><td class="n">18%</td><td class="n">12%</td><td class="n">R$ 475</td><td><span class="dec man">Manter</span></td></tr>
+      <tr><td><b>Pagante parado</b><span class="perf">167 dias sem treinar · 99% no anual</span></td><td class="n">821<span class="perf">6% da base</span></td><td class="n">67%</td><td class="n">11%</td><td class="n">R$ 322</td><td><span class="dec nao">Não acordar</span></td></tr>
     </table>
     <div class="duas">
       <div class="caixa"><b>Por que não acordar o parado:</b> na campanha de 10/08, quem recebeu mensagem saiu mais que o controle (+8 pp, sem significância). Lembrar quem não usa de que paga pode antecipar a saída. Ficam sem contato, só monitorados.</div>
