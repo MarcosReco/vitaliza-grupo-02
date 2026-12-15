@@ -50,7 +50,7 @@ table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-heig
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
 @media (max-width:760px){.duas{grid-template-columns:1fr}}
 table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!important}#s6 .dir{gap:.7em;padding-top:4%}table.rk td:first-child{width:22%!important;color:var(--ink)}
-#s4 .caixa,#s4 .pts{font-size:.9em}#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
+#s4 .caixa,#s4 .pts{font-size:.9em}#s5 .dir{gap:.6em;padding-top:3%}table.pb,table.roi{font-size:.8em}table.pb td,table.roi td{width:auto!important;white-space:normal!important}table.pb td:first-child{width:14%!important;color:var(--ink)}.kpi{font-size:.85em;margin:0}#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
 .vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
 .vazio h3{color:var(--ink);margin-bottom:.5em}
 .vazio ul{margin:.4em 0 0;padding-left:1.2em}
@@ -187,20 +187,28 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
   <div class="esq">
     <div class="kick">5 · Plano e métricas</div>
     <p class="perg">Quanto custa, quanto volta e como acompanhamos?</p>
-    <h2 style="margin-top:.6em">Em construção</h2>
-    <p>Depende dos segmentos e do threshold.</p>
+    <div class="num">+72%</div>
+    <h2>de ROI no cenário realista, com R$ 15,1 mil por mês, bem abaixo do teto de R$ 40 mil</h2>
+    <p>O plano só perde dinheiro se o CS reverter menos de 11% de quem desligou a renovação. É isso que a leitura da semana 6 confere contra o grupo controle, antes de escalar.</p>
   </div>
   <div class="dir">
-    <div class="vazio">
-      <h3>O que este slide vai ter</h3>
-      <ul>
-        <li>Playbook: uma linha por segmento (gatilho, degrau e canal, oferta, custo por contato, métrica)</li>
-        <li>ROI com premissas escritas e três cenários de taxa de reversão, dentro do teto de CRM de R$ 40 mil por mês</li>
-        <li>KPIs (churn por segmento, uplift contra controle, payback) e data de reavaliação</li>
-        <li>Mensagem gerada pelo app para um dos três clientes</li>
-      </ul>
-    </div>
-    <span class="pend">Pendente: Slides 2 e 4</span>
+    <h3>Contato humano para poucos, mensagem para muitos e nenhum contato para o parado</h3>
+    <table class="ab pb">
+      <tr><th>Persona</th><th>Sinal e gatilho</th><th>Canal e oferta</th><th>Resposta esperada</th></tr>
+      <tr class="hl"><td>Esporádico</td><td>Renovação desligada; ou score ≥ 0,40 com renovação ligada</td><td>CS com oferta (1 mês grátis no anual, 30% por 3 meses no mensal); ou WhatsApp da GenAI, sem oferta</td><td>Religa em até 15 dias; ou treina em 7 dias</td></tr>
+      <tr><td>Novato</td><td>Score ≥ 0,55</td><td>Push de desafio de duas semanas</td><td>Treina em 7 dias</td></tr>
+      <tr><td>Ativo regular</td><td>Score ≥ 0,55; renovação desligada vai ao CS</td><td>Push e e-mail de conteúdo; oferta só no CS</td><td>Abre o app em 14 dias</td></tr>
+      <tr><td>Pagante parado</td><td>Nenhum</td><td>Lista de exclusão: nenhum contato</td><td>Churn igual ao do controle</td></tr>
+    </table>
+    <table class="ab roi">
+      <tr><th>Por mês</th><th class="n">Pessimista</th><th class="n">Realista</th><th class="n">Otimista</th></tr>
+      <tr><td>Reversão no CS · nas mensagens <i>(premissas)</i></td><td class="n">10% · 0%</td><td class="n">15% · 10%</td><td class="n">25% · 25%</td></tr>
+      <tr><td>Cancelamentos evitados</td><td class="n">28</td><td class="n">54</td><td class="n">101</td></tr>
+      <tr><td>Valor preservado (12 meses de margem + CAC)</td><td class="n">R$ 13,4 mil</td><td class="n">R$ 25,9 mil</td><td class="n">R$ 48,0 mil</td></tr>
+      <tr class="hl"><td>ROI · payback</td><td class="n">−11% · 14 meses</td><td class="n">+72% · 5 meses</td><td class="n">+218% · 1 mês</td></tr>
+    </table>
+    <p class="kpi"><b>KPIs:</b> churn por persona, uplift contra controle de 20% sorteado, retenção da campanha e payback. <b>Reavaliação:</b> semana 6 (CS acima de 11%?) e semana 10 (uplift das mensagens).</p>
+    <p class="fonte">Alcance: 292 no CS (96,7% sairiam), 176 WhatsApps (21% sairiam) e 501 push e e-mail (17%), de <code>06_modelo_churn.ipynb</code>, C12 e C14. Custo: CS e ofertas R$ 13,5 mil; mensagens R$ 73; tokens R$ 4 (US$ 0,004 por mensagem); infraestrutura R$ 1,5 mil (premissa do grupo). Reversão pessimista nas mensagens = campanha de 10/08 no esporádico (−0,2 pp). Fórmulas abertas em <code>roi_board_deck.xlsx</code>; mensagem do app no Anexo A1.</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>5 / 6</span></div>
 </div></section>
@@ -218,13 +226,13 @@ table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!imp
     <h3>Quatro riscos, cada um com sinal e plano B; o mais grave é o CS não segurar o esporádico</h3>
     <table class="ab rk">
       <tr><th>Risco</th><th>Impacto</th><th>Sinal de alerta</th><th>Plano B</th></tr>
-      <tr class="hl"><td>O CS não muda a decisão do esporádico</td><td>R$ 10,7 mil por mês em CS e ofertas sem retorno</td><td>Na semana 6, a saída do piloto não fica abaixo da do controle</td><td>Orçamento vai para o novato; fica só o WhatsApp, que é barato</td></tr>
+      <tr class="hl"><td>O CS não muda a decisão do esporádico</td><td>R$ 13,5 mil por mês em CS e ofertas sem retorno (ROI de −11% no pessimista)</td><td>Na semana 6, a saída do piloto não fica abaixo da do controle</td><td>Orçamento vai para o novato; fica só o WhatsApp, que é barato</td></tr>
       <tr><td>Acordar o pagante parado</td><td>Cerca de R$ 22 mil a cada disparo por engano</td><td>A saída dos parados passa a do controle deles</td><td>Lista de exclusão no CRM antes de qualquer envio em massa</td></tr>
       <tr><td>O score atrasa ou envelhece</td><td>O B não chega na semana 10, e 48% das saídas seguem sem aviso</td><td>Dados de uso com mais de 7 dias de atraso; a precisão do mês cai</td><td>O A ampliado segue sozinho; o modelo é retreinado a cada trimestre</td></tr>
       <tr><td>LGPD</td><td>Dado de saúde (art. 11) e oferta decidida por score (art. 20): multa de até 2% do faturamento</td><td>Reclamações ou opt-outs acima do normal</td><td>Só dados permitidos no prompt, revisão humana antes do envio e opt-out em toda mensagem</td></tr>
     </table>
     <div class="caixa"><b>Por que estes quatro:</b> cada um derruba uma peça da recomendação: quem tratar (1), quem não tratar (2), quando tratar (3) e se podemos tratar (4). O Strava e o reajuste de preço pesam no churn, mas não mudam a escolha entre A e B.</div>
-    <p class="fonte">Fontes: <code>04b</code>, célula 17 (campanha de 10/08: esporádico com cupom −0,2 pp, novato com desafio −7,2 pp, parado +8 pp, sem significância), célula 29 (orçamento) e célula 11 (48% sem aviso). Parado: +8 pp × 821 × R$ 322 (premissa do grupo). LGPD, Lei 13.709/2018.</p>
+    <p class="fonte">Fontes: <code>04b</code>, célula 17 (campanha de 10/08: esporádico com cupom −0,2 pp, novato com desafio −7,2 pp, parado +8 pp, sem significância), <code>06</code>, C12 (custo do CS) e célula 11 (48% sem aviso). Parado: +8 pp × 821 × R$ 322 (premissa do grupo). LGPD, Lei 13.709/2018.</p>
   </div>
   <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · rascunho de 12/12/2026</span><span>6 / 6</span></div>
 </div></section>
