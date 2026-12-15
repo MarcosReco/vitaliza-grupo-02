@@ -136,18 +136,27 @@ def conferir(texto: str, b: dict) -> list[tuple[str, bool]]:
     return itens
 
 
+# Modelos que raciocinam muito antes de responder precisam de mais tokens (o raciocínio conta no limite).
+MAX_TOKENS = {"deepseek/deepseek-v4-pro": 3000}
+
+
 def gerar(mensagens: list[dict], modelo: str = PADRAO) -> dict:
     chave = os.getenv("OPENROUTER_API_KEY")
     if not chave:
         raise RuntimeError("Falta OPENROUTER_API_KEY no .env da raiz do projeto.")
     t0 = time.time()
-    r = httpx.post(URL, timeout=90, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - retencao"},
-                   json={"model": modelo, "messages": mensagens, "temperature": 0.7, "max_tokens": 800,
+    r = httpx.post(URL, timeout=180, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - retencao"},
+                   json={"model": modelo, "messages": mensagens, "temperature": 0.7, "max_tokens": MAX_TOKENS.get(modelo, 800),
                          "reasoning": {"effort": "low", "exclude": True}, "usage": {"include": True}})
     if r.status_code != 200:
         raise RuntimeError(f"OpenRouter respondeu {r.status_code}: {r.text[:300]}")
     j = r.json()
     u = j.get("usage", {})
-    return {"texto": j["choices"][0]["message"]["content"].strip(), "modelo": j.get("model", modelo),
+    escolha = j["choices"][0]
+    texto = escolha["message"].get("content")
+    if not texto:
+        raise RuntimeError(f"{modelo} não devolveu texto (fim: {escolha.get('finish_reason')}); "
+                           f"gastou {u.get('completion_tokens')} tokens, custo US$ {u.get('cost')}")
+    return {"texto": texto.strip(), "modelo": j.get("model", modelo),
             "tokens_entrada": u.get("prompt_tokens"), "tokens_saida": u.get("completion_tokens"),
             "custo_usd": u.get("cost"), "segundos": round(time.time() - t0, 1)}

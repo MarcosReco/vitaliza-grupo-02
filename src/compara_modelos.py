@@ -62,10 +62,13 @@ def cliente(uid: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--extra", help="sexto modelo da OpenRouter (provedor/modelo)")
+    ap.add_argument("--so", help="refaz só este modelo e mescla com o comparacao_genai.csv existente")
+    ap.add_argument("--resumo", action="store_true", help="refaz só o resumo e a tabela cega a partir do CSV, sem chamar a API")
     ap.add_argument("--simular", action="store_true", help="só monta os prompts e confere os casos, sem chamar a API")
     args = ap.parse_args()
 
-    modelos = list(genai.MODELOS) + ([args.extra] if args.extra else [])
+    todos = list(genai.MODELOS) + ([args.extra] if args.extra else [])
+    modelos = [args.so] if args.so else todos
     uids = casos()
     print("casos:", ", ".join(f"{u} (score {vm.base_30set().loc[u, 'score']:.3f})" for u in uids))
     print("modelos:", ", ".join(modelos))
@@ -75,6 +78,10 @@ def main() -> None:
                 m, b = genai.montar_prompt(cliente(u), v)
                 assert b["tipo"] == "B" and b["contexto"]["variante"], (u, v)
         print(f"simulação ok: {len(modelos) * len(uids) * 2} mensagens seriam geradas")
+        return
+
+    if args.resumo:
+        resumir(pd.read_csv(OUT / "comparacao_genai.csv", keep_default_na=False), todos)
         return
 
     if not genai.tem_chave():
@@ -102,21 +109,38 @@ def main() -> None:
                       f"US$ {linhas[-1].get('custo_usd') or 0:.5f} | {linhas[-1].get('erro', '')[:80]}", flush=True)
 
     d = pd.DataFrame(linhas)
+    if args.so and (OUT / "comparacao_genai.csv").exists():
+        antes = pd.read_csv(OUT / "comparacao_genai.csv", keep_default_na=False)
+        antes = antes[antes["modelo"] != args.so].drop(columns=["codigo", "nota_rogerio", "nota_marcos"], errors="ignore")
+        d = pd.concat([antes, d], ignore_index=True)
+    for col in ["custo_usd", "tokens_entrada", "tokens_saida", "segundos", "checagens_ok", "checagens_total"]:
+        d[col] = pd.to_numeric(d[col], errors="coerce")
+    d["erro"] = d["erro"].fillna("")
+    resumir(d, todos)
+
+
+def resumir(d: pd.DataFrame, todos: list[str]) -> None:
+    for col in ["custo_usd", "tokens_entrada", "tokens_saida", "segundos", "checagens_ok", "checagens_total"]:
+        d[col] = pd.to_numeric(d[col], errors="coerce")
+    d["erro"] = d["erro"].fillna("")
     rng = random.Random(SEMENTE)
-    codigos = [f"Modelo {c}" for c in "ABCDEFGH"[:len(modelos)]]
+    codigos = [f"Modelo {c}" for c in "ABCDEFGH"[:len(todos)]]
     rng.shuffle(codigos)
-    d["codigo"] = d["modelo"].map(dict(zip(modelos, codigos)))
-    d["nota_rogerio"] = ""
-    d["nota_marcos"] = ""
+    d["codigo"] = d["modelo"].map(dict(zip(todos, codigos)))
+    for c in ["nota_rogerio", "nota_marcos"]:
+        if c not in d:
+            d[c] = ""
     d.to_csv(OUT / "comparacao_genai.csv", index=False, encoding="utf-8")
 
     ok = d[d["erro"] == ""]
     res = ok.groupby("modelo").agg(codigo=("codigo", "first"), mensagens=("texto", "size"), custo_medio_usd=("custo_usd", "mean"),
                                    tokens_saida_medio=("tokens_saida", "mean"), segundos_medio=("segundos", "mean"),
                                    checagens_ok=("checagens_ok", "sum"), checagens_total=("checagens_total", "sum"))
-    res["pct_checagens"] = res["checagens_ok"] / res["checagens_total"] * 100
-    res["passa_100pct"] = res["pct_checagens"] == 100
     res["erros"] = d.groupby("modelo")["erro"].apply(lambda s: (s != "").sum())
+    # mensagem que não saiu conta como reprovada em todas as checagens (5 por mensagem)
+    res["checagens_total"] = res["checagens_total"] + res["erros"] * 5
+    res["pct_checagens"] = res["checagens_ok"] / res["checagens_total"] * 100
+    res["passa_100pct"] = (res["pct_checagens"] == 100) & (res["erros"] == 0)
     res["nota_media"] = ""
     res = res.sort_values("custo_medio_usd")
     res.to_csv(OUT / "comparacao_genai_resumo.csv", encoding="utf-8")
