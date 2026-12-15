@@ -58,8 +58,17 @@ saía diferente, ninguém o revisava antes do envio e o app dependia da IA gener
 
 **O banco** (`saidas/modelo/banco_mensagens.json`) cobre o Esporádico (WhatsApp, variantes A e B × 3 tipos de treino
 × 5 faixas de tempo de casa = 30), o Novato (push, 6), o Ativo (push e e-mail, 12) e o roteiro de CS do Caminho A
-(3 personas × 2 planos = 6). Dos 54 textos, 51 passaram nas checagens; os 3 reprovados ficam fora do banco
-(Esporádico sem preferência de treino e com quase um ano de casa, nas duas variantes, e um Novato sem preferência).
+(3 personas × 2 planos = 6). Dos 54 textos, 51 passaram nas checagens na primeira geração. Os 3 reprovados eram um
+push de Novato (fica fora) e os dois roteiros de CS do Esporádico (m49 e m50): o prompt do Caminho A herdava do
+briefing do Esporádico a proibição de falar em desconto e renovação, e o roteiro saía sem a oferta. O prompt foi
+corrigido em 15/12/2026 e só essas duas mensagens foram geradas de novo (US$ 0,01); hoje 53 de 54 passam.
+
+**Revisão humana e regra de fechamento.** Fica no ar só o que os dois avaliadores aprovarem
+(`VITALIZA_EXIGIR_REVISAO=1` liga o filtro, depois da revisão do Marcos, issue #5). O Rogerio aprovou 31 das 51
+mensagens da primeira geração (15/12/2026); m49 e m50 esperam a revisão dos dois. Simulando o banco fechado só com as
+aprovações dele, todas as combinações têm candidata, exceto o CS do Esporádico até m49 e m50 serem aprovadas. Em 31
+combinações a regra por chave acha o texto exato e, nas outras 21, cai no texto aprovado mais próximo (mesmo tipo de
+treino e a faixa de tempo de casa vizinha).
 
 **O que vai para o Jev:** persona, segmento, score, corte, ação, tipo de treino preferido e tempo de casa em faixa,
 além dos textos candidatos. Nada de nome, contato, `user_id` nem dado de saúde.

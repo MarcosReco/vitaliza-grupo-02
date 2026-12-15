@@ -2,7 +2,7 @@
   "gerado_em": "2026-12-15T12:24:33",
   "modelo": "anthropic/claude-sonnet-5.5",
   "briefing_esporadico": "board-deck-v1 · saidas/briefing_genai_esporadico.md (commit fffadbf, 12/12/2026)",
-  "custo_total_usd": 0.2541,
+  "custo_total_usd": 0.2654,
   "mensagens": [
     {
       "id": "m01",
@@ -17,7 +17,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004008,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m02",
@@ -32,7 +35,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003914,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m03",
@@ -47,7 +53,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003994,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m04",
@@ -62,7 +71,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004026,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m05",
@@ -77,7 +89,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003946,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m06",
@@ -92,7 +107,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003986,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m07",
@@ -107,7 +125,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004012,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m08",
@@ -122,7 +143,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003842,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m09",
@@ -137,7 +161,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004044,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m10",
@@ -152,7 +179,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003894,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m11",
@@ -167,7 +197,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.00368,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m12",
@@ -182,7 +215,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003736,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m13",
@@ -197,7 +233,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004016,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m14",
@@ -212,7 +251,10 @@
       "falhas": [],
       "tentativas": 2,
       "custo_usd": 0.003788,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m15",
@@ -227,7 +269,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003848,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m16",
@@ -242,7 +287,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003828,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m17",
@@ -257,7 +305,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003914,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m18",
@@ -272,7 +323,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004074,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m19",
@@ -287,7 +341,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003936,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m20",
@@ -302,7 +359,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003916,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m21",
@@ -317,7 +377,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003716,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m22",
@@ -332,7 +395,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003692,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m23",
@@ -347,7 +413,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003962,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: nao gostei disto: Que tal registrar um nesta semana?",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m24",
@@ -362,7 +431,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003884,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m25",
@@ -377,7 +449,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003724,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m26",
@@ -392,7 +467,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.00369,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m27",
@@ -407,7 +485,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003806,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m28",
@@ -422,7 +503,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003886,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m29",
@@ -437,7 +521,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003798,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m30",
@@ -452,7 +539,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.003768,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m31",
@@ -467,7 +557,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.00189,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m32",
@@ -482,7 +575,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001956,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m33",
@@ -497,7 +593,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001948,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m34",
@@ -512,7 +611,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001944,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m35",
@@ -527,7 +629,10 @@
       "falhas": [],
       "tentativas": 2,
       "custo_usd": 0.001842,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m36",
@@ -544,7 +649,10 @@
       ],
       "tentativas": 3,
       "custo_usd": 0.001948,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "fora (reprovada nas checagens)",
+        "Marcos": "fora (reprovada nas checagens)"
+      }
     },
     {
       "id": "m37",
@@ -559,7 +667,10 @@
       "falhas": [],
       "tentativas": 2,
       "custo_usd": 0.00192,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m38",
@@ -574,7 +685,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.00188,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m39",
@@ -589,7 +703,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001862,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m40",
@@ -604,7 +721,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001892,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m41",
@@ -619,7 +739,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001868,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m42",
@@ -634,7 +757,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001778,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m43",
@@ -649,7 +775,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.00181,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m44",
@@ -664,7 +793,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.0018,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m45",
@@ -679,7 +811,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001812,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m46",
@@ -694,7 +829,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001822,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m47",
@@ -709,7 +847,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001794,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m48",
@@ -724,7 +865,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.001794,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m49",
@@ -734,15 +878,16 @@
       "tipo_treino": "ainda sem preferência registrada",
       "tempo_casa": "há quase um ano com a gente",
       "plano": "anual",
-      "texto": "**Abertura**\nOi, {primeiro_nome}! Aqui é da equipe Vitaliza. Você está há quase um ano com a gente, e a gente quer que o app continue fazendo sentido para você. 💚\n\n**Pergunta 1**\nO que mudou na sua rotina nesse tempinho?\n\n**Pergunta 2**\nComo seria um treino que cabe de verdade nos seus dias agora?\n\n**Oferta**\nCom o que você contar, a gente monta um treino leve de retomada, de 20 minutos, no seu ritmo. E temos uma condição especial no seu plano que a gente te explica por aqui, com calma.\n\n**Fechamento**\nQuer que a gente deixe esse primeiro treino separado para você? É só responder esta mensagem. Para não receber mais contatos, responda \"sair\".\n\nUm abraço,\nVitaliza",
-      "checagens_ok": false,
-      "falhas": [
-        "Nenhum termo proibido (parad[oa]\\b)",
-        "Cita a oferta autorizada para o CS (1 mês)"
-      ],
-      "tentativas": 3,
-      "custo_usd": 0.01064,
-      "revisao_humana": "pendente"
+      "texto": "Oi, {primeiro_nome}! Aqui é a equipe da Vitaliza. Vimos que você desligou a renovação do plano e queríamos conversar rapidinho, sem compromisso.\n\nPode nos contar:\n1. O que mudou na sua rotina nesse tempo?\n2. O que ajudaria o treino a caber melhor nos seus dias?\n\nComo você está há quase um ano com a gente, temos uma condição para você: se religar a renovação do plano anual antes de ele expirar, ganha 1 mês grátis na renovação.\n\nSem pressa para decidir. Se fizer sentido, é só responder aqui e a gente religa para você. Seguimos juntos no seu ritmo!\n\nEquipe Vitaliza\n\nPara não receber mais mensagens, responda \"sair\".",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.0055,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      },
+      "regerada_em": "2026-12-15 (prompt do Caminho A corrigido)"
     },
     {
       "id": "m50",
@@ -752,14 +897,16 @@
       "tipo_treino": "ainda sem preferência registrada",
       "tempo_casa": "há quase um ano com a gente",
       "plano": "mensal",
-      "texto": "**Abertura**\nOi, {primeiro_nome}! Aqui é da equipe Vitaliza. Você está há quase um ano com a gente e queríamos saber como você está.\n\n**Pergunta 1**\nO que mudou na sua rotina nas últimas semanas?\n\n**Pergunta 2**\nO que ajudaria o treino a voltar a caber no seu dia?\n\n**Oferta**\nSeparamos um treino leve de retomada, de 20 minutos, para você fazer no seu ritmo, quando quiser.\n\n**Fechamento**\nSe fizer sentido, é só me contar e eu envio. Estamos torcendo por você! 💪\nEquipe Vitaliza\n\nPara não receber mais mensagens, responda \"sair\".",
-      "checagens_ok": false,
-      "falhas": [
-        "Cita a oferta autorizada para o CS (30%)"
-      ],
-      "tentativas": 3,
-      "custo_usd": 0.009706,
-      "revisao_humana": "pendente"
+      "texto": "Oi, {primeiro_nome}! Aqui é a equipe da Vitaliza, falando em nome do time de atendimento.\n\nVocê está há quase um ano com a gente e queremos que o app continue fazendo sentido para você. Posso te fazer duas perguntas rápidas?\n\n1. O que mudou na sua rotina nos últimos tempos?\n2. O que ajudaria o treino a caber melhor nos seus dias?\n\nVimos que a renovação do seu plano está desligada. Se quiser religar, temos uma condição para você: 30% de desconto por 3 meses no plano mensal, válida antes de o plano expirar.\n\nSem pressa para decidir. Se preferir conversar primeiro, estamos por aqui. Quando quiser voltar, a gente te acompanha no seu ritmo.\n\nVitaliza\n\nPara não receber mais mensagens, responda \"sair\".",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005796,
+      "revisao_humana": {
+        "Rogerio": "pendente",
+        "Marcos": "pendente"
+      },
+      "regerada_em": "2026-12-15 (prompt do Caminho A corrigido)"
     },
     {
       "id": "m51",
@@ -774,7 +921,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.00834,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m52",
@@ -789,7 +939,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.009556,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m53",
@@ -804,7 +957,10 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.007748,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     },
     {
       "id": "m54",
@@ -819,7 +975,11 @@
       "falhas": [],
       "tentativas": 1,
       "custo_usd": 0.004204,
-      "revisao_humana": "pendente"
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "pendente"
+      }
     }
-  ]
+  ],
+  "regra_revisao": "fica no ar só o que os dois avaliadores aprovarem (aguarda a revisão do Marcos, issue #5)"
 }

@@ -26,6 +26,11 @@ URL = "https://openrouter.ai/api/alpha/decisions"
 MODELO = "typesafe/jev-1.13"
 CONF_MIN = 0.6
 ARQ_BANCO = RAIZ / "saidas" / "modelo" / "banco_mensagens.json"
+# Regra de fechamento do banco: fica no ar só o que TODOS os avaliadores aprovarem. Desligada até a revisão do
+# Marcos (issue #5); com ela desligada, valem todas as mensagens aprovadas nas checagens automáticas.
+EXIGIR_REVISAO = os.getenv("VITALIZA_EXIGIR_REVISAO") == "1"
+ORDEM_TEMPO = ["chegou há pouco", "há alguns meses com a gente", "há quase um ano com a gente",
+               "há mais de um ano com a gente", "há bastante tempo com a gente"]
 
 INSTRUCOES = (
     "`cliente` describes a fitness-app subscriber who will receive one retention message. Every option is a "
@@ -46,12 +51,20 @@ def tem_banco() -> bool:
     return ARQ_BANCO.exists()
 
 
-def candidatos(ctx: dict, variante: str | None) -> list[dict]:
+def aprovada(m: dict) -> bool:
+    rev = m.get("revisao_humana")
+    return isinstance(rev, dict) and bool(rev) and all(v == "aprovada" for v in rev.values())
+
+
+def candidatos(ctx: dict, variante: str | None, exigir_revisao: bool | None = None) -> list[dict]:
     """Regras de negócio no código: só o que vale para esta persona, ação, variante e plano."""
+    exigir_revisao = EXIGIR_REVISAO if exigir_revisao is None else exigir_revisao
     caminho_a = ctx["acao"].startswith("Caminho A")
     out = []
     for m in banco()["mensagens"]:
         if not m["checagens_ok"] or m["persona"] != ctx["persona"] or m["acao"] != ctx["acao"]:
+            continue
+        if exigir_revisao and not aprovada(m):
             continue
         if caminho_a and m["plano"] != ctx["plano"]:
             continue
@@ -62,12 +75,13 @@ def candidatos(ctx: dict, variante: str | None) -> list[dict]:
 
 
 def regra_por_chave(ctx: dict, cands: list[dict]) -> dict | None:
-    """Plano B sem IA: mesmo tipo de treino e mesmo tempo de casa; depois, só o tipo de treino."""
-    for chave in [("tipo_treino", "tempo_casa"), ("tipo_treino",)]:
-        achou = [m for m in cands if all(m[k] == ctx[k] for k in chave)]
-        if achou:
-            return achou[0]
-    return cands[0] if cands else None
+    """Plano B sem IA: o candidato mais próximo do perfil. Primeiro o mesmo tipo de treino; depois o tempo de casa
+    mais perto (se a faixa exata foi reprovada, cai na vizinha); nunca falha enquanto houver candidato."""
+    if not cands:
+        return None
+    pos = {t: i for i, t in enumerate(ORDEM_TEMPO)}
+    alvo = pos.get(ctx["tempo_casa"], 2)
+    return min(cands, key=lambda m: (m["tipo_treino"] != ctx["tipo_treino"], abs(pos.get(m["tempo_casa"], 2) - alvo), m["id"]))
 
 
 def estado(ctx: dict) -> dict:

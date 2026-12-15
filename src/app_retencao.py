@@ -269,7 +269,7 @@ def _(briefing, cliente, erro, escolha, genai, jev, json, mensagens, mo):
         mo.md("\n".join(f"- {'✅' if ok else '❌'} {t}" for t, ok in genai.conferir(_m["texto"], briefing))),
         mo.accordion({
             "Ver o que foi enviado ao Jev (sem dado pessoal)": mo.md(f"```json\n{json.dumps(escolha['estado'], ensure_ascii=False, indent=2)}\n```"),
-            f"Como o banco foi gerado ({_b['modelo']}, {_b['gerado_em'][:10]}, revisão humana: {_m['revisao_humana']})":
+            f"Como o banco foi gerado ({_b['modelo']}, {_b['gerado_em'][:10]}, revisão humana: {', '.join(f'{k} {v}' for k, v in _m['revisao_humana'].items())})":
                 mo.md(f"```text\n{mensagens[0]['content']}\n\n{mensagens[1]['content']}\n```"),
         }),
     ])

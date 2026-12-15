@@ -68,6 +68,10 @@ def montar_prompt(c: dict, variante: str = "A") -> tuple[list[dict], dict]:
     if b["tipo"] == "A":
         b.update(ROTEIRO_CS)
         oferta = OFERTA_CS.get(ctx["plano"], "")
+        # O roteiro de CS é para quem já desligou a renovação e leva a oferta do plano: as proibições de falar em
+        # desconto, renovação e cancelamento valem para a mensagem automática do Caminho B, não para o CS.
+        b["nunca"] = [n for n in b["nunca"] if not re.search(r"desconto|cupom|cancelamento|renovação|preço", n)] + [
+            "qualquer oferta diferente da autorizada para o plano", "pressão para decidir na hora"]
     elif b["tipo"] == "outro":
         b["canal_formato"] = "Nenhuma mensagem do Caminho B (abaixo do corte ou fora da janela)."
     ctx["oferta"] = oferta
