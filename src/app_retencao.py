@@ -63,18 +63,22 @@ def _(INICIAL, mo, tres):
     persona_f = mo.ui.dropdown(options=["Todas", "Esporádico com renovação à vista", "Ativo regular", "Novato recém-chegado", "Pagante parado"],
                                value="Esporádico com renovação à vista", label="Persona")
     so_acima = mo.ui.checkbox(value=True, label="Só quem está acima do corte")
-    return escolha_tres, modo, persona_f, so_acima
+    busca_id = mo.ui.text(placeholder="ex.: u_0055bddd", label="ou digite o ID de qualquer assinante")
+    return busca_id, escolha_tres, modo, persona_f, so_acima
 
 
 @app.cell(hide_code=True)
-def _(INICIAL, base, mo, persona_f, so_acima):
+def _(INICIAL, base, mo, pd, persona_f, so_acima):
     _b = base if persona_f.value == "Todas" else base[base["persona"] == persona_f.value]
     if so_acima.value:
         _b = _b[_b["acima_corte"]]
-    _b = _b.sort_values("score", ascending=False).head(300)
+    # Só os 10 maiores scores, para demonstrar; qualquer outro assinante se abre pelo ID no campo ao lado.
+    _b = _b.sort_values("score", ascending=False).head(10)
+    if INICIAL in base.index and INICIAL not in _b.index:
+        _b = pd.concat([base.loc[[INICIAL]], _b])
     _ops = {f"{u} · score {r.score:.2f} · {r.plano} · {int(r.dias_sem_treino)} dias sem treino": u for u, r in _b.iterrows()}
     _ini = next((k for k, v in _ops.items() if v == INICIAL), next(iter(_ops), None))
-    escolha_base = mo.ui.dropdown(options=_ops, value=_ini, label=f"Assinante ({len(_b):,} na lista, maior score primeiro)".replace(",", "."))
+    escolha_base = mo.ui.dropdown(options=_ops, value=_ini, label="Assinante (10 maiores scores)")
     return (escolha_base,)
 
 
@@ -97,11 +101,14 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(escolha_base, escolha_tres, mo, modo, persona_f, sim, so_acima):
+def _(base, busca_id, escolha_base, escolha_tres, mo, modo, persona_f, sim, so_acima):
     if modo.value == "Os três clientes do Board Deck":
         _ctl = escolha_tres
     elif modo.value == "Buscar na base de 30/09":
-        _ctl = mo.vstack([mo.hstack([persona_f, so_acima], justify="start"), escolha_base])
+        _id = busca_id.value.strip()
+        _aviso = mo.md(f"<span style='color:#b54'>ID **{_id}** não está na base de 30/09; vale o assinante da lista.</span>") if _id and _id not in base.index else mo.md("")
+        _ctl = mo.vstack([mo.hstack([persona_f, so_acima], justify="start"),
+                          mo.hstack([escolha_base, busca_id], justify="start"), _aviso])
     else:
         _ctl = mo.vstack([mo.md("Mexa nas variáveis e veja o score mudar. Cliente hipotético, que pode sair nos próximos 60 dias."),
                           mo.hstack([sim["segmento"], sim["plano"], sim["canal"]], justify="start"),
@@ -113,14 +120,18 @@ def _(escolha_base, escolha_tres, mo, modo, persona_f, sim, so_acima):
 
 
 @app.cell(hide_code=True)
-def _(base, escolha_base, escolha_tres, modo, pd, sim, vm):
+def _(base, busca_id, escolha_base, escolha_tres, modo, pd, sim, vm):
     if modo.value == "Simular um cliente":
         _d = pd.DataFrame([{**sim.value, "treinou_12s": sim.value["treinos_semana"] > 0, "podia_sair_janela": True}])
         _d["pct_ar_livre"] = _d["pct_ar_livre"].where(_d["treinou_12s"])
         cliente = vm.prever(_d).iloc[0].to_dict()
         cliente["user_id"] = "simulado"
     else:
-        _u = escolha_tres.value if modo.value == "Os três clientes do Board Deck" else escolha_base.value
+        _id = busca_id.value.strip()
+        if modo.value == "Os três clientes do Board Deck":
+            _u = escolha_tres.value
+        else:
+            _u = _id if _id in base.index else escolha_base.value
         cliente = base.loc[_u].to_dict()
         cliente["user_id"] = _u
     return (cliente,)
