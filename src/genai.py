@@ -80,7 +80,8 @@ def montar_prompt(c: dict, variante: str = "A") -> tuple[list[dict], dict]:
     vars_persona = VARIANTES_POR_PERSONA.get(ctx["persona"]) if b["tipo"] == "B" else None
     ctx["variante"] = vars_persona[variante] if vars_persona else None
     formato = (" Para este canal, responda exatamente em três linhas: 'PUSH: <texto do push>', 'ASSUNTO: <assunto do "
-               "e-mail>' e 'E-MAIL: <corpo do e-mail, assinado pela Vitaliza>'." if ativo_b else "")
+               "e-mail>' e 'E-MAIL: <corpo do e-mail, assinado pela Vitaliza>'. Não escreva descadastro: o link vai no rodapé da "
+               "ferramenta de e-mail." if ativo_b else "")
     sistema = (
         "Você é redator de CRM da Vitaliza, um app de assinatura para quem treina. Escreve mensagens de retenção "
         "seguindo à risca o briefing de 7 campos. Responda só com o texto final, pronto para envio, usando "
