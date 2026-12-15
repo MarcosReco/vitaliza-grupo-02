@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vitaliza · Grupo 2 · Apresentação executiva</title>
+<title>Vitaliza · Grupo 2 · Apresentação executiva · Tecnologia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -67,9 +67,15 @@ table.seg td{padding:.3em .65em}
 #s2 .nota{font-size:.8em}
 table.mod td{padding:.38em .65em}
 .shot{width:100%;border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px rgba(40,30,15,.08)}
-#s6 .dir{padding-top:3.5%;padding-bottom:8%;gap:.7em}
-#s6 ul.pts{gap:.45em}
-#s5 .dir,#s4 .dir{gap:.8em;padding-top:4%;padding-bottom:8%}
+.passos.q4{grid-template-columns:repeat(4,1fr)}
+.passos.q4 div{position:relative}
+.passos.q4 div:not(:last-child):after{content:"→";position:absolute;right:-.72em;top:42%;color:var(--red);font-weight:700}
+.passos .et{display:block;font-size:.78em;color:var(--mute);font-weight:600;margin-bottom:.15em}
+#s1 .dir,#s2 .dir{gap:.8em;padding-top:4%;padding-bottom:8%}
+#s1 .dir{gap:.7em;padding-top:3%;padding-bottom:6.5%}
+.passos.q4 div{font-size:.88em}
+#s3 .dir{padding-top:3.5%;padding-bottom:8%;gap:.6em}
+#s3 ul.pts{gap:.4em}
 </style>
 </head>
 <body>
@@ -77,145 +83,82 @@ table.mod td{padding:.38em .65em}
 <!-- 1 -->
 <section class="tela" id="s1"><div class="slide">
   <div class="esq">
-    <div class="kick">1 · O problema</div>
+    <div class="kick">1 · O problema em dados</div>
     <div class="num">6,6%<small>/mês</small></div>
-    <h2>de churn em 2026, contra 5,6% em 2025</h2>
-    <p>Abril chegou a 8,1%. A base cresceu, mas a Vitaliza perde cada vez mais assinantes por mês.</p>
+    <h2>de churn em 2026, e 70% cancelam pela loja, sem dizer por quê</h2>
+    <p>A Vitaliza só enxerga o uso do app. A pergunta técnica: com o uso de hoje, dá para apontar quem sai nos próximos 60 dias, a tempo de agir?</p>
   </div>
   <div class="dir">
-    <h3>A empresa não vê quem está saindo a tempo de agir</h3>
-    <ul class="pts">
-      <li><b>14.753 pagantes</b> em 30/09/2026.</li>
-      <li><b>70% pagam pela loja</b> (App Store ou Google Play): o cancelamento acontece fora do app, sem motivo declarado.</li>
-      <li>Para agir antes, a Vitaliza precisa de <b>sinais de uso</b>, não da pesquisa de saída, que só 10% respondem.</li>
-    </ul>
-    <p class="nota" style="margin-bottom:-.4em">Quem são os assinantes de 31/07</p>
-    <div class="passos">
-      <div><b>59%</b>no plano anual, que só pode sair na renovação</div>
-      <div><b>62%</b>sem relógio conectado: o uso que a Vitaliza vê é o do app</div>
-      <div><b>27%</b>entraram por saúde, física ou mental; só 15% por desempenho</div>
+    <h3>Quatro etapas, do dado bruto à mensagem, todas no repositório</h3>
+    <div class="passos q4">
+      <div><span class="et">Base</span><b>14.753</b>pagantes em 30/09, sem contas de teste (notebooks 02 e 05)</div>
+      <div><span class="et">Segmentos</span><b>k = 5</b>k-means em quem treinou; parados por regra (03 e 05)</div>
+      <div><span class="et">Score</span><b>Random Forest</b>um score por assinante e corte por persona (06)</div>
+      <div><span class="et">Ação</span><b>App + API</b>o Jev escolhe a mensagem num banco aprovado</div>
     </div>
+    <table class="seg">
+      <tr><th>O que a segmentação mostrou (31/07)</th><th class="n">% da base</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th></tr>
+      <tr class="hl"><td>Esporádicos · 1 treino a cada 2 semanas</td><td class="n">21%</td><td class="n">54%</td><td class="n">38%</td></tr>
+      <tr><td>Novatos · 1 mês de casa</td><td class="n">12%</td><td class="n">18%</td><td class="n">12%</td></tr>
+      <tr><td>Ativos · ar livre e ambiente fechado</td><td class="n">62%</td><td class="n">11–13%</td><td class="n">38%</td></tr>
+      <tr><td>Parados · sem treino em 12 semanas</td><td class="n">6%</td><td class="n">67%</td><td class="n">11%</td></tr>
+    </table>
+    <div class="caixa"><b>Por que um modelo:</b> o segmento descreve grupos, não diz quem sai (silhueta de 0,26), e a regra de 8 a 10 dias sem treinar ordena o risco pior (ROC-AUC de 0,61 contra 0,68). <span class="nota">* Entre quem podia sair: mensais e anuais com renovação na janela.</span></div>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>1 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 15/12/2026</span><span>1 / 3</span></div>
 </div></section>
 
 <!-- 2 -->
 <section class="tela" id="s2"><div class="slide">
   <div class="esq">
-    <div class="kick">2 · O que os dados mostram</div>
-    <div class="num">38%<span class="antes">37%</span></div>
-    <h2>das saídas vêm dos esporádicos, só 21% da base</h2>
-    <p>Assinantes antigos, quase todos do plano anual, que foram parando de treinar.</p>
-    <span class="rev">Revisto após a correção do professor</span>
+    <div class="kick">2 · O modelo e o corte</div>
+    <div class="num">0,40</div>
+    <h2>é o corte dos esporádicos: o modelo encontra 95% de quem vai sair</h2>
+    <p>Treinamos nos 6.306 pagantes de 31/07 que podiam sair e ainda estavam com a renovação ligada (o M2). Quem já desligou sai em 97% dos casos e vai direto para o CS, sem modelo. O score ordena o risco; não é a probabilidade de sair.</p>
   </div>
   <div class="dir">
-    <h3>Cinco grupos de comportamento entre os 14.032 pagantes de 31/07</h3>
-    <table class="seg">
-      <tr><th>Segmento</th><th class="n">% da base</th><th class="n">Saída em 60 dias*</th><th class="n">% das saídas</th></tr>
-      <tr><td>Ativos ao ar livre<span class="perf">2,5 treinos/semana, 81% correndo ou pedalando · 10 meses de casa · metade no anual</span></td><td class="n">34%</td><td class="n"><span class="bar" style="width:1.12em"></span>13%</td><td class="n">22%<span class="antes">23%</span></td></tr>
-      <tr><td>Ativos em ambiente fechado<span class="perf">2,3 treinos/semana, 86% em força, funcional e yoga · 10 meses · metade no anual</span></td><td class="n">28%</td><td class="n"><span class="bar" style="width:0.96em"></span>11%</td><td class="n">16%<span class="antes">17%</span></td></tr>
-      <tr><td>Novatos<span class="perf">1 mês de casa, menos de 1 treino/semana · 62% no mensal · 28% vieram por influenciador</span></td><td class="n">12%</td><td class="n"><span class="bar" style="width:1.58em"></span>18%</td><td class="n">12%<span class="antes">13%</span></td></tr>
-      <tr class="hl"><td>Esporádicos<span class="perf">1 treino a cada 2 semanas, 3 semanas sem treinar · 10 meses · 82% no anual</span></td><td class="n">21%<span class="antes">20%</span></td><td class="n"><span class="bar" style="width:4.84em"></span>54%<span class="antes">52%</span></td><td class="n">38%<span class="antes">37%</span></td></tr>
-      <tr><td>Parados<span class="perf">nenhum treino em 12 semanas · 99% no anual · quase não procuram o suporte</span></td><td class="n">6%</td><td class="n"><span class="bar" style="width:6.00em"></span>67%</td><td class="n">11%</td></tr>
+    <h3>Testamos as três famílias do curso nas mesmas condições</h3>
+    <table class="mod">
+      <tr><th>M2 · split 75/25, 5 dobras, busca pela PR-AUC</th><th class="n">PR-AUC (CV)</th><th class="n">ROC-AUC (CV)</th><th class="n">ROC-AUC (teste)</th></tr>
+      <tr class="hl"><td>Random Forest · escolhido</td><td class="n">0,207</td><td class="n">0,64</td><td class="n">0,68</td></tr>
+      <tr><td>XGBoost</td><td class="n">0,205</td><td class="n">0,64</td><td class="n">0,66</td></tr>
+      <tr><td>Rede neural (MLP)</td><td class="n">0,139</td><td class="n">0,56</td><td class="n">0,55</td></tr>
+      <tr><td>Sorteio (referência)</td><td class="n">0,11</td><td class="n">0,50</td><td class="n">0,50</td></tr>
     </table>
-    <p class="nota">* Entre quem podia sair (mensais e anuais com renovação na janela). <b>Riscado: número da entrega de 13/11.</b> Após a correção, quem não treinou virou segmento por regra e os minutos por treino saíram do agrupamento; 2% dos assinantes trocaram de segmento.</p>
+    <p class="nota" style="margin-top:-.3em">Random Forest e XGBoost empatam (diferença de 0,002 contra desvio de 0,031); ficamos com o RF pela regra fixada antes do teste. Pesam mais: dias sem treino, tempo de casa e treinos por semana.</p>
+    <table class="mod">
+      <tr><th>Corte por persona</th><th class="n">Corte</th><th class="n">Precisão</th><th class="n">Recall</th><th>Ação acima do corte</th></tr>
+      <tr class="hl"><td>Esporádico</td><td class="n">0,40</td><td class="n">21%</td><td class="n">95%</td><td>WhatsApp sem oferta</td></tr>
+      <tr><td>Novato e Ativo</td><td class="n">0,55</td><td class="n">17%</td><td class="n">27%</td><td>push (e e-mail no Ativo)</td></tr>
+      <tr><td>Parado</td><td class="n">—</td><td class="n"></td><td class="n"></td><td>nenhum contato</td></tr>
+    </table>
+    <div class="passos">
+      <div><b>1.939</b>contatos em 60 dias na base de 30/09</div>
+      <div><b>176 / 1.500</b>WhatsApps por mês</div>
+      <div><b>R$ 13,6 mil</b>do teto de R$ 40 mil de CRM</div>
+    </div>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>2 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 15/12/2026</span><span>2 / 3</span></div>
 </div></section>
 
 <!-- 3 -->
 <section class="tela" id="s3"><div class="slide">
   <div class="esq">
-    <div class="kick">3 · A decisão</div>
-    <div class="num">8–10<small> dias</small><span class="antes">8 dias</span></div>
-    <h2>sem treinar é o gatilho para agir</h2>
-    <p>Em três janelas, o salto da saída aparece entre o 8º e o 10º dia. Começando pelos esporádicos, antes da renovação.</p>
-    <span class="rev">Revisto após a correção do professor</span>
-  </div>
-  <div class="dir">
-    <h3>O que a Vitaliza faria diferente com cada grupo</h3>
-    <table class="dec">
-      <tr><th>Segmento</th><th>Ação</th></tr>
-      <tr class="hl"><td>Esporádicos</td><td>Prioridade: contato entre 8 e 10 dias sem treino, começando por quem renova primeiro; metade tem relógio, um canal direto (o WhatsApp tem teto de 1.500 mensagens por mês)</td></tr>
-      <tr><td>Novatos</td><td>Boas-vindas e primeiro plano de treino, na linguagem do influenciador que trouxe 28% deles</td></tr>
-      <tr><td>Parados</td><td>Testar com grupo de controle: o contato pode lembrar que pagam por algo que não usam</td></tr>
-      <tr><td>Ativos</td><td>Manter por canais baratos: desafios e GPS que funcione para quem treina ao ar livre (16% abriram chamado, quase metade técnico), conteúdo novo para quem treina em casa</td></tr>
-    </table>
-    <div class="caixa"><b>Limites:</b> o agrupamento descreve grupos, não prevê quem vai sair (um ativo pode sair, um parado pode renovar), e os grupos se tocam nas bordas (silhueta de 0,26<span class="antes">0,29</span>). O próximo passo é o modelo de risco individual e a leitura da campanha de agosto, para saber se o contato muda o desfecho.</div>
-  </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Entrega parcial · Tecnologia · revista em 12/12/2026</span><span>3 / 6</span></div>
-</div></section>
-
-<!-- 4 -->
-<section class="tela" id="s4"><div class="slide">
-  <div class="esq">
-    <div class="kick">4 · O modelo</div>
-    <div class="num">0,68</div>
-    <h2>de AUC para prever quem sai antes de desligar a renovação</h2>
-    <p>Random Forest treinado nos 6.306 pagantes de 31/07 que podiam sair em 60 dias e ainda estavam com a renovação ligada. Ordena o risco melhor que a regra dos dias sem treino.</p>
-  </div>
-  <div class="dir">
-    <h3>Quem já desligou a renovação sai em 97% dos casos: esse sinal dispensa modelo</h3>
-    <table class="mod">
-      <tr><th>Modelo (teste de 25%)</th><th class="n">ROC-AUC</th><th class="n">PR-AUC</th><th class="n">Sorteio</th></tr>
-      <tr><td>M1 · com a renovação desligada (7.089)</td><td class="n">0,83</td><td class="n">0,69</td><td class="n">0,21</td></tr>
-      <tr class="hl"><td>M2 · sem ela, modelo do Caminho B (6.306)</td><td class="n">0,68</td><td class="n">0,19</td><td class="n">0,11</td></tr>
-      <tr><td>Regressão logística (mesmas variáveis do M2)</td><td class="n">0,68</td><td class="n">0,20</td><td class="n"></td></tr>
-      <tr><td>Regra: dias sem treino (base do M2)</td><td class="n">0,61</td><td class="n">0,18</td><td class="n"></td></tr>
-    </table>
-    <ul class="pts">
-      <li><b>O que pesa:</b> dias sem treino, tempo de casa e treinos por semana. Segmento, canal, plano e indicação não acrescentam nada além do uso.</li>
-      <li><b>Onde acerta mais:</b> nos esporádicos (AUC de 0,67 no segmento, recall de 87%). Nos novatos quase não separa (0,54).</li>
-    </ul>
-    <div class="caixa"><b>Limites:</b> uma janela só (31/07 → 60 dias), que contém a campanha de agosto; o score ordena o risco, não é a probabilidade de sair; o Random Forest empata com a logística nesta base.</div>
-  </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>4 / 6</span></div>
-</div></section>
-
-<!-- 5 -->
-<section class="tela" id="s5"><div class="slide">
-  <div class="esq">
-    <div class="kick">5 · O corte</div>
-    <div class="num">0,40</div>
-    <h2>é o corte dos esporádicos: encontra 95% de quem vai sair</h2>
-    <p>Sem oferta no WhatsApp, o corte de menor custo cairia para 0,25 e mandaria mensagem a quase todos. Escolhemos o de maior recall com <b>precisão de pelo menos 20%</b>: 1 em cada 5 contatados sairia. Nas demais personas, o corte é 0,55, e o push não vai para quem o modelo não distingue.</p>
-  </div>
-  <div class="dir">
-    <h3>A base de 30/09 com os dois cortes: 1.939 contatos em 60 dias</h3>
-    <table class="mod">
-      <tr><th>Persona</th><th class="n">Pagantes</th><th class="n">Caminho A (CS)</th><th class="n">Acima do corte (B)</th><th class="n">Contatados</th></tr>
-      <tr class="hl"><td>Esporádico com renovação à vista</td><td class="n">2.630</td><td class="n">425</td><td class="n">352</td><td class="n">777</td></tr>
-      <tr><td>Ativo regular</td><td class="n">9.262</td><td class="n">125</td><td class="n">472</td><td class="n">597</td></tr>
-      <tr><td>Novato recém-chegado</td><td class="n">2.040</td><td class="n">35</td><td class="n">530</td><td class="n">565</td></tr>
-      <tr><td>Pagante parado · não acordar</td><td class="n">821</td><td class="n">119</td><td class="n">85</td><td class="n">0</td></tr>
-    </table>
-    <div class="passos">
-      <div><b>292 / 300</b>atendimentos de CS por mês no Caminho A</div>
-      <div><b>176 / 1.500</b>WhatsApps por mês no Caminho B, sem oferta</div>
-      <div><b>R$ 13,6 mil</b>do teto de R$ 40 mil de CRM no mês</div>
-    </div>
-    <div class="caixa">Para o segmento <b>Esporádico</b>, acreditamos que o <b>recall</b> pesa mais porque perdê-lo custa R$ 475 e um WhatsApp a mais, R$ 0,40. Queremos verificar se o WhatsApp sem oferta faz o esporádico registrar um treino em 7 dias e reduz a saída em 60 dias contra 20% de controle sorteado.</div>
-  </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>5 / 6</span></div>
-</div></section>
-
-<!-- 6 -->
-<section class="tela" id="s6"><div class="slide">
-  <div class="esq">
-    <div class="kick">6 · Do score à mensagem</div>
+    <div class="kick">3 · Do score à mensagem</div>
     <div class="num">&lt;0,01<small>¢ de dólar</small></div>
-    <h2>por mensagem escolhida pelo Jev num banco aprovado</h2>
-    <p>A IA generativa escreveu uma vez um banco de 54 textos a partir do briefing de Negócios (US$ 0,25); 51 passaram nas checagens e vão à revisão humana. Para cada assinante, o código aplica as regras e o Jev, um modelo de decisão, escolhe o texto que combina com o perfil, com a probabilidade de cada opção.</p>
+    <h2>por mensagem: o Jev escolhe num banco que dois de nós aprovaram</h2>
+    <p>A IA generativa (Claude Sonnet 5.5) escreveu <b>uma vez</b> 54 textos a partir do briefing de Negócios (US$ 0,27). Rogerio e Marcos revisaram e ficaram <b>23</b>. Para cada assinante, o Jev, um modelo de decisão, escolhe o texto que combina com o perfil em 0,5 s.</p>
   </div>
   <div class="dir">
     <img class="shot" src="modelo/app_cliente_a_slide.png" alt="App de retenção: cliente esporádico com score 0,80, acima do corte de 0,40, e a mensagem de WhatsApp escolhida pelo Jev no banco">
     <ul class="pts">
-      <li><b>Nunca diz</b> score, segmento, preço, renovação nem dias parados; até 300 caracteres, um link e assinatura da Vitaliza. Duas variantes em teste A/B.</li>
-      <li><b>Jev indeciso</b> (confiança abaixo de 60%): vale a regra por chave, e o app mostra quem decidiu. Pagante parado nunca recebe mensagem.</li>
-      <li><b>Modelo encapsulado:</b> API local com <code>/saude</code> e <code>/prever</code>, que o app e o CRM podem chamar.</li>
+      <li><b>O código decide o que é regra:</b> persona, caminho, canal, plano e variante do teste A/B filtram as candidatas. O Jev só escolhe entre elas.</li>
+      <li><b>Jev indeciso</b> (confiança abaixo de 60%): vale a regra por chave, o texto aprovado mais próximo do perfil. O app mostra quem decidiu.</li>
+      <li><b>Por que banco e não gerar na hora:</b> todo texto enviado passou por revisão humana, e o custo por assinante cai a quase zero.</li>
+      <li><b>Modelo encapsulado:</b> API FastAPI (<code>/prever</code>, <code>/cliente/{id}</code>) que o app e o CRM podem chamar.</li>
     </ul>
   </div>
-  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 12/12/2026</span><span>6 / 6</span></div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Artefato 2 · Tecnologia · 15/12/2026</span><span>3 / 3</span></div>
 </div></section>
 
 <div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>
