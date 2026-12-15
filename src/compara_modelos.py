@@ -141,7 +141,13 @@ def resumir(d: pd.DataFrame, todos: list[str]) -> None:
     res["checagens_total"] = res["checagens_total"] + res["erros"] * 5
     res["pct_checagens"] = res["checagens_ok"] / res["checagens_total"] * 100
     res["passa_100pct"] = (res["pct_checagens"] == 100) & (res["erros"] == 0)
-    res["nota_media"] = ""
+    notas = ok[["modelo", "nota_rogerio", "nota_marcos"]].replace("", pd.NA).dropna()
+    if len(notas):
+        notas = notas.assign(m=(notas["nota_rogerio"].astype(float) + notas["nota_marcos"].astype(float)) / 2)
+        res["nota_media"] = notas.groupby("modelo")["m"].mean().round(2)
+        res["passa_regra"] = res["passa_100pct"] & (res["nota_media"] >= 4)
+    else:
+        res["nota_media"] = ""
     res = res.sort_values("custo_medio_usd")
     res.to_csv(OUT / "comparacao_genai_resumo.csv", encoding="utf-8")
     print(res.to_string())

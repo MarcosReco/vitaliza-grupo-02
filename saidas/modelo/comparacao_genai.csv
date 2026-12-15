@@ -1,68 +1,68 @@
 modelo,user_id,variante,texto,caracteres,custo_usd,tokens_entrada,tokens_saida,segundos,checagens_ok,checagens_total,falhas,erro,codigo,nota_rogerio,nota_marcos
-anthropic/claude-sonnet-5.5,u_0055bddd,A,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de 2 semanas de treinos ao ar livre? Corrida, pedal ou caminhada, no seu ritmo. Registre um treino nos próximos 7 dias para começar: {link_treino} Vitaliza",230.0,0.004044,1472.0,110.0,2.2,4.0,5.0,Nenhum termo proibido (\d+\s*dias?\b),,Modelo D,,4
-anthropic/claude-sonnet-5.5,u_0055bddd,B,"Oi, {primeiro_nome}! Há quase um ano com a gente, e hoje separamos um treino leve de 20 minutos ao ar livre, bom para uma caminhada, corrida ou pedal. Que tal registrar um nesta semana? {link_treino} Vitaliza",208.0,0.003914,1462.0,99.0,1.7,5.0,5.0,,,Modelo D,,5
-anthropic/claude-sonnet-5.5,u_5bdd1a03,A,"Oi, {primeiro_nome}! Há mais de um ano com a gente, e hoje separamos um desafio curto de duas semanas para você ao ar livre, com corrida, pedal ou caminhada, no seu ritmo. Que tal registrar o primeiro treino esta semana? {link_treino} Vitaliza",243.0,0.004056,1473.0,111.0,1.7,5.0,5.0,,,Modelo D,,1
-anthropic/claude-sonnet-5.5,u_5bdd1a03,B,"Oi, {primeiro_nome}! Faz um tempinho que a gente não se vê por aqui. Separamos um treino leve de 20 minutos ao ar livre (uma caminhada, um pedal ou uma corrida suave) para você retomar no seu ritmo. Que tal registrar um essa semana? {link_treino} Vitaliza",255.0,0.004116,1463.0,119.0,1.8,5.0,5.0,,,Modelo D,,3
-anthropic/claude-sonnet-5.5,u_22d2336d,A,"Oi, {primeiro_nome}! Que tal um desafio de duas semanas ao ar livre? Corrida, pedal ou caminhada, você escolhe. Separamos um treino para você começar: {link_treino} Registre um treino nos próximos 7 dias e já entra no ritmo. Vitaliza",233.0,0.004032,1476.0,108.0,1.5,4.0,5.0,Nenhum termo proibido (\d+\s*dias?\b),,Modelo D,,5
-anthropic/claude-sonnet-5.5,u_22d2336d,B,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos um para você: {link_treino} Vitaliza",181.0,0.003832,1466.0,90.0,1.3,5.0,5.0,,,Modelo D,,5
+anthropic/claude-sonnet-5.5,u_0055bddd,A,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de 2 semanas de treinos ao ar livre? Corrida, pedal ou caminhada, no seu ritmo. Registre um treino nos próximos 7 dias para começar: {link_treino} Vitaliza",230.0,0.004044,1472.0,110.0,2.2,4.0,5.0,Nenhum termo proibido (\d+\s*dias?\b),,Modelo D,5,4
+anthropic/claude-sonnet-5.5,u_0055bddd,B,"Oi, {primeiro_nome}! Há quase um ano com a gente, e hoje separamos um treino leve de 20 minutos ao ar livre, bom para uma caminhada, corrida ou pedal. Que tal registrar um nesta semana? {link_treino} Vitaliza",208.0,0.003914,1462.0,99.0,1.7,5.0,5.0,,,Modelo D,3,5
+anthropic/claude-sonnet-5.5,u_5bdd1a03,A,"Oi, {primeiro_nome}! Há mais de um ano com a gente, e hoje separamos um desafio curto de duas semanas para você ao ar livre, com corrida, pedal ou caminhada, no seu ritmo. Que tal registrar o primeiro treino esta semana? {link_treino} Vitaliza",243.0,0.004056,1473.0,111.0,1.7,5.0,5.0,,,Modelo D,3,1
+anthropic/claude-sonnet-5.5,u_5bdd1a03,B,"Oi, {primeiro_nome}! Faz um tempinho que a gente não se vê por aqui. Separamos um treino leve de 20 minutos ao ar livre (uma caminhada, um pedal ou uma corrida suave) para você retomar no seu ritmo. Que tal registrar um essa semana? {link_treino} Vitaliza",255.0,0.004116,1463.0,119.0,1.8,5.0,5.0,,,Modelo D,3,3
+anthropic/claude-sonnet-5.5,u_22d2336d,A,"Oi, {primeiro_nome}! Que tal um desafio de duas semanas ao ar livre? Corrida, pedal ou caminhada, você escolhe. Separamos um treino para você começar: {link_treino} Registre um treino nos próximos 7 dias e já entra no ritmo. Vitaliza",233.0,0.004032,1476.0,108.0,1.5,4.0,5.0,Nenhum termo proibido (\d+\s*dias?\b),,Modelo D,4,5
+anthropic/claude-sonnet-5.5,u_22d2336d,B,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos um para você: {link_treino} Vitaliza",181.0,0.003832,1466.0,90.0,1.3,5.0,5.0,,,Modelo D,5,5
 google/gemini-3.8-flash,u_0055bddd,A,"Oi, {primeiro_nome}! Há quase um ano com a gente, sabemos que você curte treinar ao ar livre. Que tal começar nosso desafio de 2 semanas no seu ritmo, com uma caminhada ou pedal leve hoje?
 
 Separamos seu primeiro treino aqui: {link_treino}
 
 Bora?
-Abraço, equipe Vitaliza",270.0,0.00099675,954.0,75.0,2.7,5.0,5.0,,,Modelo B,,1
+Abraço, equipe Vitaliza",270.0,0.00099675,954.0,75.0,2.7,5.0,5.0,,,Modelo B,3,1
 google/gemini-3.8-flash,u_0055bddd,B,"Oi, {primeiro_nome}! Já faz quase um ano com a gente, e sabemos como você curte treinar ao ar livre. Faz um tempinho, né? Que tal uma caminhada ou corrida leve de 20 min esta semana, no seu ritmo? Separamos este treino para você: {link_treino}
 
-Abraço, equipe Vitaliza.",269.0,0.0010065,952.0,78.0,3.1,5.0,5.0,,,Modelo B,,5
+Abraço, equipe Vitaliza.",269.0,0.0010065,952.0,78.0,3.1,5.0,5.0,,,Modelo B,3,5
 google/gemini-3.8-flash,u_5bdd1a03,A,"Oi, {primeiro_nome}! Já faz mais de um ano com a gente e bateu saudade de te ver ao ar livre. Que tal um desafio leve de 2 semanas para retomar no seu ritmo? Separamos o primeiro treino para você aqui: {link_treino}
 
-Abraços, Vitaliza",234.0,0.00348525,957.0,738.0,8.1,5.0,5.0,,,Modelo B,,1
+Abraços, Vitaliza",234.0,0.00348525,957.0,738.0,8.1,5.0,5.0,,,Modelo B,1,1
 google/gemini-3.8-flash,u_5bdd1a03,B,"Oi, {primeiro_nome}! Você está há mais de um ano com a gente e sabe como um ar fresco faz bem. Faz um tempinho do último treino, então separamos uma atividade leve de 20 minutos ao ar livre para você retomar no seu ritmo esta semana: {link_treino}
 
 Abraço,
-Equipe Vitaliza",272.0,0.0009975,955.0,75.0,3.0,5.0,5.0,,,Modelo B,,5
+Equipe Vitaliza",272.0,0.0009975,955.0,75.0,3.0,5.0,5.0,,,Modelo B,2,5
 google/gemini-3.8-flash,u_22d2336d,A,"Oi, {primeiro_nome}! Que tal movimentar o corpo ao ar livre esta semana? Preparamos um desafio leve de duas semanas para você fazer no seu ritmo, do seu jeito. Bora começar hoje? É só clicar aqui: {link_treino}
 
 Abraços,
-Equipe Vitaliza",236.0,0.00096075,956.0,65.0,2.9,5.0,5.0,,,Modelo B,,1
+Equipe Vitaliza",236.0,0.00096075,956.0,65.0,2.9,5.0,5.0,,,Modelo B,5,1
 google/gemini-3.8-flash,u_22d2336d,B,"Oi, {primeiro_nome}! Que tal um treino ao ar livre de só 20 minutinhos esta semana? Separamos uma opção leve pra você se movimentar no seu ritmo: {link_treino}
 
-Abraço, equipe Vitaliza.",185.0,0.000918,954.0,54.0,2.8,5.0,5.0,,,Modelo B,,3
+Abraço, equipe Vitaliza.",185.0,0.000918,954.0,54.0,2.8,5.0,5.0,,,Modelo B,5,3
 openai/gpt-5.6-terra,u_0055bddd,A,"Oi, {primeiro_nome}! Que tal um desafio ao ar livre nas próximas duas semanas? Separamos um treino para você retomar no seu ritmo: {link_treino}
 
-Vitaliza",154.0,0.00234,912.0,43.0,2.0,5.0,5.0,,,Modelo C,,5
+Vitaliza",154.0,0.00234,912.0,43.0,2.0,5.0,5.0,,,Modelo C,5,5
 openai/gpt-5.6-terra,u_0055bddd,B,"Oi, {primeiro_nome}! Que tal retomar no seu ritmo com um treino leve de 20 minutos ao ar livre? Separamos uma sugestão para você: {link_treino}
 
-Vitaliza",153.0,0.00237,909.0,46.0,1.4,5.0,5.0,,,Modelo C,,1
+Vitaliza",153.0,0.00237,909.0,46.0,1.4,5.0,5.0,,,Modelo C,5,1
 openai/gpt-5.6-terra,u_5bdd1a03,A,"Oi, {primeiro_nome}! Que tal um desafio ao ar livre nas próximas duas semanas? Separamos um treino para você retomar no seu ritmo: {link_treino}
 
-Vitaliza",154.0,0.002342,913.0,43.0,1.5,5.0,5.0,,,Modelo C,,1
+Vitaliza",154.0,0.002342,913.0,43.0,1.5,5.0,5.0,,,Modelo C,3,1
 openai/gpt-5.6-terra,u_5bdd1a03,B,"Oi, {primeiro_nome}! Que tal retomar no seu ritmo com 20 min ao ar livre? Separamos um treino leve para você se movimentar esta semana: {link_treino}
 
-Vitaliza",159.0,0.002384,910.0,47.0,1.6,5.0,5.0,,,Modelo C,,1
+Vitaliza",159.0,0.002384,910.0,47.0,1.6,5.0,5.0,,,Modelo C,5,1
 openai/gpt-5.6-terra,u_22d2336d,A,"Oi, {primeiro_nome}! Que tal um desafio leve de duas semanas ao ar livre? Escolha entre caminhada, corrida ou pedal e retome no seu ritmo. Separamos um treino para você começar: {link_treino}
 
-Vitaliza",201.0,0.002472,912.0,54.0,1.9,5.0,5.0,,,Modelo C,,5
+Vitaliza",201.0,0.002472,912.0,54.0,1.9,5.0,5.0,,,Modelo C,4,5
 openai/gpt-5.6-terra,u_22d2336d,B,"Oi, {primeiro_nome}! Que tal retomar no seu ritmo com 20 min ao ar livre esta semana? Separamos um treino leve para você: {link_treino}
 
-Vitaliza",145.0,0.002346,909.0,44.0,1.4,5.0,5.0,,,Modelo C,,4
+Vitaliza",145.0,0.002346,909.0,44.0,1.4,5.0,5.0,,,Modelo C,5,4
 anthropic/claude-haiku-5.5,u_0055bddd,A,"Oi, {primeiro_nome}! Que tal um desafio leve de duas semanas, com corrida, pedal ou caminhada ao ar livre? Separamos um primeiro treino para você voltar no seu ritmo: {link_treino}
-Vitaliza",189.0,0.0004762,1472.0,658.0,3.7,5.0,5.0,,,Modelo A,,5
+Vitaliza",189.0,0.0004762,1472.0,658.0,3.7,5.0,5.0,,,Modelo A,5,5
 anthropic/claude-haiku-5.5,u_0055bddd,B,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana, uma caminhada ou um pedal no seu ritmo? Separamos um para você voltar com calma: {link_treino}
-Vitaliza",186.0,0.0004977,1462.0,703.0,4.2,5.0,5.0,,,Modelo A,,5
+Vitaliza",186.0,0.0004977,1462.0,703.0,4.2,5.0,5.0,,,Modelo A,5,5
 anthropic/claude-haiku-5.5,u_5bdd1a03,A,"Oi, {primeiro_nome}! Que tal um desafio leve de duas semanas com treinos ao ar livre? Separamos um para você voltar no seu ritmo: {link_treino}
 
-Vitaliza. Responda SAIR para não receber mais mensagens.",201.0,0.0004453,1473.0,596.0,4.1,5.0,5.0,,,Modelo A,,3
+Vitaliza. Responda SAIR para não receber mais mensagens.",201.0,0.0004453,1473.0,596.0,4.1,5.0,5.0,,,Modelo A,5,3
 anthropic/claude-haiku-5.5,u_5bdd1a03,B,"Oi, {primeiro_nome}! Que tal uma caminhada ou pedalada leve de 20 minutos esta semana? Separamos um treino de retomada para você voltar no seu ritmo: {link_treino}
 
-Vitaliza",173.0,0.0003358,1463.0,379.0,2.8,5.0,5.0,,,Modelo A,,3
+Vitaliza",173.0,0.0003358,1463.0,379.0,2.8,5.0,5.0,,,Modelo A,4,3
 anthropic/claude-haiku-5.5,u_22d2336d,A,"Oi, {primeiro_nome}! Que tal um desafio leve de duas semanas com treinos ao ar livre, no seu ritmo? Corrida, pedal ou caminhada. Já separamos o primeiro treino para você começar essa semana: {link_treino}
-Vitaliza",213.0,0.0003841,1476.0,473.0,3.1,5.0,5.0,,,Modelo A,,3
+Vitaliza",213.0,0.0003841,1476.0,473.0,3.1,5.0,5.0,,,Modelo A,4,3
 anthropic/claude-haiku-5.5,u_22d2336d,B,"Oi, {primeiro_nome}! Que tal uma caminhada ou um pedal leve de 20 minutos esta semana? Separamos um treino de retomada para você voltar no seu ritmo: {link_treino}
-Um abraço da Vitaliza",185.0,0.0004376,1466.0,582.0,3.4,5.0,5.0,,,Modelo A,,1
+Um abraço da Vitaliza",185.0,0.0004376,1466.0,582.0,3.4,5.0,5.0,,,Modelo A,4,1
 deepseek/deepseek-v4-pro,u_0055bddd,A,,,,,,,,,,"deepseek/deepseek-v4-pro não devolveu texto (fim: length); gastou 3000 tokens, custo US$ 0.0052850347",Modelo E,,
 deepseek/deepseek-v4-pro,u_0055bddd,B,,,,,,,,,,"deepseek/deepseek-v4-pro não devolveu texto (fim: length); gastou 3000 tokens, custo US$ 0.00480258763",Modelo E,,
 deepseek/deepseek-v4-pro,u_5bdd1a03,A,,,,,,,,,,"deepseek/deepseek-v4-pro não devolveu texto (fim: length); gastou 3000 tokens, custo US$ 0.00528571253",Modelo E,,
 deepseek/deepseek-v4-pro,u_5bdd1a03,B,,,,,,,,,,"deepseek/deepseek-v4-pro não devolveu texto (fim: length); gastou 3000 tokens, custo US$ 0.00528232338",Modelo E,,
-deepseek/deepseek-v4-pro,u_22d2336d,A,Oi {primeiro_nome}! Que tal um desafio ao ar livre de duas semanas? Separamos um treino pra você começar no seu ritmo: {link_treino} Bora? — Vitaliza,149.0,0.00464412,1011.0,983.0,10.4,5.0,5.0,,,Modelo E,,3
+deepseek/deepseek-v4-pro,u_22d2336d,A,Oi {primeiro_nome}! Que tal um desafio ao ar livre de duas semanas? Separamos um treino pra você começar no seu ritmo: {link_treino} Bora? — Vitaliza,149.0,0.00464412,1011.0,983.0,10.4,5.0,5.0,,,Modelo E,5,3
 deepseek/deepseek-v4-pro,u_22d2336d,B,,,,,,,,,,"deepseek/deepseek-v4-pro não devolveu texto (fim: length); gastou 3000 tokens, custo US$ 0.00492235211",Modelo E,,
