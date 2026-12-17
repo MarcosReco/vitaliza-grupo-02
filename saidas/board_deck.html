@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitaliza · Grupo 2 · Board Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--mute:#6b6b6b;--line:#ece8e0;--red:#d6453d;--red-soft:#fbeceb;--card:#fbfaf6;--areia:#f6f3ec;--fundo:#ebe8e1}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.tela{min-height:100vh;display:grid;place-items:center;padding:3vh 3vw;scroll-snap-align:center}
+.slide{width:min(1280px,94vw,calc(94vh * 16 / 9));aspect-ratio:16/9;background:#fff;box-shadow:0 12px 44px rgba(40,30,15,.10);display:grid;grid-template-columns:38% 62%;position:relative;overflow:hidden;font-size:clamp(9px,min(1.12vw,1.99vh),17px)}
+.esq{background:var(--areia);padding:5% 7% 7%;display:flex;flex-direction:column;justify-content:center}
+.dir{padding:5% 6% 8.5% 5.5%;display:flex;flex-direction:column;justify-content:center;gap:1em}
+.kick{font-size:.85em;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase}
+.perg{font-family:Georgia,serif;font-size:1.4em;line-height:1.2;color:var(--ink);font-weight:700;margin:.25em 0 0;padding-bottom:.5em;border-bottom:2px solid var(--red)}.esq>.perg{margin-bottom:auto}.esq>:last-child{margin-bottom:auto}
+.num{font-family:Fraunces,Georgia,serif;font-weight:700;color:var(--red);font-size:6.6em;line-height:.95;margin:.14em 0 .1em}
+.num small{font-size:.38em;font-weight:500;margin-left:.08em}
+.esq h2{font-size:1.9em;line-height:1.15}
+.esq p{color:var(--mute);font-size:1.08em;margin:.8em 0 0}
+.dir h3{font-size:1.45em;line-height:1.2}
+.dir p{margin:0;font-size:1.05em}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:.6em}
+ul.pts li{padding-left:1.1em;position:relative;font-size:1.04em}
+ul.pts li:before{content:"";position:absolute;left:0;top:.6em;width:.45em;height:.45em;border-radius:50%;background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:.98em}
+th,td{padding:.42em .7em;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.84em;color:var(--mute);font-weight:600;background:#f5f3ed}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--red-soft);font-weight:600}
+table.ab td:first-child{font-weight:600;white-space:nowrap;color:var(--mute);font-size:.92em}
+table.ab td{width:42%}table.ab td:first-child{width:16%}
+table.ab b{color:var(--red)}
+table.ab{font-size:.9em}table.ab td,table.ab th{padding:.34em .6em;line-height:1.35}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8em 1.05em;font-size:.98em}
+.caixa b{color:var(--red)}
+.nota{font-size:.8em;color:var(--mute)}
+.pergdeck{font-family:Georgia,serif;font-size:1.1em;line-height:1.25;background:var(--red);color:#fff;border-radius:10px;padding:.4em 1em;margin:0}.pergdeck b{display:block;font-family:Inter,sans-serif;font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:.2em}
+.fonte{font-size:.62em;color:var(--mute);border-top:1px solid var(--line);padding-top:.5em;margin-top:.2em}
+.pe{position:absolute;left:4%;right:4%;bottom:3.2%;display:flex;justify-content:space-between;font-size:.8em;color:var(--mute)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.passos div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75em .9em;font-size:.94em}
+.passos b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.3em;color:var(--red)}
+.pend{display:inline-block;font-size:.78em;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:20px;padding:.15em .7em}
+table.seg{font-size:.9em}table.seg td,table.seg th{padding:.32em .55em;line-height:1.3}
+#s2 table.seg td:first-child{width:40%}#s2 table.seg td.n,#s2 table.seg th.n{white-space:nowrap}#s2 table.seg td{vertical-align:middle}#s2 table.seg td b{font-weight:600}#s2 table.seg tr.hl td b{color:var(--red)}
+.dec{display:inline-block;white-space:nowrap;font-size:.82em;font-weight:600;padding:.15em .6em;border-radius:999px}.dec.pri{background:var(--red);color:#fff}.dec.pro{background:#1d1d1f;color:#fff}.dec.man{background:#e4e0d6;color:#1d1d1f}.dec.nao{border:1px solid var(--mute);color:var(--mute)}
+#s2 .fonte{font-size:.55em}
+.perf{display:block;font-size:.8em;color:var(--mute);font-weight:400;line-height:1.3}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.duas .caixa{font-size:.86em;line-height:1.4}
+@media (max-width:760px){.duas{grid-template-columns:1fr}}
+.serie{display:flex;gap:.35em;align-items:flex-end;height:2.9em;margin:.2em 0}.serie .b{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;font-size:.62em;color:var(--mut,#777)}.serie .b i{display:block;width:70%;background:#c9c2b6;border-radius:3px 3px 0 0}.serie .b.pk i{background:var(--red)}.serie .b.pk span{color:var(--red);font-weight:700}.serie em{font-style:normal}
+table.rk{font-size:.84em}table.rk td{width:auto!important;white-space:normal!important}#s6 .dir{gap:.7em;padding-top:4%}table.rk td:first-child{width:22%!important;color:var(--ink)}
+#s4 .caixa,#s4 .pts{font-size:.9em}#s5 .dir{gap:.45em;padding-top:2%}table.pb,table.roi{font-size:.77em}table.pb td,table.roi td{width:auto!important;white-space:normal!important}table.pb td:first-child{width:14%!important;color:var(--ink)}.kpi{font-size:.85em;margin:0}#s4 .dir{gap:.7em;padding-top:4%}#s4 .passos div{font-size:.88em;padding:.6em .8em}
+.vazio{border:2px dashed var(--line);border-radius:12px;padding:1.4em 1.5em;color:var(--mute)}
+.vazio h3{color:var(--ink);margin-bottom:.5em}
+.vazio ul{margin:.4em 0 0;padding-left:1.2em}
+.ajuda{position:fixed;right:16px;bottom:12px;font-size:12px;color:var(--mute)}
+@media (max-width:760px){
+  html{scroll-snap-type:none}
+  .tela{min-height:auto;padding:16px}
+  .slide{aspect-ratio:auto;grid-template-columns:1fr;font-size:13px;width:100%}
+  .esq{padding:28px 22px}.dir{padding:22px 18px 48px}
+  .num{font-size:5em}
+  .passos{grid-template-columns:1fr}
+  table.ab td:first-child{white-space:normal}
+  .ajuda{display:none}
+}
+@media print{
+  @page{size:16in 9in;margin:0}
+  html{scroll-snap-type:none}body{background:#fff}
+  .tela{min-height:0;padding:0;page-break-after:always;break-after:page;display:block}
+  .slide{width:16in;height:9in;aspect-ratio:auto;box-shadow:none;font-size:15px}
+  .ajuda{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 · Diagnóstico -->
+<section class="tela" id="s1"><div class="slide">
+  <div class="esq">
+    <div class="kick">1 · Diagnóstico</div>
+    <p class="perg">O que está acontecendo e por que agir agora?</p>
+    <div class="num">R$ 110<small> mil/mês</small></div>
+    <h2>em aquisição só para repor os assinantes que saem</h2>
+    <p>São cerca de 930 cancelamentos por mês em 2026, e cada um custa um CAC de R$ 118 para ser reposto: três mensalidades e meia de receita líquida.</p>
+  </div>
+  <div class="dir">
+    <h3>O churn subiu em 2026, e a Vitaliza só enxerga 1 de cada 3 saídas a tempo de agir</h3>
+    <div class="passos">
+      <div><b>6,6%/mês</b>de churn médio em 2026, contra 5,6% em 2025</div>
+      <div><b>14.753</b>pagantes em 30/09/2026; a perda cresceu com a base</div>
+      <div><b>67%</b>das saídas vieram da loja, fora do alcance de uma oferta no app</div>
+    </div>
+    <div class="serie" aria-label="Churn mensal de 2026, em %"><div class="b"><span>7,4</span><i style="height:91%"></i><em>jan</em></div><div class="b"><span>6,1</span><i style="height:75%"></i><em>fev</em></div><div class="b"><span>7,1</span><i style="height:88%"></i><em>mar</em></div><div class="b pk"><span>8,1</span><i style="height:100%"></i><em>abr</em></div><div class="b"><span>7,3</span><i style="height:90%"></i><em>mai</em></div><div class="b"><span>6,2</span><i style="height:77%"></i><em>jun</em></div><div class="b"><span>6,8</span><i style="height:84%"></i><em>jul</em></div><div class="b"><span>6,0</span><i style="height:74%"></i><em>ago</em></div><div class="b"><span>5,0</span><i style="height:62%"></i><em>set</em></div></div>
+    <ul class="pts">
+      <li><b>Por que agora:</b> o Strava personaliza o treino desde 2024 e comprou o Runna em 2025. Personalização virou o padrão.</li>
+      <li><b>Hipótese para abril:</b> o salto veio do mensal (9,2% em fevereiro → 14,5%), e o anual caiu. Bate com o reajuste do mensal em 01/03 (R$ 34,90 → R$ 39,90). É associação, não prova.</li>
+    </ul>
+    <div class="pergdeck"><b>A pergunta deste deck</b> em qual caminho investir o Plano de Inteligência de Retenção: reagir quando o assinante pede para sair (A) ou prever a saída e agir antes (B)?</div>
+    <p class="fonte">Fontes: enunciado (seções 01 e 03); base limpa do grupo, <code>dados/processados/assinaturas.csv</code>: 8.399 saídas de jan a set/2026, média de 933 por mês; 66,6% por App Store ou Google Play. R$ 110 mil = 933 × CAC de R$ 118 (conta do grupo). Churn mensal = saídas do mês ÷ pagantes no dia 1. Números do case v1.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>1 / 6</span></div>
+</div></section>
+
+<!-- 2 · Quem cancela -->
+<section class="tela" id="s2"><div class="slide">
+  <div class="esq">
+    <div class="kick">2 · Quem cancela</div>
+    <p class="perg">O que os dados dizem?</p>
+    <div class="num">39%</div>
+    <h2>das saídas vêm dos esporádicos, 1 em cada 5 pagantes</h2>
+    <p>Mais da metade deles sai em 60 dias. Entre os que passam de 8 dias sem treinar, 62% saem; com até 7 dias, 29%.</p>
+    <span class="pend" style="align-self:flex-start;margin-top:.9em">Revisto após a devolutiva do Artefato 1</span>
+  </div>
+  <div class="dir">
+    <h3>Quatro personas, quatro decisões: priorizar o esporádico, proteger o ativo, manter o novato e não acordar o parado</h3>
+    <table class="seg">
+      <tr><th>Persona</th><th class="n">Pagantes*</th><th class="n">Sai em 60 dias</th><th class="n">% das saídas</th><th class="n">Valor por pessoa**</th><th>Decisão</th></tr>
+      <tr class="hl"><td><b>Esporádico com renovação à vista</b><span class="perf">1 treino a cada 2 semanas · 21 dias sem treinar · 82% no anual</span></td><td class="n">2.630<span class="perf">18% da base</span></td><td class="n">54%</td><td class="n">39%</td><td class="n">R$ 322</td><td><span class="dec pri">Priorizar</span></td></tr>
+      <tr><td><b>Ativo regular</b><span class="perf">2,4 treinos por semana · 10 meses de casa</span></td><td class="n">9.262<span class="perf">63% da base</span></td><td class="n">12%</td><td class="n">39%</td><td class="n">R$ 364</td><td><span class="dec pro">Proteger</span></td></tr>
+      <tr><td><b>Novato recém-chegado</b><span class="perf">27 dias de casa · 62% no mensal</span></td><td class="n">2.040<span class="perf">14% da base</span></td><td class="n">18%</td><td class="n">12%</td><td class="n">R$ 475</td><td><span class="dec man">Manter</span></td></tr>
+      <tr><td><b>Pagante parado</b><span class="perf">167 dias sem treinar · 99% no anual</span></td><td class="n">821<span class="perf">6% da base</span></td><td class="n">67%</td><td class="n">11%</td><td class="n">R$ 322</td><td><span class="dec nao">Não acordar</span></td></tr>
+    </table>
+    <div class="duas">
+      <div class="caixa"><b>Por que não acordar o parado:</b> na campanha de 10/08, quem recebeu mensagem saiu mais que o controle (+8 pp, sem significância). Lembrar quem não usa de que paga pode antecipar a saída. Ficam sem contato, só monitorados.</div>
+      <div class="caixa"><b>O que mudou desde o Artefato 1:</b> quem não treinou em 12 semanas virou segmento por regra, e 295 assinantes trocaram de grupo. As decisões ficaram; o cupom no ativo de ambiente fechado perdeu significância (−4,2 → −3,4 pp).</div>
+    </div>
+    <p class="fonte">* Entre quem podia sair nos 60 dias após 31/07 (14.032 pagantes); os tamanhos de hoje são os 14.753 de 30/09, classificados pelo mesmo modelo (estimativa). Saída e valor são associação, não efeito da persona. ** Mediana de margem de 12 meses + CAC de R$ 118 evitado. Fontes: <code>04b_personas_revisao.ipynb</code>, células 8, 14, 17 e 26; <code>segmentos_30set.csv</code> (notebook 05).</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>2 / 6</span></div>
+</div></section>
+
+<!-- 3 · As duas apostas -->
+<section class="tela" id="s3"><div class="slide">
+  <div class="esq">
+    <div class="kick">3 · As duas apostas</div>
+    <p class="perg">O que cada caminho entrega?</p>
+    <div class="num">2 de 3</div>
+    <h2>saídas de 2026 passaram pela loja, onde o Caminho A não chega</h2>
+    <p>O case estima o ponto cego do A em um terço dos cancelamentos. Na nossa base ele é o dobro: só quem paga pelo site cancela por um botão que a Vitaliza controla.</p>
+  </div>
+  <div class="dir">
+    <h3>A é mais rápido e mais barato; B é o único que alcança quem sai pela loja</h3>
+    <table class="ab">
+      <tr><th></th><th>Caminho A · reter no cancelamento</th><th>Caminho B · prever e agir antes</th></tr>
+      <tr><td>Como funciona</td><td>Oferta quando o assinante clica em Cancelar</td><td>Score de risco por assinante, a partir do uso; ação antes da saída</td></tr>
+      <tr><td>Alcance</td><td>Só quem cancela pelo site: <b>33% das saídas</b> de 2026 (cerca de 310 por mês)</td><td>Toda a base pagante, inclusive os <b>67%</b> que saem pela loja</td></tr>
+      <tr><td>Impacto</td><td>Recupera de 15% a 25% de quem clica: <b>47 a 78 assinantes por mês</b>, ou R$ 5,5 mil a R$ 9,2 mil de CAC evitado por mês</td><td>Prevenção mais ampla; o tamanho depende do uplift contra grupo controle <span class="pend">Slide 5</span></td></tr>
+      <tr><td>Prazo</td><td>MVP em 4 semanas</td><td>6 semanas de engenharia de dados + cerca de 4 de modelo</td></tr>
+      <tr><td>Risco</td><td>Ponto cego de 2/3 das saídas; ensina o assinante a clicar em Cancelar para ganhar desconto</td><td>Acordar quem a ação faz sair (os parados, 6% da base); depende de pipeline de dados e de um modelo que envelhece</td></tr>
+      <tr><td>Frente ao Strava</td><td>Defensivo: não muda a experiência de quem ainda está na base</td><td>Constrói a personalização que o Strava já vende</td></tr>
+    </table>
+    <p class="fonte">Fontes: alcance da base limpa do grupo (<code>assinaturas.csv</code>, saídas de jan a set/2026 por canal: site 33,4%, loja 66,6%). Recuperação de 15% a 25%, prazos e ponto cego de "um terço": case, via passo a passo do Artefato 2. Impacto do A: 310 × 15% e 25% × CAC de R$ 118 (conta do grupo). Parados: <code>saidas/perfis.md</code>.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>3 / 6</span></div>
+</div></section>
+
+<!-- 4 · A recomendação -->
+<section class="tela" id="s4"><div class="slide">
+  <div class="esq">
+    <div class="kick">4 · A recomendação</div>
+    <p class="perg">O que vocês propõem?</p>
+    <div class="num">52%</div>
+    <h2>das saídas dão um aviso antes: a renovação desligada</h2>
+    <p>Quem desliga a renovação sai em 97% dos casos, e a loja avisa a Vitaliza. Entre esse aviso e o fim do período pago, a pessoa ainda é assinante.</p>
+  </div>
+  <div class="dir">
+    <h3>Recomendamos um caminho faseado: agir já no aviso de renovação desligada e prever a saída antes dele até a semana 10</h3>
+    <ul class="pts">
+      <li><b>Retém antes do modelo ficar pronto:</b> o contato entre os avisos alcança metade das saídas, inclusive pela loja.</li>
+      <li><b>O modelo pega o esporádico antes de ele decidir:</b> antes de ele desligar a renovação. Fecha o ponto cego do A.</li>
+      <li><b>Primeiro alvo: o esporádico</b> (39% das saídas). O parado fica fora de todo contato.</li>
+    </ul>
+    <div class="caixa"><b>Nossa frase, validada com a Tecnologia:</b> no esporádico, perder alguém custa R$ 475 e um contato, R$ 0,40; priorizamos o recall. O corte de 0,40 pega 95% de quem sairia, e 4 em 5 contatados ficariam. <b>Por que não 0,25:</b> +85 contatos para +5 saídas pegas; se a mensagem fizer sair 1 em 17 deles (no parado, deu +8 pp), a troca perde. <b>Limite:</b> o score separa pouco (PR-AUC 0,19 contra 0,11 do sorteio; AUC 0,64 na validação cruzada). Ele ordena a fila; o sinal forte é a renovação desligada.</div>
+    <div class="passos">
+      <div><b>Semana 4</b>CS liga para o esporádico no intervalo entre os avisos (até 300 por mês), com grupo controle sorteado</div>
+      <div><b>Semana 6</b>Base de uso atualizada por dia e primeira leitura do piloto contra o controle</div>
+      <div><b>Semana 10</b>Score semanal no ar, mensagem escolhida pelo app num banco aprovado e decisão de escalar ou parar pelo uplift</div>
+    </div>
+    <p class="fonte">Três clientes e a mensagem do app: Anexo C. Fontes: <code>04b</code>, célula 11; enunciado, lacuna 2; <code>06_modelo_churn.ipynb</code>, células C07, C07b, C11, C14 e C15. Novato e ativo: 0,55 (precisão de 17% contra 11% de saída média), cerca de 500 push por mês.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>4 / 6</span></div>
+</div></section>
+
+<!-- 5 · Plano e métricas -->
+<section class="tela" id="s5"><div class="slide">
+  <div class="esq">
+    <div class="kick">5 · Plano e métricas</div>
+    <p class="perg">Quanto custa, quanto volta e como acompanhamos?</p>
+    <div class="num">+72%</div>
+    <h2>de ROI no cenário realista, com R$ 15,1 mil por mês, bem abaixo do teto de R$ 40 mil</h2>
+    <p>O plano só perde dinheiro se o CS reverter menos de 11% de quem desligou a renovação. É isso que a leitura da semana 6 confere contra o grupo controle, antes de escalar.</p>
+  </div>
+  <div class="dir">
+    <h3>Contato humano para poucos, mensagem para muitos e nenhum contato para o parado</h3>
+    <table class="ab pb">
+      <tr><th>Persona</th><th>Sinal e gatilho</th><th>Canal e oferta</th><th class="n">Custo/contato</th><th>Métrica contra controle</th></tr>
+      <tr class="hl"><td>Esporádico</td><td>Renovação desligada; ou score ≥ 0,40</td><td>CS com oferta (anual: 1 mês grátis; mensal: 30% por 3 meses); ou WhatsApp do banco, sem oferta</td><td class="n">R$ 18 + oferta; R$ 0,40</td><td>Religa em 15 dias; treina em 7</td></tr>
+      <tr><td>Novato</td><td>Score ≥ 0,55</td><td>Push de desafio de duas semanas</td><td class="n">≈ R$ 0</td><td>Treina em 7 dias</td></tr>
+      <tr><td>Ativo regular</td><td>Score ≥ 0,55</td><td>Push e e-mail com o desafio do mês</td><td class="n">R$ 0,01</td><td>Entra no desafio em 14 dias</td></tr>
+      <tr><td>Pagante parado</td><td>Nenhum</td><td>Lista de exclusão</td><td class="n">R$ 0</td><td>Churn igual ao do controle</td></tr>
+    </table>
+    <table class="ab roi">
+      <tr><th>Por mês</th><th class="n">Pessimista</th><th class="n">Realista</th><th class="n">Otimista</th></tr>
+      <tr><td>Reversão no CS · nas mensagens <i>(premissas)</i></td><td class="n">10% · 0%</td><td class="n">15% · 10%</td><td class="n">25% · 25%</td></tr>
+      <tr><td>Cancelamentos evitados</td><td class="n">28</td><td class="n">54</td><td class="n">101</td></tr>
+      <tr><td>Valor retido (12 meses de margem + CAC, premissa)</td><td class="n">R$ 13,4 mil</td><td class="n">R$ 25,9 mil</td><td class="n">R$ 48,0 mil</td></tr>
+      <tr class="hl"><td>ROI · payback</td><td class="n">−11% · 14 meses</td><td class="n">+72% · 5 meses</td><td class="n">+218% · 1 mês</td></tr>
+    </table>
+    <p class="kpi"><b>Briefing da GenAI (esporádico):</b> um treino em 7 dias; WhatsApp de até 300 caracteres, tom de parceiro; sem cupom, preço nem dado de saúde; 2 variantes (Anexo C).</p>
+    <p class="kpi"><b>KPIs:</b> churn por persona, uplift contra 20% de controle, retenção e payback. <b>Reavaliação:</b> semana 6 (CS acima do mínimo de 11%?) e semana 10 (mensagens).</p>
+    <p class="fonte">Alcance e custo: <code>06</code>, C12 e C14 (292 no CS, 96,7% sairiam; 176 WhatsApps, 21%; 501 push, 17%). Infraestrutura (R$ 1,5 mil) e câmbio (R$ 5,50): premissas. Fórmulas em <code>roi_board_deck.xlsx</code>.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>5 / 6</span></div>
+</div></section>
+
+<!-- 6 · Riscos -->
+<section class="tela" id="s6"><div class="slide">
+  <div class="esq">
+    <div class="kick">6 · Riscos</div>
+    <p class="perg">O que pode dar errado e qual é o plano B?</p>
+    <div class="num">−0,2<small> pp</small></div>
+    <h2>foi o efeito do cupom de agosto no esporádico: a mensagem automática não o segura</h2>
+    <p>Por isso a aposta é o CS, que ninguém testou ainda. Se o piloto não mostrar ganho contra o controle na semana 6, o orçamento vai para o novato, o único grupo em que o desafio funcionou (−7,2 pp).</p>
+  </div>
+  <div class="dir">
+    <h3>Quatro riscos, cada um com sinal e plano B; o mais grave é o CS não segurar o esporádico</h3>
+    <table class="ab rk">
+      <tr><th>Risco</th><th>Impacto</th><th>Sinal de alerta</th><th>Plano B</th></tr>
+      <tr class="hl"><td>O CS não muda a decisão do esporádico</td><td>R$ 13,5 mil/mês sem retorno (ROI −11% no pessimista)</td><td>Semana 6: piloto não fica abaixo do controle</td><td>Orçamento vai para o novato; fica só o WhatsApp, que é barato</td></tr>
+      <tr><td>Acordar o pagante parado</td><td>Cerca de R$ 22 mil a cada disparo por engano</td><td>A saída dos parados passa a do controle deles</td><td>Lista de exclusão no CRM antes de qualquer envio em massa</td></tr>
+      <tr><td>Limites do dado e do modelo</td><td>Score fraco (AUC 0,64), de uma janela só e que envelhece; associação, não causa. 48% das saídas ficam sem aviso</td><td>Dado de uso com 7+ dias de atraso; a precisão do mês cai</td><td>O A segue sozinho; só o uplift decide escalar; retreino trimestral</td></tr>
+      <tr><td>LGPD</td><td>Dado de saúde (art. 11) e oferta decidida por score (art. 20): multa de até 2% do faturamento</td><td>Reclamações ou opt-outs acima do normal</td><td>Base legal revista pelo jurídico; saúde fora do prompt; oferta igual por plano, nunca pelo score; opt-out</td></tr>
+    </table>
+    <div class="caixa"><b>Por que estes quatro:</b> cada um derruba uma peça da recomendação: quem tratar (1), quem não tratar (2), com que confiança tratar (3) e se podemos tratar (4). O Strava e o reajuste de preço pesam no churn, mas não mudam a escolha entre A e B.</div>
+    <p class="fonte">Fontes: <code>04b</code>, célula 17 (campanha de 10/08: esporádico com cupom −0,2 pp, novato com desafio −7,2 pp, parado +8 pp, sem significância), <code>06</code>, C12 (custo do CS) e célula 11 (48% sem aviso). Parado: +8 pp × 821 × R$ 322 (premissa do grupo). LGPD, Lei 13.709/2018.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>6 / 6</span></div>
+</div></section>
+
+<!-- Anexo C · Três clientes -->
+<section class="tela" id="a1"><div class="slide">
+  <div class="esq">
+    <div class="kick">Anexo C · Do score à mensagem</div>
+    <p class="perg">O que a Vitaliza faz com três clientes reais?</p>
+    <h2 style="margin-top:.6em">O mesmo corte decide quem recebe, e o app escolhe a mensagem num banco escrito a partir do briefing</h2>
+    <p>O app lê o mesmo modelo, o mesmo corte e o mesmo briefing deste deck. A IA escreveu, uma vez, um banco de mensagens; o grupo aprovou 45, e o Jev escolhe a de cada assinante. O app também gera ao vivo, com score e segmento no prompt.</p>
+    <div class="caixa"><b>Briefing da GenAI (7 campos):</b> esporádico com score ≥ 0,40 e renovação ligada; objetivo é um treino em 7 dias; WhatsApp de até 300 caracteres, tom de parceiro de treino; nada de dado de saúde; nunca cupom, preço, cancelamento ou urgência; duas variantes contra 20% de controle.</div>
+  </div>
+  <div class="dir">
+    <table class="seg">
+      <tr><th>Cliente (30/09)</th><th class="n">Score</th><th class="n">Corte</th><th>Persona</th><th>O que a Vitaliza faz</th></tr>
+      <tr class="hl"><td>u_0055bddd<span class="perf">anual · Pix · 70 dias sem treino</span></td><td class="n">0,80</td><td class="n">0,40</td><td>Esporádico</td><td>Dentro do corte: WhatsApp sem oferta, com a mensagem m03 do banco</td></tr>
+      <tr><td>u_b083cd64<span class="perf">mensal · App Store · 6 dias sem treino</span></td><td class="n">0,38</td><td class="n">0,40</td><td>Esporádico</td><td>Fora do corte: sem contato. Ficou de fora porque o Conselho aceitou esse risco, não porque o modelo errou</td></tr>
+      <tr><td>u_b4613e1b<span class="perf">anual · Pix · 85 dias sem treino</span></td><td class="n">0,78</td><td class="n">0,55</td><td>Pagante parado</td><td>Score alto, mas nenhum contato: "não acordar"</td></tr>
+    </table>
+    <img src="modelo/app_cliente_a_slide.png" alt="Tela do app com o score 0,80, o corte 0,40, a persona Esporádico e a mensagem de WhatsApp escolhida pelo Jev para o cliente u_0055bddd" style="width:100%;max-height:14em;object-fit:contain;object-position:left;border:1px solid var(--line);border-radius:10px">
+    <p class="fonte">Fontes: <code>saidas/modelo/tres_clientes.csv</code> e <code>06_modelo_churn.ipynb</code>, célula C16; captura do app de retenção (<code>src/app_retencao.py</code>, branch <code>app-v1</code>), banco escrito pelo Claude Sonnet 5.5 a partir do briefing de Negócios (78 textos, US$ 0,75 no total, uma vez; 45 aprovados pelo grupo) e escolha pelo Jev (typesafe/jev-1.13), entre 8 candidatas, com 78% de confiança, a US$ 0,00007 por assinante; geração ao vivo a US$ 0,004, só para comparar.</p>
+  </div>
+  <div class="pe"><span>Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</span><span>Anexo C</span></div>
+</div></section>
+
+<div class="ajuda">← → para navegar · Ctrl+P salva em PDF</div>
+<script>
+const telas=[...document.querySelectorAll('.tela')];
+function atual(){let m=0,d=Infinity;telas.forEach((t,i)=>{const v=Math.abs(t.getBoundingClientRect().top);if(v<d){d=v;m=i}});return m}
+document.addEventListener('keydown',e=>{
+  const proxima=['ArrowRight','ArrowDown','PageDown',' '].includes(e.key), anterior=['ArrowLeft','ArrowUp','PageUp'].includes(e.key);
+  if(!proxima&&!anterior)return;
+  e.preventDefault();
+  const i=Math.max(0,Math.min(telas.length-1,atual()+(proxima?1:-1)));
+  telas[i].scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>

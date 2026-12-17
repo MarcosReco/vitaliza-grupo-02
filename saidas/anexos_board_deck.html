@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitaliza · Grupo 2 · Anexos do Board Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--mute:#6b6b6b;--line:#ece8e0;--red:#d6453d;--red-soft:#fbeceb;--areia:#f6f3ec;--fundo:#ebe8e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:4vh 3vw 8vh}
+section{background:#fff;box-shadow:0 12px 44px rgba(40,30,15,.10);padding:2.4em 2.8em;margin-bottom:2.4em}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+h1{font-size:1.9em}
+h2{font-size:1.5em;margin:.2em 0 .4em}
+.kick{font-size:.85em;font-weight:600;color:var(--red);letter-spacing:.02em}
+.lead{color:var(--mute);margin:.3em 0 1.2em}
+table{width:100%;border-collapse:collapse;font-size:.88em}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--line);padding:.55em .6em;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:.65em .6em;vertical-align:top}
+td:first-child{white-space:nowrap;color:var(--mute)}
+tr.mud td{background:var(--red-soft)}
+b.dec{display:block;color:var(--ink)}
+.tag{display:inline-block;font-size:.78em;font-weight:600;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:0 .6em;margin-left:.3em}
+blockquote{margin:.2em 0;padding-left:.7em;border-left:3px solid var(--line);color:var(--mute);font-style:italic}
+.nota{font-size:.85em;color:var(--mute);margin-top:1.2em}
+code{font-size:.92em}
+@media print{body{background:#fff}section{box-shadow:none;page-break-after:always;padding:0}}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <div class="kick">Grupo 2 · Vitaliza · Board Deck ao Conselho · versão de 14/12/2026</div>
+  <h1>Anexos do Board Deck</h1>
+  <p class="lead">O Anexo A registra as decisões do grupo; o Anexo B, cada uso de IA. A planilha do ROI está em <code>roi_board_deck.xlsx</code>, e os três clientes com a mensagem do app estão no Anexo C, ao fim do deck.</p>
+</section>
+
+<section id="a">
+  <div class="kick">Anexo A</div>
+  <h2>Diário de decisões</h2>
+  <p class="lead">Oito decisões que sustentam o deck. Em destaque, as que mudaram depois de uma aula ou da devolutiva. O registro técnico completo, linha a linha, está em <code>decisoes.md</code> no repositório.</p>
+  <table>
+    <tr><th>Data</th><th>Decisão</th><th>Alternativas descartadas (quem as defendia)</th><th>Evidência que decidiu</th><th>Quem decidiu</th></tr>
+    <tr class="mud"><td>01/12 a 12/12</td><td><b class="dec">Usar a base do case v1: 14.753 pagantes, churn de 6,6% e CAC de R$ 118</b><span class="tag">mudou após a Aula 8</span></td><td>Trocar para a v2 (27.901 pagantes, churn de 10,2%, CAC de R$ 142), como pediam o slide da Aula 8 e a versão 2 do passo a passo</td><td>E-mail do Rogerio ao prof. Fábio; resposta: "sigam com a base que já limparam". Na Aula 8 o professor recuou ("esqueçam qualquer V2"), e na Aula 9 o uso da v2 passou a derrubar a nota</td><td>Rogerio e Marcos</td></tr>
+    <tr class="mud"><td>12/12</td><td><b class="dec">Refazer os segmentos: quem não treinou em 12 semanas vira Parado por regra, e o k-means roda só em quem treinou (k = 4)</b><span class="tag">mudou após a devolutiva</span></td><td>Manter o k-means de 15/11 com o zero imputado para quem não treinou; usar k = 2, que empata na silhueta</td><td>Sem os 833 sem treino, a silhueta do k = 2 cai de 0,55 para 0,26: era o zero que a inflava. 295 assinantes trocaram de grupo; as quatro decisões por persona se mantiveram (notebook 04b)</td><td>Rogerio e Marcos</td></tr>
+    <tr><td>12/12</td><td><b class="dec">Recomendar um caminho faseado: Caminho A ampliado já (CS entre o aviso de renovação desligada e a expiração) e Caminho B até a semana 10</b></td><td>Só o A, como o case descreve (oferta no clique em Cancelar); só o B, que depende de 6 semanas de dados e 4 de modelo</td><td>67% das saídas de 2026 vieram da loja, fora do alcance do A original; a renovação desligada avisa 52% das saídas, com 96,7% de saída depois dela (04b, célula 11)</td><td>Rogerio e Marcos</td></tr>
+    <tr><td>12/12</td><td><b class="dec">Primeiro alvo: o Esporádico com renovação à vista; o Pagante parado fica sem contato</b></td><td>Começar pelo Ativo regular, que responde pela mesma fatia das saídas (39%); acordar o parado com uma campanha</td><td>O esporádico sai em 54% dos casos em 60 dias, contra 12% do ativo, e perde R$ 214 mil de valor em 60 dias. No parado, qualquer mensagem levou a +8 pp de saída na campanha de 10/08 (04b, células 14 e 17)</td><td>Rogerio e Marcos</td></tr>
+    <tr class="mud"><td>12/12</td><td><b class="dec">Caminho B sem oferta: WhatsApp para o esporádico, push de desafio para o novato, push e e-mail para o ativo; a oferta fica só no CS</b><span class="tag">mudou após a revisão entre as trilhas</span></td><td>WhatsApp com oferta para todos acima do corte (primeira versão do modelo da Tecnologia, com corte de 0,45)</td><td>Cupom no esporádico: −0,2 pp, sem significância; desafio no novato: −7,2 pp, o único efeito significativo (04b, célula 17)</td><td>Rogerio e Marcos</td></tr>
+    <tr><td>12/12</td><td><b class="dec">Corte do esporádico em 0,40: o maior recall com precisão de pelo menos 20% (recall de 95%, precisão de 21%)</b></td><td>0,25, o corte de menor custo, defendido pela conta de custo do notebook 06; 0,45, o corte da primeira versão</td><td>Do 0,40 para o 0,25: +85 contatos para pegar +5 saídas. Se a mensagem fizer sair 1 em 17 deles, como no parado (+8 pp), a troca perde (06, C14)</td><td>Rogerio e Marcos</td></tr>
+    <tr class="mud"><td>14/12</td><td><b class="dec">Random Forest como modelo, depois de competir com XGBoost e rede neural</b><span class="tag">mudou após pedido do Rogerio</span></td><td>Escolher o RF sem comparação; trocar para o XGBoost, que empata</td><td>Regra fixada antes de ver o resultado (maior PR-AUC na validação cruzada): RF 0,207, XGBoost 0,205, rede 0,139. O limite está nos dados, não no algoritmo (06, C07b)</td><td>Rogerio e Marcos</td></tr>
+    <tr><td>14/12</td><td><b class="dec">Premissas do ROI: reversão de 0%, 10% e 25% nas mensagens e de 10%, 15% e 25% no CS; valor retido de 12 meses de margem + CAC</b></td><td>Receita de uma mensalidade (R$ 39,90) como valor retido; uma taxa única de reversão para todos os canais</td><td>O pessimista das mensagens repete a campanha de 10/08 no esporádico (−0,2 pp); a faixa do CS segue a do Slide 3. Ponto de equilíbrio: o CS precisa reverter 11%, o que a semana 6 confere</td><td>Rogerio e Marcos</td></tr>
+    <tr><td>15/12</td><td><b class="dec">Mensagem do esporádico: o app não gera o texto na hora; o Jev escolhe, para cada assinante, um texto de um banco escrito uma vez pelo Claude Sonnet 5.5 a partir do briefing; ficam no ar só as mensagens aprovadas pelo grupo (45 de 78)</b></td><td>Geração ao vivo pelo Sonnet a cada envio (a versão anterior do app); modelo híbrido, com banco e geração ao vivo; trocar o Sonnet pelo Haiku, o mais barato com 100% das checagens</td><td>Na nota cega (25 mensagens, Rogerio e Marcos), nenhum modelo chegou à média 4: Haiku 3,9, Sonnet 3,8, GPT 3,7, Gemini 2,9. Textos iguais receberam notas diferentes, então a garantia de qualidade passa a ser a revisão humana do banco, e não a escolha do modelo. Custo: US$ 0,75 pelo banco e US$ 0,00007 por escolha</td><td>Rogerio e Marcos</td></tr>
+    <tr><td>15/12</td><td><b class="dec">Briefings do Novato e do Ativo escritos por Negócios; no Ativo, o objetivo passa a ser entrar no desafio do mês</b></td><td>Briefings provisórios da Tecnologia, com o Ativo convidado a indicar um amigo; e-mail de conteúdo, como na primeira versão do Slide 5</td><td>Na campanha de 10/08, o desafio reduziu a saída dos ativos em 3,2 pp (IC de −5,7 a −0,8), e o conteúdo não teve efeito (−1,0 pp); a indicação não tinha dado. Ela virou a variante B do teste (<code>04b</code>, células 17 e 24)</td><td>Rogerio</td></tr>
+  </table>
+  <p class="nota">As alternativas de cada linha e as evidências estão nos notebooks 04b e 06 e no <code>decisoes.md</code>. Várias foram propostas pela IA e decididas pelo grupo; cada caso está no Anexo B.</p>
+</section>
+
+<section id="b">
+  <div class="kick">Anexo B</div>
+  <h2>Registro de uso de IA</h2>
+  <p class="lead">A IA estruturou, calculou, redigiu e revisou. As escolhas de segmento, threshold, caminho e premissas do ROI são do grupo (Anexo A). Toda conta foi refeita contra os arquivos e os notebooks.</p>
+  <table>
+    <tr><th>Ferramenta</th><th>Para quê</th><th>O que a IA propôs (trecho)</th><th>O que o grupo fez e por quê</th></tr>
+    <tr><td>Claude (Opus 5.5), no Claude Code</td><td>Ler o passo a passo, o guia do aluno, a devolutiva e as transcrições, e resumir o que o Artefato 2 pede</td><td><blockquote>Usar os números do case v2: 27.901 pagantes, CAC de R$ 142.</blockquote></td><td><b>Descartou.</b> A versão 2 do passo a passo dizia isso, mas o prof. Fábio, por e-mail e na Aula 9, mandou ficar no v1</td></tr>
+    <tr><td>Claude (Opus 5.5)</td><td>Montar o deck em HTML no padrão do Artefato 1 e conferir por script que cada slide cabe na tela</td><td><blockquote>A Vitaliza só enxerga 1 de cada 3 saídas a tempo de agir.</blockquote></td><td><b>Manteve</b>, depois de conferir na base limpa que 66,6% das saídas de 2026 vieram da loja</td></tr>
+    <tr><td>Claude (Opus 5.5), trilha de Tecnologia</td><td>Treinar e comparar os modelos de churn e calcular a tabela de cortes</td><td><blockquote>Corte geral de 0,55 e de 0,45 nos esporádicos, com WhatsApp e oferta como custo do falso positivo.</blockquote></td><td><b>Mudou.</b> A oferta saiu do Caminho B porque o cupom não funcionou no esporádico; o corte passou a 0,40 pela regra de precisão mínima</td></tr>
+    <tr><td>Claude (Opus 5.5), trilha de Tecnologia</td><td>Escolher três clientes reais para o Conselho</td><td><blockquote>Cliente (b): score de 0,54998, corte de 0,55, fora do corte.</blockquote></td><td><b>Mudou.</b> Na tela aparecia 0,55 contra 0,55; o grupo trocou por um esporádico com score de 0,38 e corte de 0,40</td></tr>
+    <tr><td>Claude (Opus 5.5), agentes revisores</td><td>Revisar o deck contra as transcrições das Aulas 7 (Tecnologia), 8 e 9 (Negócios)</td><td><blockquote>Sem um custo não monetário do falso positivo, a matriz de custo do próprio grupo aponta o 0,25.</blockquote></td><td><b>Manteve o 0,40</b> e passou a mostrar a conta no Slide 4: +85 contatos para +5 saídas</td></tr>
+    <tr><td>Claude (Opus 5.5), agentes revisores</td><td>Mesma revisão</td><td><blockquote>Reduzir o playbook a 2 ou 3 segmentos mais o "não acordar".</blockquote></td><td><b>Manteve os três ativos mais o parado,</b> o que já está no limite pedido; acrescentou o custo por contato e a métrica contra o controle</td></tr>
+    <tr><td>Claude (Opus 5.5)</td><td>Montar a planilha do ROI com as fórmulas abertas e refazer a conta em Python</td><td><blockquote>Infraestrutura de R$ 1.500 por mês e câmbio de R$ 5,50.</blockquote></td><td><b>Manteve como premissas do grupo,</b> escritas no Slide 5 e editáveis na planilha</td></tr>
+    <tr><td>Claude Haiku 5.5, Gemini 3.8 Flash, GPT-5.6 Terra, Claude Sonnet 5.5 e DeepSeek V4 Pro, via OpenRouter</td><td>Comparar quem escreve a melhor mensagem: 30 mensagens, mesmo briefing, nota cega de 1 a 5 dada pelo Rogerio e pelo Marcos</td><td><blockquote>Haiku: US$ 0,0004 por mensagem, 100% das checagens; Sonnet: US$ 0,0040, 93%; DeepSeek: resposta vazia em 5 de 6.</blockquote></td><td><b>Nenhum modelo passou na regra</b> (média ≥ 4): o melhor foi o Haiku, com 3,9. As notas dos dois avaliadores quase não concordaram (correlação de 0,17), e textos idênticos receberam notas diferentes. Conclusão: a nota de um texto isolado é ruidosa, e a qualidade fica garantida pela revisão humana do banco</td></tr>
+    <tr><td>Claude (Sonnet 5.5), via OpenRouter</td><td>Escrever, uma vez, um banco de mensagens a partir do briefing de Negócios</td><td><blockquote>Há quase um ano com a gente, que tal um desafio curto de duas semanas de treino ao ar livre?</blockquote></td><td><b>Manteve 45</b>: 53 passaram nas checagens (os 2 roteiros de CS do esporádico foram refeitos depois que o prompt foi corrigido), e o Rogerio e o Marcos revisaram cada texto em separado. Ficaram as 21 que os dois aprovaram; os motivos mais comuns de reprovação foram repetição e destacar o pouco tempo de casa. Depois que o briefing do Ativo mudou, o banco ganhou 24 mensagens novas, aprovadas pelo Rogerio: 45 no ar. Custo: US$ 0,75 pelos 78 textos, uma vez</td></tr>
+    <tr><td>Claude (Sonnet 5.5), via OpenRouter, dentro do app</td><td>Gerar ao vivo, para o assinante na tela, uma mensagem com o segmento, o score, o corte, a ação, o tipo de treino, o tempo de casa e o briefing no prompt</td><td><blockquote>Cliente u_0055bddd: 218 caracteres, todas as checagens aprovadas, US$ 0,004 em 2,1 s.</blockquote></td><td><b>Manteve, só para comparar:</b> o texto ao vivo serve para conferir o banco e cobrir perfis novos, mas não vai ao cliente; só o banco revisado é enviado. Atende ao pedido do guia de um app que chama a IA generativa por assinante</td></tr>
+    <tr><td>Jev (TypeSafe, typesafe/jev-1.13)</td><td>Escolher, para cada assinante, a mensagem do banco que combina com o perfil (persona, score, treino, tempo de casa)</td><td><blockquote>Cliente u_0055bddd: mensagem m03 entre 8 candidatas, confiança de 78% (68% numa segunda rodada, mesma mensagem).</blockquote></td><td><b>Manteve</b>, com uma trava: abaixo de 60% de confiança vale a regra fixa por chave, e o app mostra quem decidiu. No cliente (a), a regra chegaria ao mesmo texto. Custo: US$ 0,00007 por escolha</td></tr>
+    <tr><td>Gemini (anotações do Meet)</td><td>Resumos automáticos das aulas, usados para achar o trecho certo antes de ler a transcrição</td><td>Resumo de cada aula</td><td><b>Usou só como índice.</b> Toda orientação citada no deck foi conferida na transcrição</td></tr>
+  </table>
+  <p class="nota">As decisões de método do modelo (população de treino, dois modelos, regra de escolha do algoritmo) foram propostas pela IA da trilha de Tecnologia e aprovadas pelo grupo; estão no <code>decisoes.md</code> com data e autor.</p>
+</section>
+
+</main>
+</body>
+</html>
