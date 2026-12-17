@@ -137,18 +137,18 @@ processo de escolha e pôr números na comparação. As duas versões estão no 
 
 **Custo.** Medido em 60 mensagens geradas ao vivo com o Claude Sonnet 5.5: em média
 1504 tokens de entrada e 121 de saída. Pela tabela da OpenRouter
-(US$ 2 por milhão de entrada e US$ 10 por milhão de saída), isso dá US$ 0.0042 por mensagem, o mesmo valor que a
+(US$ 2 por milhão de entrada e US$ 10 por milhão de saída), isso dá US$ 0,0042 por mensagem, o mesmo valor que a
 OpenRouter cobrou. O volume vem da planilha de ROI (`saidas/roi_board_deck.xlsx`): 176 WhatsApps e 501 pushes e
 e-mails por mês, 677 mensagens.
 
 | | Ao vivo | Banco revisado + Jev |
 | :-- | --: | --: |
-| Custo para montar | — | US$ 0.75 uma vez (78 textos escritos, 45 aprovados) |
-| Custo por mensagem | US$ 0.0042 | US$ 0.00005 (escolha do Jev) |
-| Custo por mês (677 mensagens) | US$ 2.85 | US$ 0.04 |
-| Custo em 12 meses | US$ 34.24 | US$ 1.18 |
+| Custo para montar | — | US$ 0,75 uma vez (78 textos escritos, 45 aprovados) |
+| Custo por mensagem | US$ 0,0042 | US$ 0,00007 (escolha do Jev) |
+| Custo por mês (677 mensagens) | US$ 2,85 | US$ 0,05 |
+| Custo em 12 meses | US$ 34,24 | US$ 1,32 |
 
-O banco se paga em cerca de 8 dias de envio. Nos dois casos o custo de IA é pequeno perto do resto do ROI; a
+Para o Jev, vale o mesmo US$ 0,00007 por escolha do Board Deck e da planilha de ROI (decisão do Rogerio, 17/12/2026). O custo real varia com o número de candidatas: nas três escolhas desta comparação, foi de US$ 0,000025 (novato) a US$ 0,00009 (ativo, 12 candidatas), média de US$ 0,00005. O banco se paga em cerca de 8 dias de envio. Nos dois casos o custo de IA é pequeno perto do resto do ROI; a
 diferença que pesa é a revisão humana, descrita abaixo.
 
 **Fugas do briefing.** O professor pediu para contar as mensagens que prometem preço ou desconto ou citam dado de
