@@ -6,6 +6,32 @@ está em [`notebooks/04_personas.ipynb`](../notebooks/04_personas.ipynb); as tab
 [`decisoes.md`](../decisoes.md). O trabalho foi feito no branch `personas-v1` e entra na `main` por
 pull request.
 
+> **Revisto em 12/12/2026, após a correção do professor.** As personas foram refeitas com os segmentos
+> revistos (`notebooks/04b_personas_revisao.ipynb`, saídas em `personas_31jul_v2.csv` e
+> `saidas/personas_v2/`). As quatro personas, os lugares na matriz e as prioridades não mudaram. Os números
+> abaixo são os da entrega de 15/11; os revistos estão na tabela a seguir.
+>
+> | Item | 15/11 | Revisto |
+> | :-- | --: | --: |
+> | Esporádico: n / saída / % das saídas | 2.858 / 51,8% / 36,8% | 2.905 / 54,0% / 38,6% |
+> | Esporádico: valor perdido em 60 dias | R$ 202 mil | R$ 214 mil |
+> | Esporádico: 8+ dias sem treino contra até 7 dias | 63% contra 25% | 62% contra 29% |
+> | Parados: n | 835 | 833 |
+> | Novato: n / saída | 1.664 / 18,1% | 1.616 / 17,7% |
+> | Novato com 8+ dias sem treino | 27,0% | 24,5% (na faixa de 8 a 10 dias: 19,7%) |
+> | Ativo regular: n / saída / % das saídas | 8.675 / 12,1% / 39,6% | 8.678 / 11,7% / 38,5% |
+> | Campanha, novato com desafio | −7,4 pp | −7,2 pp |
+> | Campanha, ativo fechado com cupom | −4,2 pp (significativo) | −3,4 pp (**não significativo**, −6,8 a +0,1) |
+> | Cupom no ativo mensal | −5,6 pp | −5,4 pp |
+> | Custo do cupom por pessoa retida (ativos) | R$ 502 a R$ 726 | R$ 543 a R$ 901 |
+> | Filas por mês: CS / WhatsApp | 226 / 176 | 237 / 192 |
+> | Orçamento do mês | R$ 10.290 | R$ 10.867 |
+>
+> O cupom que perde significância reforça a decisão "sem cupom em massa". A revisão acrescenta aos cartões:
+> metade dos esporádicos tem relógio (canal a testar), 28% dos novatos vieram por influenciador, e 16% dos
+> ativos ao ar livre abriram chamado, quase metade por GPS. O CAC segue em R$ 118, o valor do case nesta
+> entrega; o R$ 142 do case v2 entra no artefato 2.
+
 **Pergunta:** dos cinco segmentos de 31/07/2026, quais viram persona, onde cada uma fica na matriz
 valor × risco e quanto do orçamento de CRM vai para cada uma?
 

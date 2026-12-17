@@ -1,0 +1,1439 @@
+{
+  "gerado_em": "2026-12-15T12:24:33",
+  "modelo": "anthropic/claude-sonnet-5.5",
+  "briefing_esporadico": "board-deck-v1 · saidas/briefing_genai_esporadico.md (commit fffadbf, 12/12/2026)",
+  "custo_total_usd": 0.7472,
+  "mensagens": [
+    {
+      "id": "m01",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "chegou há pouco",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas ao ar livre? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos o primeiro treino para você registrar nesta semana: {link_treino} Equipe Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004008,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m02",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treinos ao ar livre? Pode ser corrida, pedal ou caminhada, no seu ritmo. Começa com um treino que separamos para você: {link_treino}\nVitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003914,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: Focar no anual não acho legal"
+      }
+    },
+    {
+      "id": "m03",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas de treino ao ar livre? Separamos o primeiro treino, no seu ritmo: {link_treino} Vitaliza 💚 (Para sair da lista, responda \"sair\".)",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003994,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m04",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há mais de um ano com a gente, que tal um desafio curto de 2 semanas de treinos ao ar livre? Corrida, pedal ou caminhada, no seu ritmo. Separamos o primeiro treino para você: {link_treino} Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004026,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m05",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treinos ao ar livre, com corrida, pedal ou caminhada, do jeito que você curte? Separamos o primeiro treino para você começar esta semana: {link_treino}\nVitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003946,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m06",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "chegou há pouco",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treino em ambiente fechado? Separamos um para você começar no seu ritmo, com o primeiro treino já esta semana: {link_treino} Vitaliza 💚 Para sair da lista, responda \"sair\".",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003986,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m07",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treino em ambiente fechado? Separamos o primeiro treino pra você começar no seu ritmo, há alguns meses com a gente e com você no time. Registre um treino esta semana: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004012,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m08",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas de treino em ambiente fechado? Separamos o primeiro treino para você começar no seu ritmo: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003842,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m09",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há mais de um ano com a gente, que tal um desafio de duas semanas de treinos em ambiente fechado, com força, funcional ou yoga? Separamos o primeiro treino para você registrar nos próximos dias: {link_treino} Equipe Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004044,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m10",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treino em ambiente fechado, com força, funcional ou yoga do seu jeito? Já separamos o primeiro treino para você começar esta semana: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003894,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m11",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "chegou há pouco",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas para começar com leve? Separamos um treino para você registrar o primeiro esta semana: {link_treino} Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00368,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m12",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas para retomar no seu ritmo? Separamos um primeiro treino leve para você começar esta semana: {link_treino} Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003736,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m13",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas? Começa com um treino leve e você escolhe o ritmo. Separamos o primeiro para você: {link_treino} 💪 Vitaliza\n\nSe não quiser receber, responda \"sair\".",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004016,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: Focar no anual não acho legal"
+      }
+    },
+    {
+      "id": "m14",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há mais de um ano com a gente, que tal um desafio de duas semanas para voltar com leveza? Separamos um treino para você começar esta semana: {link_treino} Equipe Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.003788,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "reprovada: A m15 é mais amigável"
+      }
+    },
+    {
+      "id": "m15",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas para retomar o ritmo? Separamos um primeiro treino leve para você começar esta semana, do jeito que preferir: {link_treino}\n\nUm abraço, Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003848,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m16",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "chegou há pouco",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos um para você: {link_treino}\nVitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003828,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "reprovada: Não gostei do texto"
+      }
+    },
+    {
+      "id": "m17",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser uma caminhada, um pedal ou uma corrida suave. Separamos um para você voltar no seu ritmo: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003914,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m18",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há quase um ano com a gente, e hoje separamos um treino leve de 20 minutos ao ar livre, pra você voltar no seu ritmo. Que tal registrar um nesta semana? {link_treino}\nVitaliza 💚 (Para sair da lista, responda \"sair\".)",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004074,
+      "revisao_humana": {
+        "Rogerio": "reprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m19",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser uma caminhada, um pedal ou uma corrida suave. Separamos um treino para você voltar no seu ritmo: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003936,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: Não gostei do texto"
+      }
+    },
+    {
+      "id": "m20",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos um treino para você voltar com calma: {link_treino}\nVitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003916,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m21",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "chegou há pouco",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um de força/funcional para você voltar no seu ritmo, sem pressa: {link_treino}\nVitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003716,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m22",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um de força/funcional para você voltar no seu ritmo: {link_treino}\n\nVitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003692,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m23",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há quase um ano com a gente, e hoje separamos um treino leve de 20 minutos, no estilo que você curte em ambiente fechado, para você retomar no seu ritmo. Que tal registrar um nesta semana? {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003962,
+      "revisao_humana": {
+        "Rogerio": "reprovada: nao gostei disto: Que tal registrar um nesta semana?",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m24",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um de força/funcional para você retomar no seu ritmo, com quem está há mais de um ano com a gente. Toque aqui: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003884,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "reprovada: No meu entendimento, ficou com muitos tipos de mensagens"
+      }
+    },
+    {
+      "id": "m25",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana, no seu ritmo? Separamos um de força/funcional para você retomar com calma: {link_treino} Vitaliza 💚",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003724,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "reprovada: No meu entendimento, ficou com muitos tipos de mensagens"
+      }
+    },
+    {
+      "id": "m26",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "chegou há pouco",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um para você retomar no seu ritmo, sem pressa. É só abrir: {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00369,
+      "revisao_humana": {
+        "Rogerio": "reprovada",
+        "Marcos": "reprovada: No meu entendimento, ficou com muitos tipos de mensagens"
+      }
+    },
+    {
+      "id": "m27",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um para você voltar no seu ritmo, do jeito que couber na sua rotina. É só abrir: {link_treino} Vitaliza 💪",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003806,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada"
+      }
+    },
+    {
+      "id": "m28",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um treino leve de 20 minutos esta semana? Separamos um para você voltar no seu ritmo: {link_treino} Vitaliza 💚 (Para sair da lista, responda \"sair\".)",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003886,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m29",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Há mais de um ano com a gente, que bom ter você por aqui. Separamos um treino leve de 20 minutos para você retomar no seu ritmo esta semana. Bora? {link_treino} Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003798,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: No meu entendimento, ficou com muitos tipos de mensagens"
+      }
+    },
+    {
+      "id": "m30",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho B: WhatsApp sem oferta",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um para você voltar no seu ritmo, é só abrir aqui: {link_treino} Bora? Um abraço, Vitaliza",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.003768,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m31",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho B: push de desafio",
+      "variante": null,
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "chegou há pouco",
+      "plano": "mensal",
+      "texto": "{primeiro_nome}, bora um desafio ao ar livre? Topa uma corrida, pedal ou caminhada hoje?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00189,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m32",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho B: push de desafio",
+      "variante": null,
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "mensal",
+      "texto": "{primeiro_nome}, bora um desafio ao ar livre? Escolha corrida, pedal ou caminhada e comece hoje! 🌳",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001956,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: São recém-chegados, estamos falando em meses; acho melhor a mensagem que não identifica pouco tempo: alguns meses pode levar a pessoa a se comparar com o ideal imaginado por ela"
+      }
+    },
+    {
+      "id": "m33",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho B: push de desafio",
+      "variante": null,
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "chegou há pouco",
+      "plano": "mensal",
+      "texto": "{primeiro_nome}, bem-vindo à Vitaliza! 💜 Topa um desafio curtinho de treino em casa ou na academia?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001948,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m34",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho B: push de desafio",
+      "variante": null,
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "mensal",
+      "texto": "{primeiro_nome}, bora começar um desafio de 3 treinos na semana? Força, funcional ou yoga, você escolhe! 💜",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001944,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: São recém-chegados, estamos falando em meses; acho melhor a mensagem que não identifica pouco tempo: alguns meses pode levar a pessoa a se comparar com o ideal imaginado por ela"
+      }
+    },
+    {
+      "id": "m35",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho B: push de desafio",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "chegou há pouco",
+      "plano": "mensal",
+      "texto": "{primeiro_nome}, bora começar? Topa o desafio de 3 treinos curtinhos esta semana? 💜",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.001842,
+      "revisao_humana": {
+        "Rogerio": "reprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m36",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho B: push de desafio",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "mensal",
+      "texto": "{primeiro_nome}, bora começar um desafio de 3 dias? É curtinho e dá pra fazer do seu jeito. Topa entrar?",
+      "checagens_ok": false,
+      "falhas": [
+        "Nenhum termo proibido (\\d+\\s*dias?\\b)"
+      ],
+      "tentativas": 3,
+      "custo_usd": 0.001948,
+      "revisao_humana": {
+        "Rogerio": "fora (reprovada nas checagens)",
+        "Marcos": "fora (reprovada nas checagens)"
+      }
+    },
+    {
+      "id": "m37",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância nos treinos ao ar livre inspira! Topa um desafio ou chamar um amigo pra treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.00192,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m38",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, seu ritmo ao ar livre inspira! Topa um desafio ou chamar um amigo para treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00188,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m39",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância ao ar livre inspira! Que tal chamar um amigo para o próximo treino com a gente?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001862,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m40",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância no ar livre inspira! Bora lançar um desafio ou chamar um amigo pra treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001892,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m41",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância no treino é inspiradora! Que tal um desafio ou chamar um amigo para treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001868,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m42",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, que constância! Bora topar um desafio ou chamar um amigo pro treino de força?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001778,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m43",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância inspira! Que tal um desafio ou chamar um amigo para treinar com você?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00181,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m44",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância no treino é de respeito! Bora desafiar um amigo a treinar com você?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.0018,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m45",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, bora manter o ritmo? Topa um desafio ou chamar um amigo pra treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001812,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m46",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, quase um ano treinando com a gente! Bora de desafio ou de convidar um amigo pro treino?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001822,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "reprovada: As mensagens escolhidas trazem um engajamento melhor"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m47",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância inspira! Topa um desafio ou chamar um amigo pra treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001794,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m48",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "{primeiro_nome}, sua constância inspira! Topa um desafio ou chamar um amigo pra treinar junto?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.001794,
+      "revisao_humana": {
+        "Rogerio": "reprovada: repetitivo",
+        "Marcos": "aprovada"
+      },
+      "substituida": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)"
+    },
+    {
+      "id": "m49",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho A: CS com oferta, no intervalo até a expiração",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "Oi, {primeiro_nome}! Aqui é a equipe da Vitaliza. Vimos que você desligou a renovação do plano e queríamos conversar rapidinho, sem compromisso.\n\nPode nos contar:\n1. O que mudou na sua rotina nesse tempo?\n2. O que ajudaria o treino a caber melhor nos seus dias?\n\nComo você está há quase um ano com a gente, temos uma condição para você: se religar a renovação do plano anual antes de ele expirar, ganha 1 mês grátis na renovação.\n\nSem pressa para decidir. Se fizer sentido, é só responder aqui e a gente religa para você. Seguimos juntos no seu ritmo!\n\nEquipe Vitaliza\n\nPara não receber mais mensagens, responda \"sair\".",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.0055,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      },
+      "regerada_em": "2026-12-15 (prompt do Caminho A corrigido)"
+    },
+    {
+      "id": "m50",
+      "persona": "Esporádico com renovação à vista",
+      "acao": "Caminho A: CS com oferta, no intervalo até a expiração",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "mensal",
+      "texto": "Oi, {primeiro_nome}! Aqui é a equipe da Vitaliza, falando em nome do time de atendimento.\n\nVocê está há quase um ano com a gente e queremos que o app continue fazendo sentido para você. Posso te fazer duas perguntas rápidas?\n\n1. O que mudou na sua rotina nos últimos tempos?\n2. O que ajudaria o treino a caber melhor nos seus dias?\n\nVimos que a renovação do seu plano está desligada. Se quiser religar, temos uma condição para você: 30% de desconto por 3 meses no plano mensal, válida antes de o plano expirar.\n\nSem pressa para decidir. Se preferir conversar primeiro, estamos por aqui. Quando quiser voltar, a gente te acompanha no seu ritmo.\n\nVitaliza\n\nPara não receber mais mensagens, responda \"sair\".",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005796,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      },
+      "regerada_em": "2026-12-15 (prompt do Caminho A corrigido)"
+    },
+    {
+      "id": "m51",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho A: CS com oferta, no intervalo até a expiração",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "**Abertura**\nOi, {primeiro_nome}! Aqui é [nome], do time da Vitaliza. Passei para saber como você está e como tem sido a sua rotina por aqui!\n\n**Pergunta 1**\nO que mudou no seu dia a dia nas últimas semanas?\n\n**Pergunta 2**\nO que ajudaria o treino a voltar a caber na sua rotina?\n\n**Oferta**\nQue bom ter te ouvido! Separei um presente para você: 1 mês grátis no seu plano anual, se quiser seguir com a gente. Posso deixar isso garantido agora?\n\n**Fechamento**\nVai ser um prazer continuar treinando com você, {primeiro_nome}! Qualquer dúvida, é só me chamar por aqui. 💜",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00834,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m52",
+      "persona": "Novato recém-chegado",
+      "acao": "Caminho A: CS com oferta, no intervalo até a expiração",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "mensal",
+      "texto": "**Abertura**\nOi, {primeiro_nome}! Tudo bem? Aqui é [nome], da Vitaliza. Passei para saber como você está e como tem sido sua experiência com a gente. 😊\n\n**Pergunta 1**\nO que mudou na sua rotina nas últimas semanas?\n\n**Pergunta 2**\nComo a gente pode deixar o app mais útil para o seu dia a dia?\n\n**Oferta**\nQue bom ter você por aqui! Separei uma condição especial no seu plano mensal: 30% a menos na mensalidade nos próximos 3 meses, para você seguir com a gente sem pressa",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.009556,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m53",
+      "persona": "Ativo regular",
+      "acao": "Caminho A: CS com oferta, no intervalo até a expiração",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "**Abertura:**\nOi, {primeiro_nome}! Aqui é [nome], da Vitaliza. Quase um ano treinando com a gente, e sua constância é inspiradora! Queria trocar uma ideia rápida, pode ser?\n\n**Pergunta 1:**\nComo anda sua rotina de treino ultimamente? Mudou alguma coisa?\n\n**Pergunta 2:**\nO que a gente poderia ajustar no app para ele caber melhor no seu dia?\n\n**Oferta:**\nTenho uma novidade para você: enquanto seu plano anual ainda está valendo, se quiser seguir com a gente, você ganha 1 mês grátis.\n\n**Fechamento:**\nQuer que eu deixe isso pronto para você? Se preferir pensar, sem problema, fico por aqui. Bora manter esse ritmo, {primeiro_nome}!",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.007748,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m54",
+      "persona": "Ativo regular",
+      "acao": "Caminho A: CS com oferta, no intervalo até a expiração",
+      "variante": null,
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "mensal",
+      "texto": "Oi, {primeiro_nome}, tudo bem? Aqui é do time da Vitaliza. Passando para dizer que é muito bom ter você com a gente há quase um ano, mantendo esse ritmo firme!\n\nQueria te ouvir um pouquinho:\n1. O que mudou na sua rotina de treino nas últimas semanas?\n2. O que a gente poderia ajustar para o app encaixar melhor no seu dia a dia?\n\nPensando em te apoiar, liberei para você uma condição especial: 30% de desconto por 3 meses no plano mensal, para você seguir com a gente sem interrupção. Se fizer sentido, eu já deixo tudo certo por aqui.\n\nFico à disposição, e conta comigo para continuar nessa parceria de treino. Bora?",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.004204,
+      "revisao_humana": {
+        "Rogerio": "aprovada",
+        "Marcos": "aprovada"
+      }
+    },
+    {
+      "id": "m55",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou e tem tudo a ver com seu treino ao ar livre. Topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Sua constância nesses meses com a gente é de dar orgulho. O desafio do mês já está aberto no app e combina com quem curte treinar ao ar livre, seja corrida, pedal ou caminhada. Que tal entrar nos próximos dias? É só abrir o desafio no app e começar. Bora? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005406,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m56",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra o que é constância, seja na corrida, no pedal ou na caminhada ao ar livre. O desafio do mês já começou e é o convite perfeito para manter esse ritmo. Abra o app, entre no desafio e bora juntos! Com carinho, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00532,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m57",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começa agora; topa?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Quem curte treinar ao ar livre, seja correndo, pedalando ou caminhando, sabe como a constância faz diferença. E a sua está em dia, há mais de um ano com a gente. O desafio do mês já está aberto no app e a gente quer ver você nele. É só abrir, entrar e seguir no seu ritmo. Topa? Equipe Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005512,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m58",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos ao ar livre, seja na corrida, no pedal ou na caminhada, é de dar orgulho, e já faz bastante tempo que você está com a gente. Por isso, o desafio do mês é a sua cara. Abra o app, entre no desafio e bora seguir se movimentando com a gente. Topa? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005502,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m59",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que treino em dia é com você mesmo. Seja na força, no funcional ou no yoga, o desafio do mês é um bom jeito de manter esse ritmo. Entre pelo app nos próximos dias e bora treinar junto com a galera. Topa? Equipe Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.005234,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m60",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tá em dia! O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra o que é constância, seja na força, no funcional ou no yoga. Por isso, queremos te ver no desafio do mês, que já está aberto no app. É só tocar no botão abaixo e entrar. Topa? Bora treinar junto! Abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005328,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m61",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês começou\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, sua constância nos treinos de força, funcional e yoga é de dar orgulho. O desafio do mês já começou e queremos você nele. É só abrir o desafio no app e entrar, leva um minutinho. Topa? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00524,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m62",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tá em dia! O desafio do mês já começou. Topa entrar?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Quem treina com a gente há bastante tempo sabe o valor da constância, e a sua é de dar orgulho. O desafio do mês já está aberto no app, e seria muito bom ter você nele, seja na força, no funcional ou no yoga. É só abrir o desafio e entrar. Topa? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00541,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m63",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começou; topa entrar?\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que constância é com você mesmo. O desafio do mês já começou e queremos você nele. É só abrir o app e entrar, leva um instante. Bora? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005022,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m64",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começa agora; topa?\nASSUNTO: {primeiro_nome}, o desafio do mês chegou\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra que constância é com você mesmo. Por isso, queremos te convidar para o desafio do mês, que já está aberto no app. É só tocar para entrar e acompanhar tudo por lá. Topa começar agora? Até já! Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005232,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m65",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tá em dia! O desafio do mês já abriu. Topa entrar?\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, você mostra o que é constância, e isso merece ser celebrado. O desafio do mês já está aberto no app e a gente quer você nele. É só abrir o desafio e entrar. Bora? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005164,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m66",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "A",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou. Topa entrar? Toque e participe!\nASSUNTO: {primeiro_nome}, topa o desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Sua constância tem sido um exemplo, e quem está há bastante tempo com a gente sabe como é bom manter o ritmo. O desafio do mês já está aberto no app e a sua participação é muito bem-vinda. Entre agora, é só tocar no botão e começar. Topa? Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005264,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m67",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês chegou! Chame um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, bora no desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância tem sido um exemplo, e treinar ao ar livre fica ainda melhor com companhia. O desafio do mês já começou no app: chame um amigo para entrar com você e levem juntos a corrida, o pedal ou a caminhada para o próximo nível. Abra o desafio e faça o convite. Topa? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.005572,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m68",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começa agora. Chama um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, o desafio é melhor em dupla\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, sua constância nos treinos ao ar livre é de inspirar. O desafio do mês já começou, e fica ainda mais divertido com companhia: chame um amigo para correr, pedalar ou caminhar junto e entrem os dois. Abra o desafio no app e convide quem topar. Bora? Equipe Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 2,
+      "custo_usd": 0.005572,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m69",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês chegou! Chame um amigo e treinem juntos. Topa?\nASSUNTO: {primeiro_nome}, bora no desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância no treino ao ar livre é de inspirar. O desafio do mês já está aberto no app, e fica ainda mais divertido com companhia: chame um amigo para entrar junto e saiam para correr, pedalar ou caminhar lado a lado. Toque no botão e entre no desafio. Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005464,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m70",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ao ar livre (corrida, pedal, caminhada)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou. Chame um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância ao ar livre, seja na corrida, no pedal ou na caminhada, mostra que você leva o treino a sério. O desafio do mês já começou e fica ainda mais divertido com companhia. Que tal chamar um amigo para treinar junto? É só abrir o desafio no app e convidar. Bora? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005484,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m71",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês começou. Chama um amigo e entrem juntos?\nASSUNTO: {primeiro_nome}, bora no desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos de força, funcional e yoga já é de quem leva a sério. O desafio do mês começou e fica ainda mais animado com companhia: chame um amigo para treinar junto e entrem juntos pelo app. Topa? Abra o desafio no app e convide quem você quiser. Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00533,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m72",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância merece o desafio do mês. Chama um amigo e topa?\nASSUNTO: {primeiro_nome}, desafio do mês com um amigo\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, sua constância nos treinos de força, funcional e yoga inspira. O desafio do mês já começou, e fica ainda mais animado em dupla. Chame um amigo para treinar junto e entrem os dois pelo app. Topa? Abra o desafio no app e participe. Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.00544,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m73",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância inspira! O desafio do mês começou. Topa entrar com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, você mostra que constância é com você mesmo. Por isso, o desafio do mês é a sua cara: treino de força, funcional ou yoga fica ainda mais gostoso com companhia. Chame um amigo para entrar com você e topem juntos. É só abrir o desafio no app. Bora? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005572,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m74",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "em ambiente fechado (força, funcional, yoga)",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tem sido de respeito! O desafio do mês começou: topa entrar com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há bastante tempo com a gente, sua constância no treino é de inspirar. O desafio do mês já começou, e fica ainda melhor com companhia: chame um amigo para entrar com você e treinem juntos. Abra o desafio no app e entre nos próximos dias. Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005268,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m75",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há alguns meses com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, o desafio do mês já começou. Entra e chama um amigo pra treinar junto?\nASSUNTO: {primeiro_nome}, bora no desafio do mês?\nE-MAIL: Oi, {primeiro_nome}! Sua constância tem sido um exemplo, e o desafio do mês é a hora de levar isso adiante. Entre no desafio pelo app e convide um amigo para treinar junto: fica mais divertido e a gente comemora cada passo com vocês. Topa entrar agora? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005334,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m76",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há quase um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância tem sido inspiradora! O desafio do mês começou. Topa entrar com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra o que é constância, e isso merece ser celebrado. O desafio do mês já começou e fica ainda melhor em dupla: chame um amigo para treinar junto e entrem juntos pelo app. Topa? Abra o desafio no app e convide quem você quiser. Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005454,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m77",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há mais de um ano com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! Que tal topar o desafio do mês com um amigo?\nASSUNTO: {primeiro_nome}, topa o desafio com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há mais de um ano com a gente, você mostra que constância é com você mesmo. O desafio do mês está aberto e fica ainda melhor em dupla: convide um amigo para treinar junto e entrem nele juntos. É só abrir o desafio no app e chamar a pessoa. Topa? Um abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005466,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    },
+    {
+      "id": "m78",
+      "persona": "Ativo regular",
+      "acao": "Caminho B: push e e-mail",
+      "variante": "B",
+      "tipo_treino": "ainda sem preferência registrada",
+      "tempo_casa": "há bastante tempo com a gente",
+      "plano": "anual",
+      "texto": "PUSH: {primeiro_nome}, sua constância está em dia! Topa o desafio do mês com um amigo?\nASSUNTO: {primeiro_nome}, desafio do mês com um amigo?\nE-MAIL: Oi, {primeiro_nome}! Há bastante tempo com a gente, você mostra que constância é com você mesmo. Que tal levar isso para o desafio do mês? Chame um amigo para treinar junto: é mais divertido e um puxa o outro. Abra o desafio no app, entre e convide quem você quiser. Topa? Abraço, Vitaliza.",
+      "checagens_ok": true,
+      "falhas": [],
+      "tentativas": 1,
+      "custo_usd": 0.005376,
+      "revisao_humana": {
+        "Rogerio": "aprovada"
+      },
+      "obs": "frase de descadastro tirada do fim do e-mail (vai no rodapé da ferramenta), 15/12/2026"
+    }
+  ],
+  "regra_revisao": "m01 a m54: fica no ar o que Rogerio e Marcos aprovaram (issue #5). Desde 15/12/2026, mensagem nova é aprovada só pelo Rogerio (m55 a m78 aprovadas por ele).",
+  "regeracoes": [
+    {
+      "quando": "2026-12-15T17:36:07",
+      "persona": "Ativo regular",
+      "motivo": "briefing do Ativo mudou em 15/12/2026 (objetivo: desafio do mês; push + e-mail; variantes A/B)",
+      "modelo": "anthropic/claude-sonnet-5.5",
+      "custo_usd": 0.4818,
+      "obs": "reprovadas por citar '14 dias' geradas de novo com o prompt ajustado"
+    }
+  ]
+}

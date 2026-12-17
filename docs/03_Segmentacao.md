@@ -5,6 +5,8 @@ Registro da terceira etapa da trilha de tecnologia. O código, com as saídas e 
 [`saidas/perfis.md`](../saidas/perfis.md); as decisões, no [`decisoes.md`](../decisoes.md). O
 trabalho foi feito no branch `cluster-v1` e entra na `main` por pull request.
 
+> **Revisto em 12/12/2026, após a correção do professor.** Os 833 sem treino viraram Parados por regra, minutos por treino saiu e o k-means rodou só em quem treinou (k = 4). Os esporádicos passaram a 38% das saídas (eram 37%) e 54% de saída entre quem podia sair (eram 52%). Ver [`docs/05_Revisao pos-devolutiva.md`](05_Revisao%20pos-devolutiva.md).
+
 **Pergunta:** entre os pagantes ativos em 31/07/2026, em quantos grupos os assinantes se dividem,
 o que distingue cada grupo e o que a Vitaliza faria diferente com cada um?
 

@@ -180,6 +180,7 @@ nav ol.sub ol.sub{margin:0 0 6px 30px}
 nav ol.sub ol.sub a{font-size:13px}
 nav ol.sub ol.sub a i{width:34px}
 nav ol.sub li.has-sub > a{font-weight:400}
+.antes{color:var(--mute);text-decoration:line-through;font-size:.85em;margin-left:.35em;font-weight:400}
 </style>
 <style>
 .rel{max-width:900px;margin:0 auto;padding:40px 24px}
@@ -223,21 +224,21 @@ nav ol.sub li.has-sub > a{font-weight:400}
   <p>Seguimos o roteiro da Aula 5. Para cada grupo, contamos quantos saíram nos 60 dias depois de 31/07 e comparamos com a saída de todos os outros assinantes, os que não estão no grupo. Só entra na conta quem <b>podia sair</b> nesse período: o mensal e o anual cuja renovação caía na janela. Quem está no meio de um contrato anual não tem como sair, e contar essas pessoas faria qualquer grupo parecer mais seguro do que é. Sobram 7.089 dos 14.032 pagantes, e 20,6% deles saíram.</p>
   <div class="tbl"><table>
     <tr><th>Persona</th><th style="text-align:right">Na base</th><th style="text-align:right">Podiam sair</th><th style="text-align:right">Saída do grupo</th><th style="text-align:right">Saída dos demais</th><th style="text-align:right">Diferença</th><th style="text-align:right">Cobertura</th></tr>
-    <tr class="hl"><td><b>Esporádico com renovação à vista</b></td><td class="n">2.858 (20%)</td><td class="n">1.037</td><td class="n"><b>51,8%</b></td><td class="n">15,2%</td><td class="n">+36,5 pp</td><td class="n">36,8%</td></tr>
-    <tr><td>Pagante parado</td><td class="n">835 (6%)</td><td class="n">236</td><td class="n">66,9%</td><td class="n">19,0%</td><td class="n">+48,0 pp</td><td class="n">10,8%</td></tr>
-    <tr><td>Novato recém-chegado</td><td class="n">1.664 (12%)</td><td class="n">1.027</td><td class="n">18,1%</td><td class="n">21,0%</td><td class="n">−2,9 pp</td><td class="n">12,7%</td></tr>
-    <tr><td>Ativo regular</td><td class="n">8.675 (62%)</td><td class="n">4.789</td><td class="n">12,1%</td><td class="n">38,3%</td><td class="n">−26,2 pp</td><td class="n">39,6%</td></tr>
+    <tr class="hl"><td><b>Esporádico com renovação à vista</b></td><td class="n">2.905 (21%)<span class="antes">2.858</span></td><td class="n">1.043<span class="antes">1.037</span></td><td class="n"><b>54,0%</b><span class="antes">51,8%</span></td><td class="n">14,8%<span class="antes">15,2%</span></td><td class="n">+39,2 pp<span class="antes">+36,5</span></td><td class="n">38,6%<span class="antes">36,8%</span></td></tr>
+    <tr><td>Pagante parado</td><td class="n">833 (6%)<span class="antes">835</span></td><td class="n">236</td><td class="n">66,9%</td><td class="n">19,0%</td><td class="n">+48,0 pp</td><td class="n">10,8%</td></tr>
+    <tr><td>Novato recém-chegado</td><td class="n">1.616 (12%)<span class="antes">1.664</span></td><td class="n">1.001<span class="antes">1.027</span></td><td class="n">17,7%<span class="antes">18,1%</span></td><td class="n">21,1%<span class="antes">21,0%</span></td><td class="n">−3,4 pp<span class="antes">−2,9</span></td><td class="n">12,1%<span class="antes">12,7%</span></td></tr>
+    <tr><td>Ativo regular</td><td class="n">8.678 (62%)<span class="antes">8.675</span></td><td class="n">4.809<span class="antes">4.789</span></td><td class="n">11,7%<span class="antes">12,1%</span></td><td class="n">39,4%<span class="antes">38,3%</span></td><td class="n">−27,7 pp<span class="antes">−26,2</span></td><td class="n">38,5%<span class="antes">39,6%</span></td></tr>
   </table></div>
-  <p style="font-size:14px;color:var(--mute);margin-top:8px">Diferença, em pontos percentuais (pp): quanto a saída do grupo fica acima (+) ou abaixo (−) da saída dos demais assinantes. Demais assinantes: todos os que podiam sair e não estão no grupo. Cobertura: de cada 100 assinantes que saíram, quantos eram desse grupo. Código em <code>notebooks/04_personas.ipynb</code>; processo em <code>docs/04_Personas e Priorizacao.md</code>.</p>
+  <p style="font-size:14px;color:var(--mute);margin-top:8px">Diferença, em pontos percentuais (pp): quanto a saída do grupo fica acima (+) ou abaixo (−) da saída dos demais assinantes. Demais assinantes: todos os que podiam sair e não estão no grupo. Cobertura: de cada 100 assinantes que saíram, quantos eram desse grupo. Código em <code>notebooks/04_personas.ipynb</code>; processo em <code>docs/04_Personas e Priorizacao.md</code>. <b>Revisto em 12/12/2026</b> com os segmentos refeitos após a correção do professor (<code>notebooks/04b_personas_revisao.ipynb</code>); riscado, o número da entrega de 15/11.</p>
   <div class="grid2" id="pers-esperado" data-nav>
     <div class="card"><div class="lbl bad">O que esperávamos</div><p>Que o novato fosse o grupo de maior risco, como o "novato que não se conectou" do exemplo da aula.</p></div>
-    <div class="card"><div class="lbl good">O que a base mostrou</div><p>O novato da Vitaliza sai <b>menos</b> que a média. Testamos também o novato que está há 8 dias ou mais sem treinar: ele sai um pouco mais que os demais assinantes (27% contra 20,5%), mas é um grupo pequeno, que responde por só 2% de todas as saídas. Não justifica uma persona própria.</p></div>
+    <div class="card"><div class="lbl good">O que a base mostrou</div><p>O novato da Vitaliza sai <b>menos</b> que a média. Testamos também o novato que está há 8 dias ou mais sem treinar: ele sai um pouco mais que os demais assinantes (24,5%<span class="antes">27%</span> contra 20,5%), mas é um grupo pequeno, que responde por só 2% de todas as saídas. Na faixa de 8 a 10 dias, o gatilho revisto, o novato nem chega à média (19,7%). Não justifica uma persona própria.</p></div>
   </div>
   <h3 id="pers-personas" data-nav>As quatro personas</h3>
   <p>Cada cartão tem duas partes, como pede a Aula 4. A da esquerda conta a história para o time que vai agir; a da direita traz a evidência e a decisão para o conselho. Todos os números saem da base.</p>
   
   <article class="persona" id="pers-esporadico" data-nav>
-    <div class="nums"><div><b>1.037</b><span>assinantes que podiam sair</span></div><div><b>51,8%</b><span>saem, contra 15,2% dos demais assinantes</span></div><div><b>+36,5 pp</b><span>de diferença</span></div><div><b>36,8%</b><span>de todas as saídas</span></div></div>
+    <div class="nums"><div><b>1.043</b><span class="antes">1.037</span><span>assinantes que podiam sair</span></div><div><b>54,0%</b><span class="antes">51,8%</span><span>saem, contra 14,8% dos demais assinantes</span></div><div><b>+39,2 pp</b><span class="antes">+36,5</span><span>de diferença</span></div><div><b>38,6%</b><span class="antes">36,8%</span><span>de todas as saídas</span></div></div>
     <div class="cab">
       <div class="zona">Persona 1 · <b>Priorizar</b> · prioridade imediata</div>
       <h3>Esporádico com renovação à vista</h3>
@@ -246,18 +247,18 @@ nav ol.sub li.has-sub > a{font-weight:400}
     <div class="cols">
       <div class="col time">
         <h4>Para o time</h4>
-        <div class="item"><h5>Setup</h5><p>2.858 assinantes (20% da base) · 315 dias de casa · 0,5 treino por semana · 20 dias sem treinar (mediana) · 82% no plano anual.</p></div>
-        <div class="item"><h5>Conflito</h5><p>Risco. Com 8 dias ou mais sem treino, 63% saem. Com a renovação já desligada, 96%.</p></div>
+        <div class="item"><h5>Setup</h5><p>2.905<span class="antes">2.858</span> assinantes (21% da base) · 310 dias de casa · 0,5 treino por semana · 21 dias sem treinar (mediana) · 82% no plano anual · metade tem relógio conectado, a maior proporção da base.</p></div>
+        <div class="item"><h5>Conflito</h5><p>Risco. Com 8 dias ou mais sem treino, 62%<span class="antes">63%</span> saem. Com a renovação já desligada, 96%.</p></div>
         <div class="item"><h5>Resolução</h5><p>A decisão de sair acontece antes da cobrança. Para os 70% que pagam pela loja, o único sinal que a Vitaliza recebe é o aviso de que a renovação foi desligada.</p></div>
       </div>
       <div class="col cons">
         <h4>Para o conselho</h4>
-        <div class="item"><h5>Evidência</h5><p>Saída de 51,8% contra 15,2% dos demais assinantes. Na campanha de agosto, nenhuma mensagem por push ou e-mail mudou a saída desse grupo: as diferenças para o controle (+3,3, +1,8 e −2,0 pp) ficam dentro da margem de erro.</p></div>
-        <div class="item"><h5>Decisão</h5><dl class="dec"><dt>Gatilho</dt><dd>aviso de renovação desligada (cerca de 226 por mês)</dd><dt>Ação</dt><dd>ligação do CS antes da expiração, com pausa de 60 dias ou 1 mês grátis; WhatsApp para quem tem a renovação ligada e está há 8 dias sem treinar</dd><dt>Hipótese</dt><dd>−10 pp de saída, a testar com metade dos casos como grupo controle</dd></dl></div>
+        <div class="item"><h5>Evidência</h5><p>Saída de 54,0%<span class="antes">51,8%</span> contra 14,8% dos demais assinantes. Na campanha de agosto, nenhuma mensagem por push ou e-mail mudou a saída desse grupo: as diferenças para o controle (+2,6, −0,2 e −2,3 pp; eram +3,3, +1,8 e −2,0) ficam dentro da margem de erro.</p></div>
+        <div class="item"><h5>Decisão</h5><dl class="dec"><dt>Gatilho</dt><dd>aviso de renovação desligada (cerca de 237<span class="antes">226</span> por mês)</dd><dt>Ação</dt><dd>ligação do CS antes da expiração, com pausa de 60 dias ou 1 mês grátis; WhatsApp para quem tem a renovação ligada e passou de 8 dias sem treinar, de preferência até o 10º dia (gatilho revisto); como metade tem relógio, a notificação no relógio é um canal a testar</dd><dt>Hipótese</dt><dd>−10 pp de saída, a testar com metade dos casos como grupo controle</dd></dl></div>
         <div class="item"><h5>Limite</h5><p>A Vitaliza nunca testou contato humano com esse grupo, e o que testou (push e e-mail) não funcionou. A base não diz por que a pessoa sai.</p></div>
       </div>
     </div>
-    <div class="base"><span>Valor <b>alto (potencial: R$ 202 mil perdidos em 60 dias)</b></span><span>Risco <b>alto</b></span><span>Canal <b>CS + WhatsApp</b></span></div>
+    <div class="base"><span>Valor <b>alto (potencial: R$ 214 mil<span class="antes">R$ 202 mil</span> perdidos em 60 dias)</b></span><span>Risco <b>alto</b></span><span>Canal <b>CS + WhatsApp</b></span></div>
     <div class="frase"><span>Decisão:</span> Esporádico com renovação à vista · Priorizar · ligação do CS entre desligar a renovação e expirar</div>
   </article>
   
@@ -271,8 +272,8 @@ nav ol.sub li.has-sub > a{font-weight:400}
     <div class="cols">
       <div class="col time">
         <h4>Para o time</h4>
-        <div class="item"><h5>Setup</h5><p>835 assinantes (6% da base) · nenhum treino em 12 semanas · 167 dias sem treinar (mediana) · 506 dias de casa · 99% no plano anual.</p></div>
-        <div class="item"><h5>Conflito</h5><p>Risco alto, mas o contato pode acelerar a saída.</p></div>
+        <div class="item"><h5>Setup</h5><p>833<span class="antes">835</span> assinantes (6% da base) · nenhum treino em 12 semanas · 167 dias sem treinar (mediana) · 506 dias de casa · 99% no plano anual.</p></div>
+        <div class="item"><h5>Conflito</h5><p>Risco alto, mas o contato pode acelerar a saída. Quase não procuram o suporte (2% abriram chamado em 12 semanas): não reclamam, só pararam.</p></div>
         <div class="item"><h5>Resolução</h5><p>Quem não usa costuma sair na renovação. Uma mensagem pode lembrar a pessoa de que paga por algo que não usa e adiantar a saída. É o que a Aula 3 chama de <i>sleeping dog</i>: o cliente quieto que sai quando é acordado.</p></div>
       </div>
       <div class="col cons">
@@ -287,7 +288,7 @@ nav ol.sub li.has-sub > a{font-weight:400}
   </article>
   
   <article class="persona" id="pers-novato" data-nav>
-    <div class="nums"><div><b>1.027</b><span>assinantes que podiam sair</span></div><div><b>18,1%</b><span>saem, contra 21,0% dos demais assinantes</span></div><div><b>−2,9 pp</b><span>de diferença</span></div><div><b>12,7%</b><span>de todas as saídas</span></div></div>
+    <div class="nums"><div><b>1.001</b><span class="antes">1.027</span><span>assinantes que podiam sair</span></div><div><b>17,7%</b><span class="antes">18,1%</span><span>saem, contra 21,1% dos demais assinantes</span></div><div><b>−3,4 pp</b><span class="antes">−2,9</span><span>de diferença</span></div><div><b>12,1%</b><span class="antes">12,7%</span><span>de todas as saídas</span></div></div>
     <div class="cab">
       <div class="zona">Persona 3 · <b>Manter</b> · prioridade monitoramento</div>
       <h3>Novato recém-chegado</h3>
@@ -296,23 +297,23 @@ nav ol.sub li.has-sub > a{font-weight:400}
     <div class="cols">
       <div class="col time">
         <h4>Para o time</h4>
-        <div class="item"><h5>Setup</h5><p>1.664 assinantes (12% da base) · 28 dias de casa · 0,9 treino por semana · 62% no plano mensal · nenhum seguidor (mediana).</p></div>
-        <div class="item"><h5>Conflito</h5><p>Oportunidade. Ao contrário do exemplo da aula, o novato sai menos que a média. Mesmo entre os que estão há 8 dias sem treinar, só 27% saem.</p></div>
+        <div class="item"><h5>Setup</h5><p>1.616<span class="antes">1.664</span> assinantes (12% da base) · 27 dias de casa · 0,9 treino por semana · 62% no plano mensal · nenhum seguidor (mediana) · 28% chegaram por influenciador, o dobro dos outros grupos.</p></div>
+        <div class="item"><h5>Conflito</h5><p>Oportunidade. Ao contrário do exemplo da aula, o novato sai menos que a média. Mesmo entre os que estão há 8 dias sem treinar, só 24,5%<span class="antes">27%</span> saem.</p></div>
         <div class="item"><h5>Resolução</h5><p>Na Vitaliza, o primeiro mês pesa menos do que esperávamos, e o que funciona com o novato custa pouco.</p></div>
       </div>
       <div class="col cons">
         <h4>Para o conselho</h4>
-        <div class="item"><h5>Evidência</h5><p>Quem recebeu o desafio por push saiu 7,4 pp menos que o controle (margem de erro de −13,9 a −0,9 pp). O cupom teve o mesmo efeito, mas custa dinheiro.</p></div>
-        <div class="item"><h5>Decisão</h5><dl class="dec"><dt>Gatilho</dt><dd>primeira semana de assinatura</dd><dt>Ação</dt><dd>push de desafio de 6 semanas</dd><dt>Hipótese</dt><dd>−7 pp de saída, a confirmar mantendo um grupo controle</dd></dl></div>
+        <div class="item"><h5>Evidência</h5><p>Quem recebeu o desafio por push saiu 7,2 pp<span class="antes">7,4</span> menos que o controle (margem de erro de −13,7 a −0,7 pp). O cupom teve o mesmo efeito, mas custa dinheiro.</p></div>
+        <div class="item"><h5>Decisão</h5><dl class="dec"><dt>Gatilho</dt><dd>primeira semana de assinatura</dd><dt>Ação</dt><dd>push de desafio de 6 semanas, na linguagem do influenciador que trouxe boa parte deles</dd><dt>Hipótese</dt><dd>−7 pp de saída, a confirmar mantendo um grupo controle</dd></dl></div>
         <div class="item"><h5>Limite</h5><p>O efeito vem de uma campanha só, com cerca de 240 pessoas por grupo. Indicação e seguidores não separam o novato.</p></div>
       </div>
     </div>
-    <div class="base"><span>Valor <b>médio (CAC de R$ 118 recém-pago; R$ 92 mil perdidos em 60 dias)</b></span><span>Risco <b>baixo</b></span><span>Canal <b>push</b></span></div>
+    <div class="base"><span>Valor <b>médio (CAC de R$ 118 recém-pago; R$ 87 mil<span class="antes">R$ 92 mil</span> perdidos em 60 dias)</b></span><span>Risco <b>baixo</b></span><span>Canal <b>push</b></span></div>
     <div class="frase"><span>Decisão:</span> Novato recém-chegado · Manter · push de desafio na primeira semana</div>
   </article>
   
   <article class="persona" id="pers-ativo" data-nav>
-    <div class="nums"><div><b>4.789</b><span>assinantes que podiam sair</span></div><div><b>12,1%</b><span>saem, contra 38,3% dos demais assinantes</span></div><div><b>−26,2 pp</b><span>de diferença</span></div><div><b>39,6%</b><span>de todas as saídas</span></div></div>
+    <div class="nums"><div><b>4.809</b><span class="antes">4.789</span><span>assinantes que podiam sair</span></div><div><b>11,7%</b><span class="antes">12,1%</span><span>saem, contra 39,4% dos demais assinantes</span></div><div><b>−27,7 pp</b><span class="antes">−26,2</span><span>de diferença</span></div><div><b>38,5%</b><span class="antes">39,6%</span><span>de todas as saídas</span></div></div>
     <div class="cab">
       <div class="zona">Persona 4 · <b>Proteger</b> · prioridade monitoramento</div>
       <h3>Ativo regular</h3>
@@ -321,18 +322,18 @@ nav ol.sub li.has-sub > a{font-weight:400}
     <div class="cols">
       <div class="col time">
         <h4>Para o time</h4>
-        <div class="item"><h5>Setup</h5><p>8.675 assinantes (62% da base, os segmentos ao ar livre e em ambiente fechado) · 298 dias de casa · 2,4 treinos por semana · 2 dias sem treinar · metade no anual.</p></div>
+        <div class="item"><h5>Setup</h5><p>8.678<span class="antes">8.675</span> assinantes (62% da base, os segmentos ao ar livre e em ambiente fechado) · 299 dias de casa · 2,4 treinos por semana · 2 dias sem treinar · metade no anual.</p></div>
         <div class="item"><h5>Conflito</h5><p>Valor. É a maior parte da receita, e quem sai desse grupo sai mesmo treinando com frequência.</p></div>
-        <div class="item"><h5>Resolução</h5><p>Para o ativo mensal, o motivo da saída parece ser preço, não falta de uso.</p></div>
+        <div class="item"><h5>Resolução</h5><p>Para o ativo mensal, o motivo da saída parece ser preço, não falta de uso. Entre os de ar livre, 16% abriram chamado em 12 semanas, quase metade por GPS e rota gravada errada: produto também pesa.</p></div>
       </div>
       <div class="col cons">
         <h4>Para o conselho</h4>
-        <div class="item"><h5>Evidência</h5><p>O cupom reduziu a saída do mensal em 5,6 pp e não mudou a do anual. O desafio reduziu 3,4 pp no grupo todo, sem custo. O cupom não compensa: para segurar uma pessoa, gasta-se de R$ 502 a R$ 726 em desconto, mais do que ela rende (R$ 365 a R$ 475).</p></div>
-        <div class="item"><h5>Decisão</h5><dl class="dec"><dt>Gatilho</dt><dd>contato semanal, sem filtro</dd><dt>Ação</dt><dd>push de desafio (grátis) e e-mail de convite para indicar amigos; sem cupom em massa</dd><dt>Hipótese</dt><dd>−3 pp de saída com o desafio, como na campanha; o efeito da indicação, a testar</dd></dl></div>
-        <div class="item"><h5>Limite</h5><p>O reajuste do mensal em 01/03/2026 é um suspeito, não uma causa provada. Os de ar livre respondem mais ao cupom, e os de ambiente fechado, ao desafio.</p></div>
+        <div class="item"><h5>Evidência</h5><p>O cupom reduziu a saída do mensal em 5,4 pp<span class="antes">5,6</span> e não mudou a do anual. O desafio reduziu 3,2 pp<span class="antes">3,4</span> no grupo todo, sem custo. O cupom não compensa: para segurar uma pessoa, gasta-se de R$ 543 a R$ 901<span class="antes">R$ 502 a R$ 726</span> em desconto, mais do que ela rende (R$ 365 a R$ 475).</p></div>
+        <div class="item"><h5>Decisão</h5><dl class="dec"><dt>Gatilho</dt><dd>contato semanal, sem filtro</dd><dt>Ação</dt><dd>push de desafio (grátis) e e-mail de convite para indicar amigos; sem cupom em massa; para os de ar livre, corrigir a gravação do percurso</dd><dt>Hipótese</dt><dd>−3 pp de saída com o desafio, como na campanha; o efeito da indicação, a testar</dd></dl></div>
+        <div class="item"><h5>Limite</h5><p>O reajuste do mensal em 01/03/2026 é um suspeito, não uma causa provada. Os de ar livre respondem mais ao cupom, e os de ambiente fechado, ao desafio. Na revisão, o cupom nos de ambiente fechado deixou de ser significativo (−3,4 pp, margem de −6,8 a +0,1).</p></div>
       </div>
     </div>
-    <div class="base"><span>Valor <b>alto (potencial: R$ 275 mil perdidos em 60 dias)</b></span><span>Risco <b>baixo</b></span><span>Canal <b>push + e-mail</b></span></div>
+    <div class="base"><span>Valor <b>alto (potencial: R$ 268 mil<span class="antes">R$ 275 mil</span> perdidos em 60 dias)</b></span><span>Risco <b>baixo</b></span><span>Canal <b>push + e-mail</b></span></div>
     <div class="frase"><span>Decisão:</span> Ativo regular · Proteger · push de desafio e convite para indicar, sem cupom em massa</div>
   </article>
 </section>
@@ -343,22 +344,22 @@ nav ol.sub li.has-sub > a{font-weight:400}
   <p class="lead" id="hip-lista" data-nav>Cada hipótese segue o formato da Aula 2: afirmação causal, métrica e o resultado que a derruba, definido antes de olhar os dados.</p>
   <div class="tbl"><table>
     <tr><th>Persona</th><th>Hipótese</th><th>Métrica</th><th>Cai se…</th><th>Primeiro teste</th></tr>
-    <tr><td>Esporádico com renovação à vista</td><td>A queda de uso antes da renovação leva o assinante a não renovar</td><td>Saída na janela, por dias sem treino em 31/07</td><td>Quem está há 8+ dias sem treinar sair tanto quanto quem treinou na última semana</td><td><b>Sobreviveu:</b> 63% contra 25%</td></tr>
+    <tr><td>Esporádico com renovação à vista</td><td>A queda de uso antes da renovação leva o assinante a não renovar</td><td>Saída na janela, por dias sem treino em 31/07</td><td>Quem está há 8+ dias sem treinar sair tanto quanto quem treinou na última semana</td><td><b>Sobreviveu:</b> 62% contra 29%<span class="antes">63% contra 25%</span></td></tr>
     <tr><td>Pagante parado</td><td>Pagar sem usar faz o assinante sair quando o app o lembra disso</td><td>Saída de quem recebe mensagem contra o controle</td><td>A saída com mensagem não for maior que a do controle</td><td><b>Em aberto:</b> +8,3 pp, mas pode ser acaso</td></tr>
-    <tr><td>Novato recém-chegado</td><td>Sem hábito no primeiro mês, o novato sai; um desafio cria o hábito</td><td>Saída do novato com desafio contra o controle</td><td>O desafio não reduzir a saída</td><td><b>Sobreviveu:</b> o desafio reduziu a saída em 7,4 pp</td></tr>
-    <tr><td>Ativo regular</td><td>O ativo mensal que sai sai por preço, não por falta de uso</td><td>Efeito do cupom no ativo mensal contra o anual</td><td>O cupom reduzir a saída igualmente nos dois planos</td><td><b>Sobreviveu:</b> o cupom reduziu 5,6 pp no mensal e nada no anual</td></tr>
+    <tr><td>Novato recém-chegado</td><td>Sem hábito no primeiro mês, o novato sai; um desafio cria o hábito</td><td>Saída do novato com desafio contra o controle</td><td>O desafio não reduzir a saída</td><td><b>Sobreviveu:</b> o desafio reduziu a saída em 7,2 pp<span class="antes">7,4</span></td></tr>
+    <tr><td>Ativo regular</td><td>O ativo mensal que sai sai por preço, não por falta de uso</td><td>Efeito do cupom no ativo mensal contra o anual</td><td>O cupom reduzir a saída igualmente nos dois planos</td><td><b>Sobreviveu:</b> o cupom reduziu 5,4 pp<span class="antes">5,6</span> no mensal e nada no anual</td></tr>
   </table></div>
   <h3 id="hip-campanha" data-nav>De onde vem o primeiro teste: a campanha de agosto</h3>
   <p>Em 10/08/2026, a Vitaliza sorteou os pagantes em quatro grupos: desafio, cupom e conteúdo, por push e e-mail, e um controle que não recebeu nada. É o único experimento da base, e a empresa nunca olhou o resultado. Como os grupos foram sorteados, eles são parecidos entre si (conferimos: cada segmento aparece na mesma proporção nos quatro). Então, se um grupo saiu menos que o controle, a diferença vem da mensagem.</p>
   <div class="tbl"><table>
     <tr><th>Segmento</th><th style="text-align:right">Desafio</th><th style="text-align:right">Cupom</th><th style="text-align:right">Conteúdo</th></tr>
-    <tr><td>Ativos ao ar livre</td><td class="n">−2,5 pp</td><td class="n"><b>−6,0 pp</b></td><td class="n">−2,1 pp</td></tr>
-    <tr><td>Ativos em ambiente fechado</td><td class="n"><b>−4,7 pp</b></td><td class="n"><b>−4,2 pp</b></td><td class="n">−0,1 pp</td></tr>
-    <tr><td>Novatos</td><td class="n"><b>−7,4 pp</b></td><td class="n"><b>−7,2 pp</b></td><td class="n">−3,0 pp</td></tr>
-    <tr class="hl"><td><b>Esporádicos</b></td><td class="n">+3,3 pp</td><td class="n">+1,8 pp</td><td class="n">−2,0 pp</td></tr>
+    <tr><td>Ativos ao ar livre</td><td class="n">−2,4 pp<span class="antes">−2,5</span></td><td class="n"><b>−5,6 pp</b><span class="antes">−6,0</span></td><td class="n">−1,8 pp<span class="antes">−2,1</span></td></tr>
+    <tr><td>Ativos em ambiente fechado</td><td class="n"><b>−4,4 pp</b><span class="antes">−4,7</span></td><td class="n">−3,4 pp<span class="antes"><b>−4,2</b></span></td><td class="n">−0,1 pp</td></tr>
+    <tr><td>Novatos</td><td class="n"><b>−7,2 pp</b><span class="antes">−7,4</span></td><td class="n"><b>−7,3 pp</b><span class="antes">−7,2</span></td><td class="n">−3,4 pp<span class="antes">−3,0</span></td></tr>
+    <tr class="hl"><td><b>Esporádicos</b></td><td class="n">+2,6 pp<span class="antes">+3,3</span></td><td class="n">−0,2 pp<span class="antes">+1,8</span></td><td class="n">−2,3 pp<span class="antes">−2,0</span></td></tr>
     <tr><td>Parados</td><td class="n">+9,7 pp</td><td class="n">−0,6 pp</td><td class="n">+17,3 pp</td></tr>
   </table></div>
-  <p style="font-size:14px;color:var(--mute);margin-top:8px">Diferença de saída entre 10/08 e 29/09, em pontos percentuais, contra o controle do mesmo segmento. Negativo = a mensagem reduziu a saída. Em negrito, os resultados que não podem ser explicados por acaso (intervalo de confiança de 95%).</p>
+  <p style="font-size:14px;color:var(--mute);margin-top:8px">Diferença de saída entre 10/08 e 29/09, em pontos percentuais, contra o controle do mesmo segmento. Negativo = a mensagem reduziu a saída. Em negrito, os resultados que não podem ser explicados por acaso (intervalo de confiança de 95%). Riscado, o número da entrega de 15/11: com os segmentos revistos, o cupom nos ativos de ambiente fechado deixou de ser significativo.</p>
   <div class="why"><b>O que isso muda.</b> O grupo de maior risco, os esporádicos, é o único que push e e-mail não movem. Como disse o prof. Fábio na Aula 5, risco alto não basta: o contato precisa mudar o desfecho. Por isso o plano para eles é contato humano, e ele ainda precisa ser testado.</div>
 </section>
 
@@ -368,28 +369,28 @@ nav ol.sub li.has-sub > a{font-weight:400}
   <p class="lead" id="pri-matriz" data-nav>Para decidir onde agir primeiro, cruzamos risco e valor. O risco é a saída de cada grupo, medida na etapa 1. Para o valor, o roteiro pede que o grupo declare o critério, e escolhemos o <b>potencial</b>: quanto a Vitaliza ainda pode ganhar se a pessoa ficar. Na conta entra o que ela paga em 12 meses, já sem a taxa da loja e sem o custo de R$ 4,20 por mês para atendê-la, mais os R$ 118 que custaria trazer alguém no lugar dela.</p>
   <div class="tbl"><table>
     <tr><th>Persona</th><th>Valor</th><th>Risco</th><th>Lugar na matriz</th><th>Prioridade</th><th>Por quê</th></tr>
-    <tr class="hl"><td><b>Esporádico com renovação à vista</b></td><td>alto</td><td>alto</td><td><b>Priorizar</b></td><td><b>imediata</b></td><td>Maior valor perdido em 60 dias (R$ 202 mil) e janela curta: a renovação</td></tr>
+    <tr class="hl"><td><b>Esporádico com renovação à vista</b></td><td>alto</td><td>alto</td><td><b>Priorizar</b></td><td><b>imediata</b></td><td>Maior valor perdido em 60 dias (R$ 214 mil<span class="antes">R$ 202 mil</span>) e janela curta: a renovação</td></tr>
     <tr><td>Pagante parado</td><td>médio</td><td>alto</td><td>Não acordar</td><td>monitoramento</td><td>O contato pode provocar a saída; nenhuma mensagem reduziu</td></tr>
     <tr><td>Novato recém-chegado</td><td>médio</td><td>baixo</td><td>Manter</td><td>monitoramento</td><td>Sai menos que a média, e o desafio, que é grátis, funciona</td></tr>
     <tr><td>Ativo regular</td><td>alto</td><td>baixo</td><td>Proteger</td><td>monitoramento</td><td>Maior parte da receita; o cupom funciona, mas não se paga</td></tr>
   </table></div>
   <div class="grid2" id="pri-descartadas" data-nav>
-    <div class="card"><div class="lbl bad">Alternativa descartada</div><p>Pôr o novato em "A validar", como o professor fez com o novato de um mês. A campanha deu a evidência que faltava: o desafio reduz a saída dele em 7,4 pp.</p></div>
-    <div class="card"><div class="lbl bad">Alternativa descartada</div><p>Cupom para os ativos, que reduz a saída deles. Reter uma pessoa custaria R$ 502 a R$ 726, mais do que ela vale. O desconto iria para quem ficaria de qualquer jeito.</p></div>
+    <div class="card"><div class="lbl bad">Alternativa descartada</div><p>Pôr o novato em "A validar", como o professor fez com o novato de um mês. A campanha deu a evidência que faltava: o desafio reduz a saída dele em 7,2 pp<span class="antes">7,4</span>.</p></div>
+    <div class="card"><div class="lbl bad">Alternativa descartada</div><p>Cupom para os ativos, que reduz a saída deles. Reter uma pessoa custaria R$ 543 a R$ 901<span class="antes">R$ 502 a R$ 726</span>, mais do que ela vale. O desconto iria para quem ficaria de qualquer jeito.</p></div>
   </div>
   <h3 id="pri-orcamento" data-nav>O orçamento do mês</h3>
   <p>Os custos e tetos são os do enunciado: R$ 40 mil por mês, contando os descontos, 1.500 WhatsApps a R$ 0,40 e 300 atendimentos de CS a R$ 18. Para o desconto oferecido pelo CS, contamos o pior caso: todos os atendidos aceitam.</p>
   <div class="tbl"><table>
     <tr><th>Persona</th><th>Ação</th><th style="text-align:right">Contatos por mês</th><th style="text-align:right">Custo no mês</th></tr>
-    <tr><td>Esporádico com renovação à vista</td><td>Ligação do CS entre desligar a renovação e expirar</td><td class="n">226</td><td class="n">R$ 4.068</td></tr>
-    <tr><td>Esporádico com renovação à vista</td><td>Oferta do CS: 1 mês grátis (anual) ou 30% por 3 meses (mensal)</td><td class="n">226</td><td class="n">R$ 6.065</td></tr>
-    <tr><td>Esporádico com renovação à vista</td><td>WhatsApp: renovação ligada e 8+ dias sem treino</td><td class="n">176</td><td class="n">R$ 70</td></tr>
-    <tr><td>Novato recém-chegado</td><td>Push de desafio na primeira semana</td><td class="n">1.664</td><td class="n">R$ 0</td></tr>
-    <tr><td>Ativo regular</td><td>Push de desafio e e-mail de indicação</td><td class="n">8.675</td><td class="n">R$ 87</td></tr>
+    <tr><td>Esporádico com renovação à vista</td><td>Ligação do CS entre desligar a renovação e expirar</td><td class="n">237<span class="antes">226</span></td><td class="n">R$ 4.266<span class="antes">4.068</span></td></tr>
+    <tr><td>Esporádico com renovação à vista</td><td>Oferta do CS: 1 mês grátis (anual) ou 30% por 3 meses (mensal)</td><td class="n">237<span class="antes">226</span></td><td class="n">R$ 6.438<span class="antes">6.065</span></td></tr>
+    <tr><td>Esporádico com renovação à vista</td><td>WhatsApp: renovação ligada e 8+ dias sem treino</td><td class="n">192<span class="antes">176</span></td><td class="n">R$ 77<span class="antes">70</span></td></tr>
+    <tr><td>Novato recém-chegado</td><td>Push de desafio na primeira semana</td><td class="n">1.616<span class="antes">1.664</span></td><td class="n">R$ 0</td></tr>
+    <tr><td>Ativo regular</td><td>Push de desafio e e-mail de indicação</td><td class="n">8.678<span class="antes">8.675</span></td><td class="n">R$ 87</td></tr>
     <tr><td>Pagante parado</td><td>Nenhum contato</td><td class="n">0</td><td class="n">R$ 0</td></tr>
-    <tr class="hl"><td colspan="3"><b>Total</b></td><td class="n"><b>R$ 10.290</b></td></tr>
+    <tr class="hl"><td colspan="3"><b>Total</b></td><td class="n"><b>R$ 10.867</b><span class="antes">10.290</span></td></tr>
   </table></div>
-  <p style="margin-top:14px">O plano usa 226 dos 300 atendimentos de CS, só 176 dos 1.500 WhatsApps e cerca de um quarto da verba. Não gastamos mais porque não encontramos mais gente que precise de contato caro, e o cupom em massa não compensa. O que sobra paga os testes: toda ação nova vai a campo com um grupo controle, para medir se funcionou. O retorno de cada ação será calculado na semana 10, junto com o modelo preditivo.</p>
+  <p style="margin-top:14px">O plano usa 237<span class="antes">226</span> dos 300 atendimentos de CS, só 192<span class="antes">176</span> dos 1.500 WhatsApps e cerca de um quarto da verba. Não gastamos mais porque não encontramos mais gente que precise de contato caro, e o cupom em massa não compensa. O que sobra paga os testes: toda ação nova vai a campo com um grupo controle, para medir se funcionou. O retorno de cada ação será calculado na semana 10, junto com o modelo preditivo.</p>
 </section>
 
 <section id="visualizacoes" class="neg-s">
