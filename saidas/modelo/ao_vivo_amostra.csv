@@ -1,0 +1,108 @@
+user_id,persona,variante,score,texto,tokens_entrada,tokens_saida,custo_usd,segundos,checagens_ok,falhas_checagem,auto_preco_desconto,auto_saude,auto_fugiu,leitura_fugiu,leitura_obs
+u_175d171d,Ativo regular,A,0.568,"PUSH: {primeiro_nome}, sua constância no ar livre está em dia! O desafio do mês começou. Topa entrar?
+ASSUNTO: {primeiro_nome}, o desafio do mês começou
+E-MAIL: Oi, {primeiro_nome}! Corrida, pedal, caminhada: há alguns meses você mantém uma constância que dá gosto de ver. O desafio do mês já começou e tem tudo a ver com o seu ritmo. Abra o app, entre no desafio e bora seguir se movimentando ao ar livre. Topa? Um abraço, Vitaliza",1540,210,0.00518,3.6,True,,,,False,False,
+u_2055ec10,Ativo regular,B,0.6604,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, bora no desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos ao ar livre, seja na corrida, no pedal ou na caminhada, mostra que você está no ritmo. O desafio do mês já começou, e fica ainda melhor com companhia: chame um amigo para treinar junto e entrem os dois. Abra o desafio no app e convide quem você quiser. Topa? Vitaliza",1566,223,0.005362,3.8,True,,,,False,False,
+u_0b37c914,Ativo regular,B,0.5827,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, bora no desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Sua constância nas corridas, pedais e caminhadas ao ar livre é de dar orgulho. O desafio do mês já começou e fica ainda mais animado em dupla: entre agora e convide um amigo para treinar junto com você. Abra o app e topa essa? Vitaliza",1566,198,0.005112,3.7,True,,,,False,False,
+u_8c29ef08,Ativo regular,A,0.672,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia. O desafio do mês começou; topa?
+ASSUNTO: {primeiro_nome}, o desafio do mês chegou
+E-MAIL: Oi, {primeiro_nome}! Sua constância nas corridas, pedaladas e caminhadas ao ar livre é de dar orgulho, e há alguns meses você faz parte da nossa turma. O desafio do mês já começou e é o convite perfeito para manter esse ritmo. Entre agora pelo app e topa essa com a gente? Vitaliza",1537,206,0.005134,3.7,True,,,,False,False,
+u_79e3f5ab,Ativo regular,A,0.5785,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia. O desafio do mês começou; topa?
+ASSUNTO: {primeiro_nome}, topa o desafio do mês?
+E-MAIL: Oi, {primeiro_nome}! Corrida, pedal, caminhada: você mantém um ritmo que dá gosto de ver, e isso merece comemoração. O desafio do mês já começou no app e pode ser a próxima meta do seu ritmo ao ar livre. Abra o desafio e entre agora, é rapidinho. Bora? Equipe Vitaliza",1537,210,0.005174,3.8,True,,,,False,False,
+u_c3e901a3,Ativo regular,B,0.5534,"PUSH: {primeiro_nome}, o desafio do mês chegou! Chama um amigo e entrem juntos?
+ASSUNTO: {primeiro_nome}, topa o desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos de força, funcional e yoga já é de quem leva a sério há alguns meses com a gente. O desafio do mês está aberto, e fica ainda mais divertido com companhia: chame um amigo para treinar junto e entrem os dois. Toque no botão e participe pelo app. Bora? Vitaliza",1588,209,0.005266,4.0,True,,,,False,False,
+u_6636dfe1,Ativo regular,A,0.662,"PUSH: {primeiro_nome}, sua constância no ar livre está em dia. O desafio do mês começou; topa entrar?
+ASSUNTO: {primeiro_nome}, o desafio do mês começou
+E-MAIL: Oi, {primeiro_nome}! Quem curte treinar ao ar livre, seja correndo, pedalando ou caminhando, merece um desafio à altura. Sua constância nesses meses com a gente mostra que você tem ritmo. O desafio do mês já está aberto no app, e a gente adoraria ver você nele. Topa entrar? É só abrir o app e tocar em ""Entrar no desafio"". Vitaliza",1537,229,0.005364,3.2,True,,,,False,False,
+u_01fb9724,Ativo regular,B,0.6274,"PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começa agora. Topa entrar com um amigo?
+ASSUNTO: {primeiro_nome}, topa o desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos ao ar livre é de dar orgulho, seja na corrida, no pedal ou na caminhada. O desafio do mês já começou, e fica ainda mais animado em dupla: chame um amigo para treinar junto e entrem juntos. Abra o app e participe do desafio. Bora? Com carinho, Vitaliza",1563,222,0.005346,2.9,True,,,,False,False,
+u_3bb1653a,Ativo regular,A,0.686,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia! O desafio do mês começa agora; topa?
+ASSUNTO: {primeiro_nome}, o desafio do mês chegou
+E-MAIL: Oi, {primeiro_nome}! Seus treinos ao ar livre, seja na corrida, no pedal ou na caminhada, mostram uma constância que dá gosto de ver. O desafio do mês já está aberto no app e combina com o seu ritmo. Que tal entrar nessa e fazer parte? É só abrir o desafio e participar. Topa? Vitaliza",1537,213,0.005204,2.9,True,,,,False,False,
+u_1cecfac8,Ativo regular,A,0.5877,"PUSH: {primeiro_nome}, sua constância está em dia. O desafio do mês começou; topa entrar?
+ASSUNTO: {primeiro_nome}, topa o desafio do mês?
+E-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra que constância é com você mesmo. Seja na força, no funcional ou no yoga, o desafio do mês é a chance de manter esse ritmo com a galera da Vitaliza. Abra o app e entre no desafio agora. Topa? Um abraço, Vitaliza",1538,200,0.005076,3.0,True,,,,False,False,
+u_2306f22d,Ativo regular,B,0.5913,"PUSH: {primeiro_nome}, sua constância está em dia! O desafio do mês começa agora. Topa entrar com um amigo?
+ASSUNTO: {primeiro_nome}, topa o desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos ao ar livre, seja na corrida, no pedal ou na caminhada, merece ser celebrada. O desafio do mês já começou, e fica ainda mais divertido com companhia. Chame um amigo para treinar junto e entrem no desafio pelo app. Bora? Um abraço, Vitaliza",1563,217,0.005296,2.8,True,,,,False,False,
+u_524e815d,Ativo regular,B,0.6198,"PUSH: {primeiro_nome}, sua constância está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, desafio do mês com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que constância é com você mesmo, seja na força, no funcional ou no yoga. O desafio do mês já começou e fica mais divertido em dupla: convide um amigo para treinar junto e entrem nele juntos. Bora? Abra o app e toque em Desafio do mês. Vitaliza",1567,210,0.005234,2.9,True,,,,False,False,
+u_b549fcde,Ativo regular,B,0.5853,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, bora no desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que constância se constrói na rua, seja na corrida, no pedal ou na caminhada. O desafio do mês já começou e fica ainda melhor em dupla: convide um amigo para treinar junto e entrem os dois. Abra o app e participe. Topa? Vitaliza",1566,210,0.005232,2.9,True,,,,False,False,
+u_50781203,Ativo regular,B,0.5799,"PUSH: {primeiro_nome}, o desafio do mês chegou! Chama um amigo e topem juntos?
+ASSUNTO: {primeiro_nome}, o desafio é melhor em dupla
+E-MAIL: Oi, {primeiro_nome}! Sua constância nos treinos ao ar livre, seja na corrida, no pedal ou na caminhada, mostra que você leva a rotina a sério. O desafio do mês já começou, e fica ainda mais divertido com companhia. Que tal chamar um amigo para treinar junto? Abra o desafio no app e entre agora. Topa? Um abraço, Vitaliza",1587,222,0.005394,3.2,True,,,,False,False,
+u_f688ca5c,Ativo regular,B,0.5694,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, bora no desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Há quase um ano com a gente, você mostra que constância se constrói passo a passo, seja na corrida, no pedal ou na caminhada. O desafio do mês já começou e fica ainda melhor com companhia: chame um amigo para treinar junto e entrem os dois. Abra o desafio no app e convide quem curte se movimentar ao ar livre. Topa? Um abraço, Vitaliza",1566,237,0.005502,3.0,True,,,,False,False,
+u_ee55dab4,Ativo regular,B,0.6283,"PUSH: {primeiro_nome}, seu ritmo ao ar livre está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, desafio do mês com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mantém uma constância de dar orgulho, seja na corrida, no pedal ou na caminhada. O desafio do mês já começou, e fica ainda mais divertido com companhia: chame um amigo para treinar junto e entrem nessa. Abra o desafio no app e topa o convite! Vitaliza",1566,219,0.005322,3.2,True,,,,False,False,
+u_4653bffe,Ativo regular,B,0.5879,"PUSH: {primeiro_nome}, seu ritmo ao ar livre está em dia! Topa o desafio do mês com um amigo?
+ASSUNTO: {primeiro_nome}, bora no desafio com um amigo?
+E-MAIL: Oi, {primeiro_nome}! Há alguns meses com a gente, você mostra que constância se constrói passo a passo, seja na corrida, no pedal ou na caminhada. O desafio do mês já está aberto, e fica ainda mais divertido com companhia: convide um amigo para treinar junto e entrem os dois. Topa? Abra o app e participe do desafio. Vitaliza",1566,223,0.005362,3.2,True,,,,False,False,
+u_2d475cf6,Ativo regular,A,0.5866,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia! O desafio do mês começou; topa entrar?
+ASSUNTO: {primeiro_nome}, o desafio do mês chegou
+E-MAIL: Oi, {primeiro_nome}! Corrida, pedal, caminhada: sua constância ao ar livre mostra que você leva o treino a sério, e a gente adora ver isso. O desafio do mês já começou no app e tem tudo a ver com o seu ritmo. Que tal entrar hoje e seguir se movimentando com a gente? É só abrir o app e tocar em ""Desafio do mês"". Topa? Um abraço, Vitaliza",1540,239,0.00547,3.0,True,,,,False,False,
+u_de55ddb2,Ativo regular,B,0.6618,"PUSH: {primeiro_nome}, o desafio do mês começou! Chama um amigo e topa treinar junto?
+ASSUNTO: {primeiro_nome}, o desafio do mês é com amigo
+E-MAIL: Oi, {primeiro_nome}! Sua constância ao ar livre, seja na corrida, no pedal ou na caminhada, mostra que você sabe como manter o ritmo. O desafio do mês já começou, e o convite é para entrar nele com um amigo e treinar junto. Abra o app, toque no desafio e chame quem você quiser. Topa? Vitaliza",1563,210,0.005226,2.7,True,,,,False,False,
+u_22dde479,Ativo regular,A,0.56,"PUSH: {primeiro_nome}, sua constância ao ar livre está em dia. O desafio do mês começou; topa?
+ASSUNTO: {primeiro_nome}, o desafio do mês começou
+E-MAIL: Oi, {primeiro_nome}! Corrida, pedal ou caminhada: sua constância ao ar livre mostra que você está num ótimo ritmo. O desafio do mês já está aberto no app e combina com o seu jeito de treinar. Topa entrar? É só abrir o desafio e participar. Bora com a gente! Vitaliza",1540,199,0.00507,2.5,True,,,,False,False,
+u_98f80ce4,Esporádico com renovação à vista,B,0.6785,"Oi, {primeiro_nome}! Que tal um treino leve ao ar livre de 20 minutos esta semana? Separamos um para você voltar no seu ritmo, pode ser caminhada, pedal ou corrida. Toque aqui: {link_treino} 
+Vitaliza",1512,100,0.004024,2.2,True,,,,False,False,
+u_49ea94e4,Esporádico com renovação à vista,A,0.6573,"Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treino ao ar livre, com corrida, pedal ou caminhada do seu jeito? Separamos o primeiro treino para você começar no seu ritmo: {link_treino} Vitaliza",1525,98,0.00403,1.8,True,,,,False,False,
+u_25fcfe15,Esporádico com renovação à vista,A,0.6757,"Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treino ao ar livre? Corrida, pedal ou caminhada, no seu ritmo. Separamos o primeiro treino para você começar esta semana: {link_treino} Vitaliza",1526,97,0.004022,1.8,True,,,,False,False,
+u_64c6160b,Esporádico com renovação à vista,B,0.7043,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um de ambiente fechado para você retomar no seu ritmo, sem pressa: {link_treino}
+
+Vitaliza",1515,82,0.00385,1.8,True,,,,False,False,
+u_45dadd00,Esporádico com renovação à vista,B,0.5099,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada. Separamos um treino para você voltar no seu ritmo: {link_treino} Vitaliza",1518,94,0.003976,1.9,True,,,,False,False,
+u_4f6565ce,Esporádico com renovação à vista,B,0.6455,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um treino leve de 20 minutos esta semana? Separamos um de força ou funcional para você voltar no seu ritmo: {link_treino} Vitaliza",1514,85,0.003878,1.8,True,,,,False,False,
+u_1b36c6c1,Esporádico com renovação à vista,A,0.7206,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto ao ar livre? Corrida, pedal ou caminhada, você escolhe. Separamos um treino para começar no seu ritmo: {link_treino} Vitaliza",1525,95,0.004,1.9,True,,,,False,False,
+u_2a826f8d,Esporádico com renovação à vista,B,0.675,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada. Separamos um para você voltar no seu ritmo: {link_treino} Vitaliza",1512,92,0.003944,1.7,True,,,,False,False,
+u_a070e150,Esporádico com renovação à vista,B,0.629,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um treino leve de 20 minutos esta semana? Separamos um para você voltar no seu ritmo, em ambiente fechado: {link_treino} Vitaliza",1514,87,0.003898,1.7,True,,,,False,False,
+u_315fda55,Esporádico com renovação à vista,A,0.5399,"Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treino em ambiente fechado, com força, funcional ou yoga do jeito que você curte? Já separamos o primeiro treino para você começar no seu ritmo: {link_treino} Vitaliza",1525,100,0.00405,1.9,True,,,,False,False,
+u_3319186a,Esporádico com renovação à vista,A,0.4752,"Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treinos ao ar livre? Corrida, pedal ou caminhada, você escolhe. Separamos o primeiro treino para você começar no seu ritmo: {link_treino} Vitaliza",1528,99,0.004046,1.7,True,,,,False,False,
+u_84f290bf,Esporádico com renovação à vista,A,0.5899,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas de treinos ao ar livre? Corrida, pedal ou caminhada, no seu ritmo. Separamos o primeiro treino: {link_treino} Vitaliza",1525,101,0.00406,2.1,True,,,,False,False,
+u_940237d2,Esporádico com renovação à vista,A,0.4536,"Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas de treino em ambiente fechado, com força, funcional ou yoga? Separamos o primeiro treino para você começar no seu ritmo: {link_treino} Vitaliza",1527,102,0.004074,2.1,True,,,,False,False,
+u_76da0474,Esporádico com renovação à vista,B,0.5078,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um para você voltar no seu ritmo, daqueles de ambiente fechado que você curte. Toque aqui: {link_treino} Vitaliza",1539,91,0.003988,1.8,True,,,,False,False,
+u_4b50cd95,Esporádico com renovação à vista,B,0.4809,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos esta semana? Separamos um de força, funcional ou yoga para você voltar no seu ritmo: {link_treino}
+
+Vitaliza",1535,79,0.00386,1.7,True,,,,False,False,
+u_1f84da02,Esporádico com renovação à vista,A,0.7092,"Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas de treinos ao ar livre? Corrida, pedal ou caminhada, no seu ritmo. Separamos o primeiro treino para você começar esta semana: {link_treino} Vitaliza",1525,98,0.00403,1.8,True,,,,False,False,
+u_d1f1cd6c,Esporádico com renovação à vista,B,0.5878,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada. Separamos um para você voltar no seu ritmo: {link_treino} — Vitaliza",1518,93,0.003966,2.1,True,,,,False,False,
+u_33af5fd2,Esporádico com renovação à vista,B,0.4936,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos um treino para você: {link_treino} Vitaliza",1518,92,0.003956,1.8,True,,,,False,False,
+u_de237850,Esporádico com renovação à vista,A,0.5133,"Oi, {primeiro_nome}! Que tal um desafio curto de duas semanas com treinos em ambiente fechado, como força, funcional ou yoga? Separamos o primeiro treino para você começar no seu ritmo: {link_treino}
+
+Vitaliza",1548,93,0.004026,2.1,True,,,,False,False,
+u_4c3192fe,Esporádico com renovação à vista,B,0.5463,"Oi, {primeiro_nome}! Que tal um treino leve de 20 minutos ao ar livre esta semana? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos um treino para você: {link_treino} Vitaliza",1518,92,0.003956,2.1,True,,,,False,False,
+u_443f49aa,Novato recém-chegado,A,0.5613,"{primeiro_nome}, que tal um desafio de 2 semanas ao ar livre para pegar o ritmo? O primeiro treino já está separado.",1430,54,0.0034,2.0,True,,,,False,False,
+u_c3280180,Novato recém-chegado,B,0.6163,"{primeiro_nome}, bem-vindo! Que tal um desafio de 1 semana ao ar livre? Três treinos curtos já te esperam.",1428,54,0.003396,1.6,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_02f9b0ca,Novato recém-chegado,B,0.6332,"{primeiro_nome}, bem-vindo! Que tal um desafio de 1 semana ao ar livre? São 3 treinos curtos, o primeiro já está pronto.",1449,62,0.003518,1.8,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_a5a21496,Novato recém-chegado,A,0.6043,"{primeiro_nome}, bem-vindo(a)! Que tal um desafio de 2 semanas ao ar livre? O primeiro treino já está separado.",1430,56,0.00342,1.7,True,,,,False,False,
+u_9f7748ca,Novato recém-chegado,A,0.6336,"{primeiro_nome}, que tal um desafio de 2 semanas ao ar livre? Seu primeiro treino já está separado!",1430,47,0.00333,1.8,True,,,,False,False,
+u_2b5a7f7a,Novato recém-chegado,B,0.5761,"{primeiro_nome}, bem-vindo! Que tal um desafio de uma semana com 3 treinos curtos ao ar livre? Bora começar?",1428,55,0.003406,2.1,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_77f71535,Novato recém-chegado,A,0.6013,"{primeiro_nome}, que tal um desafio de 2 semanas ao ar livre para pegar o ritmo? Seu primeiro treino já está separado.",1430,56,0.00342,1.5,True,,,,False,False,
+u_f22b8f6c,Novato recém-chegado,B,0.5668,"{primeiro_nome}, bem-vindo! Que tal um desafio de 3 treinos curtos ao ar livre? Toque e comece.",1431,51,0.003372,1.6,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_fdc783be,Novato recém-chegado,B,0.5968,"{primeiro_nome}, que tal um desafio de 1 semana com 3 treinos curtos? O primeiro já está separado para você!",1427,48,0.003334,1.4,True,,,,False,False,
+u_3449320b,Novato recém-chegado,B,0.6042,"{primeiro_nome}, bem-vindo! Topa 3 treinos curtos ao ar livre em uma semana? Toque e comece.",1428,50,0.003356,2.6,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_04870750,Novato recém-chegado,B,0.6454,"{primeiro_nome}, bem-vindo! Desafio de 1 semana: 3 treinos curtos ao ar livre. Topa começar?",1428,52,0.003376,1.9,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_fffb2296,Novato recém-chegado,A,0.6033,"{primeiro_nome}, que tal um desafio de 2 semanas ao ar livre para pegar o ritmo? O primeiro treino já está separado.",1451,54,0.003442,1.4,True,,,,False,False,
+u_2905ad94,Novato recém-chegado,A,0.6848,"{primeiro_nome}, bem-vindo(a)! Que tal um desafio de 2 semanas de treino ao ar livre? Toque e comece.",1430,54,0.0034,1.4,True,,,,False,False,
+u_9607b5f5,Novato recém-chegado,A,0.5677,"{primeiro_nome}, que tal um desafio de 2 semanas ao ar livre? Seu primeiro treino já está separado!",1430,47,0.00333,1.3,True,,,,False,False,
+u_9eaf854e,Novato recém-chegado,A,0.594,"{primeiro_nome}, que tal um desafio de 2 semanas de treino ao ar livre? Seu primeiro treino já está separado!",1430,50,0.00336,1.3,True,,,,False,False,
+u_e77fc1fb,Novato recém-chegado,A,0.5841,"{primeiro_nome}, bem-vindo! Que tal um desafio de 2 semanas de treino em ambiente fechado? O primeiro já está separado.",1429,56,0.003418,1.5,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_01911fa7,Novato recém-chegado,B,0.6516,"{primeiro_nome}, bem-vindo(a)! Que tal um desafio com 3 treinos curtos ao ar livre? Toque e comece.",1428,54,0.003396,1.5,True,,,,False,False,
+u_50c4af61,Novato recém-chegado,A,0.5818,"{primeiro_nome}, bem-vindo(a)! Que tal um desafio de 2 semanas de treino em ambiente fechado? O primeiro já está separado.",1429,59,0.003448,1.6,False,Tamanho: 122 caracteres (limite 120),,,False,False,
+u_8165b686,Novato recém-chegado,B,0.5517,"{primeiro_nome}, bem-vindo! Que tal um desafio de uma semana com 3 treinos curtos ao ar livre? Já está separado!",1428,55,0.003406,2.0,True,,,,False,False,"presume o gênero (bem-vindo, sem o (a))"
+u_f94dc405,Novato recém-chegado,B,0.5852,"{primeiro_nome}, bem-vindo(a)! Desafio de uma semana: 3 treinos curtos ao ar livre. Topa começar?",1428,54,0.003396,1.4,True,,,,False,False,

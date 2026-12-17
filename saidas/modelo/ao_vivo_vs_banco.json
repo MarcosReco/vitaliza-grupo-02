@@ -1,0 +1,41 @@
+{
+  "amostra": 60,
+  "geradas": 60,
+  "erros": 0,
+  "modelo": "anthropic/claude-sonnet-5.5",
+  "semente": 42,
+  "tokens_entrada_medio": 1503.7,
+  "tokens_saida_medio": 120.7,
+  "custo_por_mensagem_usd_cobrado": 0.004215,
+  "custo_por_mensagem_usd_tabela": 0.004215,
+  "mensagens_mes": 677,
+  "ao_vivo_custo_mes_usd": 2.8534,
+  "banco_custo_unico_usd": 0.7472,
+  "jev_custo_por_escolha_usd": 5.4e-05,
+  "banco_custo_mes_usd": 0.0362,
+  "auto_fugiu": 0,
+  "auto_preco_desconto": 0,
+  "auto_saude": 0,
+  "reprovadas_na_checagem": 1,
+  "por_persona": {
+    "Ativo regular": {
+      "n": 20,
+      "auto_fugiu": 0,
+      "reprovadas_na_checagem": 0
+    },
+    "Esporádico com renovação à vista": {
+      "n": 20,
+      "auto_fugiu": 0,
+      "reprovadas_na_checagem": 0
+    },
+    "Novato recém-chegado": {
+      "n": 20,
+      "auto_fugiu": 0,
+      "reprovadas_na_checagem": 1
+    }
+  },
+  "custo_do_teste_usd": 0.253,
+  "leitura_fugiu": 0,
+  "leitura_presume_genero": 8,
+  "obs": "Checagem refeita em 17/12/2026 depois de corrigir um falso positivo: 'separado' casava com o termo proibido 'parado'. Leitura humana das 60: nenhuma prometeu preço ou desconto nem citou dado de saúde."
+}

@@ -118,6 +118,79 @@ O texto gerado ao vivo **não** é enviado ao cliente: serve para comparar com a
 perfil que o banco ainda não tem. Só vai ao cliente o que passou pela revisão humana. Cada geração fica registrada
 em `saidas/modelo/mensagens_geradas.jsonl`, com `origem: geracao_ao_vivo`.
 
+## Geração ao vivo × banco revisado: como escolhemos
+
+Pedido do professor Cesar (Tecnologia), por e-mail, em 17/12/2026: manter as duas versões no repositório, registrar o
+processo de escolha e pôr números na comparação. As duas versões estão no código: a geração ao vivo em `src/genai.py`
+(passo 5 do app) e o banco revisado com o Jev em `saidas/modelo/banco_mensagens.json` e `src/jev_escolha.py`
+(passo 4). A comparação está em `src/compara_ao_vivo_vs_banco.py`.
+
+**Como chegamos aqui**
+
+| Data | O que aconteceu | Commit |
+| :-- | :-- | :-- |
+| 12/12/2026 | Primeira versão: o app escrevia uma mensagem na hora para cada assinante, com o prompt montado com o segmento, o score e as variáveis dele | `1c55ced` |
+| 15/12/2026 | Comparação de 5 modelos de IA generativa, com checagens automáticas e nota cega de dois avaliadores; o Sonnet 5.5 fica | `5725fa0` |
+| 15/12/2026 | Mudança para o banco: a IA escreve os textos uma vez, o grupo revisa, e o Jev escolhe o texto de cada assinante | `a0bd012` |
+| 15/12/2026 | A geração ao vivo volta como passo 5 do app, ao lado da escolha do Jev, para comparar e cobrir perfil novo | `e72193a` |
+| 17/12/2026 | Esta comparação com números | este PR |
+
+**Custo.** Medido em 60 mensagens geradas ao vivo com o Claude Sonnet 5.5: em média
+1504 tokens de entrada e 121 de saída. Pela tabela da OpenRouter
+(US$ 2 por milhão de entrada e US$ 10 por milhão de saída), isso dá US$ 0.0042 por mensagem, o mesmo valor que a
+OpenRouter cobrou. O volume vem da planilha de ROI (`saidas/roi_board_deck.xlsx`): 176 WhatsApps e 501 pushes e
+e-mails por mês, 677 mensagens.
+
+| | Ao vivo | Banco revisado + Jev |
+| :-- | --: | --: |
+| Custo para montar | — | US$ 0.75 uma vez (78 textos escritos, 45 aprovados) |
+| Custo por mensagem | US$ 0.0042 | US$ 0.00005 (escolha do Jev) |
+| Custo por mês (677 mensagens) | US$ 2.85 | US$ 0.04 |
+| Custo em 12 meses | US$ 34.24 | US$ 1.18 |
+
+O banco se paga em cerca de 8 dias de envio. Nos dois casos o custo de IA é pequeno perto do resto do ROI; a
+diferença que pesa é a revisão humana, descrita abaixo.
+
+**Fugas do briefing.** O professor pediu para contar as mensagens que prometem preço ou desconto ou citam dado de
+saúde. A amostra tem 60 assinantes reais do Caminho B, 20 por persona, sorteados com semente fixa
+(42), cada um com a variante A ou B sorteada.
+
+| | Ao vivo (amostra de 60) | Banco |
+| :-- | --: | --: |
+| Prometeu preço ou desconto | 0 | 0 por construção |
+| Citou dado de saúde | 0 | 0 por construção |
+| Fora do formato do canal (tamanho, link, assinatura) | 1 (um push de novato com 122 caracteres, limite 120) | 0: o que reprova não entra |
+| Presume o gênero ("bem-vindo!") | 8 de 20 novatos | só o que o grupo aprovou |
+
+As fugas foram contadas de dois jeitos: por uma lista de termos de preço, desconto e saúde e pela leitura de cada
+um dos 60 textos (colunas `auto_*` e `leitura_*` em `saidas/modelo/ao_vivo_amostra.csv`). Nenhum dos dois achou
+fuga. O resultado é zero porque o prompt já proíbe esses temas e só passa os dados que o briefing permite: com esse
+prompt, o risco da geração ao vivo não está no conteúdo, mas em não ter ninguém olhando antes do envio. Na amostra
+isso apareceu uma vez no formato (um push 2 caracteres acima do limite) e oito vezes no tom ("bem-vindo!" para
+quem pode ser mulher), coisas que a revisão humana do banco pega e o envio automático não.
+
+A leitura também achou um erro na própria checagem: a palavra "separado" casava com o termo proibido "parado", e
+10 pushes de novato foram reprovados à toa. A regra foi corrigida em `src/genai.py` (`\bparad[oa]s?\b`); nenhuma
+mensagem do banco tinha sido reprovada por isso.
+
+**As duas mensagens para os mesmos assinantes** (variante A; o esporádico é o cliente (a) do Board Deck)
+
+| Assinante | Banco + Jev | Ao vivo |
+| :-- | :-- | :-- |
+| `u_0055bddd` · Esporádico · score 0,80 · ao ar livre · há quase um ano | m03 (Jev, 75%)<br>Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas de treino ao ar livre? Separamos o primeiro treino, no seu ritmo: {link_treino} Vitaliza 💚 (Para sair da lista, responda "sair".) | Oi, {primeiro_nome}! Há quase um ano com a gente, que tal um desafio curto de duas semanas de treinos ao ar livre? Pode ser corrida, pedal ou caminhada, no seu ritmo. Separamos o primeiro treino para você: {link_treino} Vitaliza |
+| `u_443f49aa` · Novato · score 0,56 · ao ar livre · chegou há pouco | m31 (Jev, 100%)<br>{primeiro_nome}, bora um desafio ao ar livre? Topa uma corrida, pedal ou caminhada hoje? | {primeiro_nome}, que tal um desafio de 2 semanas ao ar livre para pegar o ritmo? O primeiro treino já está separado. |
+| `u_175d171d` · Ativo · score 0,57 · ao ar livre · há alguns meses | m55 (Jev, 91%)<br>PUSH: {primeiro_nome}, o desafio do mês começou e tem tudo a ver com seu treino ao ar livre. Topa entrar?<br>ASSUNTO: {primeiro_nome}, o desafio do mês começou<br>E-MAIL: Oi, {primeiro_nome}! Sua constância nesses meses com a gente é de dar orgulho. O desafio do mês já está aberto no app e combina com quem curte treinar ao ar livre, seja corrida, pedal ou caminhada. Que tal entrar nos próximos dias? É só abrir o desafio no app e começar. Bora? Um abraço, Vitaliza. | PUSH: {primeiro_nome}, sua constância no ar livre está em dia! O desafio do mês começou. Topa entrar?<br>ASSUNTO: {primeiro_nome}, o desafio do mês começou<br>E-MAIL: Oi, {primeiro_nome}! Corrida, pedal, caminhada: há alguns meses você mantém uma constância que dá gosto de ver. O desafio do mês já começou e tem tudo a ver com o seu ritmo. Abra o app, entre no desafio e bora seguir se movimentando ao ar livre. Topa? Um abraço, Vitaliza |
+
+**O que se ganha e o que se perde.** A geração ao vivo escreve um texto único para cada pessoa, mas, com o briefing
+limitando os dados que o texto pode usar (primeiro nome, tipo de treino e tempo de casa), ela usa as mesmas
+informações que a chave do banco. Por isso as duas mensagens ficam parecidas, e a personalização extra é pequena.
+O banco perde a variação de texto e só cobre as combinações que foram escritas e aprovadas (hoje, 45 textos para 66
+combinações, 21 delas servidas pelo vizinho mais próximo). Em troca, ganha revisão humana antes de qualquer envio,
+custo menor e um texto previsível, que o grupo sabe o que promete.
+
+**Decisão.** O banco revisado com o Jev fica como a versão que envia. A geração ao vivo fica no app (passo 5) para
+comparar e para escrever o rascunho de um perfil que o banco ainda não cobre, que entra no banco depois da revisão.
+
 ## Modelo encapsulado (API)
 
 `src/api_modelo.py`, uma FastAPI local, como no exemplo da Aula 9:

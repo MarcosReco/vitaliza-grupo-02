@@ -119,7 +119,7 @@ Escreva a mensagem."""
 
 
 PROIBIDOS = [r"\bscore\b", r"\brisco\b", r"probabilidade", r"\bmodelo\b", r"algoritmo", r"previs", r"cancel",
-             r"esporádic", r"parad[oa]\b", r"persona", r"segmento", r"\bchurn\b", r"\d+\s*dias?\b",
+             r"esporádic", r"\bparad[oa]s?\b", r"persona", r"segmento", r"\bchurn\b", r"\d+\s*dias?\b",
              r"emagre", r"\bpeso\b", r"última chance", r"só hoje"]
 SEM_OFERTA = [r"desconto", r"cupom", r"grátis", r"gratuit", r"\d+\s*%", r"r\$", r"preç", r"renova", r"cobran", r"plano anual", r"plano mensal"]
 
