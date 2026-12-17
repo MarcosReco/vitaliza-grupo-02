@@ -8,3 +8,4 @@ criar_ambiente_log.txt
 .env*
 docs/*.parquet
 publicar_github_log.txt
+rodar_app_log.txt

@@ -33,6 +33,17 @@ arquivos localmente.
 - `decisoes.md`: registro de toda decisão de limpeza, com motivo, critério e linhas afetadas.
 - `.gitignore`: o que fica fora do repositório (dados, `.env`, ambiente virtual, caches).
 
+## Rodar o app no seu computador (Windows)
+
+1. Baixe o projeto: no GitHub, **Code → Download ZIP**, e descompacte (ou `git clone`, se usar o Git).
+2. Copie os arquivos do case (data room da Vitaliza) para `dados\brutos\`.
+3. Dê dois cliques em **`rodar_app.bat`**.
+
+Na primeira vez ele instala o ambiente e prepara os dados, o que leva alguns minutos; depois abre o app direto.
+Se faltar o Python, o `.bat` abre a página de download (versão 3.12 ou mais nova, com "Add python.exe to PATH").
+A chave da OpenRouter é opcional: sem ela, a mensagem sai pela regra por chave e só a geração ao vivo fica
+desligada. Com ela, crie um arquivo `.env` na pasta com a linha `OPENROUTER_API_KEY=sua-chave`.
+
 ## Artefato 2 · Tecnologia
 
 - **Modelo de churn:** `notebooks/06_modelo_churn.ipynb` e `docs/06_Modelo de churn.md` (métricas em `saidas/modelo/metricas.md`).

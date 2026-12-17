@@ -41,6 +41,9 @@ saida.reset_index().to_csv(vm.BASE_APP, index=False)
 
 vm.base_30set.cache_clear()
 b = vm.base_30set()
-ref = pd.read_csv(PROC / "scores_30set.csv").set_index("user_id")
-igual = np.allclose(b["score"], ref.loc[b.index, "score_m2"]) and (b["acao"] == ref.loc[b.index, "acao"]).all()
-print(f"gravado {vm.BASE_APP.relative_to(vm.RAIZ)} | score e ação iguais aos do notebook 06: {igual}")
+if (PROC / "scores_30set.csv").exists():  # só existe depois de rodar o notebook 06
+    ref = pd.read_csv(PROC / "scores_30set.csv").set_index("user_id")
+    igual = np.allclose(b["score"], ref.loc[b.index, "score_m2"]) and (b["acao"] == ref.loc[b.index, "acao"]).all()
+    print(f"gravado {vm.BASE_APP.relative_to(vm.RAIZ)} | score e ação iguais aos do notebook 06: {igual}")
+else:
+    print(f"gravado {vm.BASE_APP.relative_to(vm.RAIZ)} | {len(b):,} assinantes pontuados (sem o notebook 06 para comparar)")
