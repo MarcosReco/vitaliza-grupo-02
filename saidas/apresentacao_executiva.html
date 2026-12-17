@@ -154,7 +154,7 @@ table.mod td{padding:.38em .65em}
     <ul class="pts">
       <li><b>O código decide o que é regra:</b> persona, caminho, canal, plano e variante do teste A/B filtram as candidatas. O Jev só escolhe entre elas.</li>
       <li><b>Jev indeciso</b> (confiança abaixo de 60%): vale a regra por chave, o texto aprovado mais próximo do perfil. O app mostra quem decidiu.</li>
-      <li><b>Geração ao vivo:</b> um botão chama a IA com o prompt montado na hora (segmento, score, corte e variáveis do assinante); US$ 0,004 e 2 s por texto. Serve para comparar e cobrir perfil novo; só vai ao cliente o que passou pela revisão humana.</li>
+      <li><b>Geração ao vivo × banco:</b> um botão chama a IA com o prompt montado na hora (segmento, score, corte e variáveis). Em 60 testes: US$ 2,85 por mês contra US$ 0,05 do banco; nenhuma prometeu preço ou desconto, mas 9 saíram do formato ou do tom sem revisão. Por isso, ao cliente só vai o banco.</li>
       <li><b>Modelo encapsulado:</b> API FastAPI (<code>/prever</code>, <code>/cliente/{id}</code>) que o app e o CRM podem chamar.</li>
     </ul>
   </div>
