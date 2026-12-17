@@ -11,15 +11,14 @@ quebrar nenhuma regra do briefing?
 
 ## Como abrir
 
-1. Uma vez, com o ambiente pronto (`criar_ambiente.bat`), gere a base do app:
-   `.venv\Scripts\python src\prepara_base_app.py`. O script grava `dados/processados/base_app_30set.csv` e
-   confere que o score e a ação são iguais aos do notebook 06.
+1. **App:** dois cliques em `rodar_app.bat`. Na primeira vez ele cria o ambiente e gera a base do app
+   (`dados/processados/base_app_30set.csv`, por `src/prepara_base_app.py`) a partir de `dados/brutos/`; depois abre
+   o navegador direto.
 2. A chave da OpenRouter fica no `.env` da raiz, como `OPENROUTER_API_KEY` (nunca no git).
    Sem a chave, ou se a OpenRouter recusar a chamada (limite de gastos, falta de crédito ou de conexão), o passo 4
    continua funcionando: decide a regra por chave, o texto aprovado mais próximo do perfil, e o app avisa o motivo.
    Só a geração ao vivo do passo 5 depende da chave.
-3. **App:** dois cliques em `abrir_app.bat`, que abre o navegador.
-4. **API do modelo:** dois cliques em `abrir_api.bat`, que abre a documentação em http://127.0.0.1:8000/docs.
+3. **API do modelo:** dois cliques em `abrir_api.bat`, que abre a documentação em http://127.0.0.1:8000/docs.
 
 ## O que o app faz
 

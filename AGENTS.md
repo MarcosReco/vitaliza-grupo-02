@@ -33,4 +33,3 @@ Computador: Windows. Rode os comandos na pasta do projeto.
   - Se o PowerShell bloquear o script, rode uma vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 - Abrir o JupyterLab (com o ambiente ativado): `jupyter lab`
 - Recriar o ambiente do zero: `py -m venv .venv` e depois `.venv\Scripts\python -m pip install -r requirements.txt`
-- Testar o ambiente: `python src\teste_ambiente.py`

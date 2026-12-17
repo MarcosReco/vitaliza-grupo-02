@@ -47,6 +47,5 @@ desligada. Com ela, crie um arquivo `.env` na pasta com a linha `OPENROUTER_API_
 ## Artefato 2 · Tecnologia
 
 - **Modelo de churn:** `notebooks/06_modelo_churn.ipynb` e `docs/06_Modelo de churn.md` (métricas em `saidas/modelo/metricas.md`).
-- **App de retenção** (modelo de churn + banco de mensagens escolhidas pelo Jev): dois cliques em `abrir_app.bat`. Como funciona: `docs/07_App de retencao.md`.
+- **App de retenção** (modelo de churn + banco de mensagens escolhidas pelo Jev): dois cliques em `rodar_app.bat` (ver acima). Como funciona: `docs/07_App de retencao.md`.
 - **Modelo encapsulado (API local):** dois cliques em `abrir_api.bat` (rotas `/saude` e `/prever`).
-- Antes da primeira vez: `.venv\Scripts\python src\prepara_base_app.py` e a chave `OPENROUTER_API_KEY` no `.env`.
