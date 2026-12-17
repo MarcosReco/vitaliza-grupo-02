@@ -166,6 +166,26 @@ def conferir(texto: str, b: dict) -> list[tuple[str, bool]]:
     return itens
 
 
+def motivo_falha(status: int | None, corpo: str = "") -> str:
+    """Traduz uma falha da OpenRouter numa frase curta, sem expor chave nem link da conta."""
+    c = corpo.lower()
+    if status is None:
+        return "sem conexão com a OpenRouter"
+    if status == 401:
+        return "a chave da OpenRouter é inválida"
+    if status in (402, 403) and ("limit" in c or "credit" in c):
+        return "a chave da OpenRouter atingiu o limite de gastos"
+    if status == 402:
+        return "a conta da OpenRouter está sem crédito"
+    if status == 429:
+        return "a OpenRouter limitou o número de chamadas; tente em alguns segundos"
+    return f"a OpenRouter respondeu {status}"
+
+
+class FalhaIA(RuntimeError):
+    """Falha ao chamar a OpenRouter, com o motivo já em português."""
+
+
 # Modelos que raciocinam muito antes de responder precisam de mais tokens (o raciocínio conta no limite).
 MAX_TOKENS = {"deepseek/deepseek-v4-pro": 3000}
 
@@ -173,13 +193,16 @@ MAX_TOKENS = {"deepseek/deepseek-v4-pro": 3000}
 def gerar(mensagens: list[dict], modelo: str = PADRAO) -> dict:
     chave = os.getenv("OPENROUTER_API_KEY")
     if not chave:
-        raise RuntimeError("Falta OPENROUTER_API_KEY no .env da raiz do projeto.")
+        raise FalhaIA("falta a chave OPENROUTER_API_KEY no .env da raiz do projeto")
     t0 = time.time()
-    r = httpx.post(URL, timeout=180, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - retencao"},
-                   json={"model": modelo, "messages": mensagens, "temperature": 0.7, "max_tokens": MAX_TOKENS.get(modelo, 800),
-                         "reasoning": {"effort": "low", "exclude": True}, "usage": {"include": True}})
+    try:
+        r = httpx.post(URL, timeout=180, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - retencao"},
+                       json={"model": modelo, "messages": mensagens, "temperature": 0.7, "max_tokens": MAX_TOKENS.get(modelo, 800),
+                             "reasoning": {"effort": "low", "exclude": True}, "usage": {"include": True}})
+    except httpx.HTTPError:
+        raise FalhaIA(motivo_falha(None)) from None
     if r.status_code != 200:
-        raise RuntimeError(f"OpenRouter respondeu {r.status_code}: {r.text[:300]}")
+        raise FalhaIA(motivo_falha(r.status_code, r.text))
     j = r.json()
     u = j.get("usage", {})
     escolha = j["choices"][0]

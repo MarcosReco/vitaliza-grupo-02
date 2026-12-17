@@ -15,6 +15,9 @@ quebrar nenhuma regra do briefing?
    `.venv\Scripts\python src\prepara_base_app.py`. O script grava `dados/processados/base_app_30set.csv` e
    confere que o score e a ação são iguais aos do notebook 06.
 2. A chave da OpenRouter fica no `.env` da raiz, como `OPENROUTER_API_KEY` (nunca no git).
+   Sem a chave, ou se a OpenRouter recusar a chamada (limite de gastos, falta de crédito ou de conexão), o passo 4
+   continua funcionando: decide a regra por chave, o texto aprovado mais próximo do perfil, e o app avisa o motivo.
+   Só a geração ao vivo do passo 5 depende da chave.
 3. **App:** dois cliques em `abrir_app.bat`, que abre o navegador.
 4. **API do modelo:** dois cliques em `abrir_api.bat`, que abre a documentação em http://127.0.0.1:8000/docs.
 
