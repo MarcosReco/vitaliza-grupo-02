@@ -214,8 +214,6 @@ def _(botao, briefing, cliente, genai, jev, mo, variante):
                                         "acima do corte da persona e renovação ligada."), kind="neutral"))
     elif not jev.tem_banco():
         _avisos.append(mo.callout(mo.md("Falta o banco de mensagens: rode `src/gera_banco.py`."), kind="danger"))
-    elif not genai.tem_chave():
-        _avisos.append(mo.callout(mo.md("Falta a chave `OPENROUTER_API_KEY` no `.env` da raiz do projeto."), kind="danger"))
     _expl = mo.md("O texto não é escrito na hora. Uma IA generativa escreveu, uma única vez, um **banco de mensagens** a partir "
                   "deste briefing; só entrou o que passou nas checagens, e o banco é revisado por pessoas. Para cada assinante, "
                   "o **código** aplica as regras (persona, ação, variante, plano) e o **Jev**, um modelo de decisão, escolhe "
@@ -226,8 +224,8 @@ def _(botao, briefing, cliente, genai, jev, mo, variante):
 
 
 @app.cell(hide_code=True)
-def _(AUTO, LOG, botao, briefing, cliente, datetime, genai, jev, json, mo, variante):
-    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not jev.tem_banco() or not genai.tem_chave())
+def _(AUTO, LOG, botao, briefing, cliente, datetime, jev, json, mo, variante):
+    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not jev.tem_banco())
     mo.stop(not (botao.value or AUTO), mo.md("_Clique no botão para o Jev escolher a mensagem deste assinante no banco._"))
     with mo.status.spinner(title="O Jev está escolhendo..."):
         try:
@@ -272,6 +270,7 @@ def _(briefing, cliente, erro, escolha, genai, jev, json, mensagens, mo):
         mo.md(f"**Entrou no Jev:** persona **{cliente['persona']}** · score **{cliente['score']:.2f}** ".replace(".", ",") +
               f"(corte {cliente['corte']:.2f})".replace(".", ",") + f" · ação **{cliente['acao']}** · "
               f"treino **{escolha['contexto']['tipo_treino']}** · tempo de casa **{escolha['contexto']['tempo_casa']}**"),
+        mo.callout(mo.md(escolha["aviso"]), kind="warn") if escolha.get("aviso") else mo.md(""),
         mo.md(f"**Canal:** {_canal}" + (f" · **Variante:** {escolha['variante']}" if escolha["variante"] else "") +
               f" · **{escolha['n_candidatos']} candidatas** no banco depois das regras"),
         _bolha,
@@ -299,14 +298,14 @@ def _(genai, mo):
 
 @app.cell(hide_code=True)
 def _(botao_ia, briefing, cliente, genai, mo, modelo_ia):
-    _bloqueado = cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not genai.tem_chave()
+    _bloqueado = cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro"
     mo.vstack([
         mo.md("## 5 · Geração ao vivo pela IA generativa"),
         mo.md("O mesmo prompt que escreveu o banco, montado agora com os dados **deste** assinante: persona e segmento, "
               "score e corte do modelo, ação, tipo de treino, tempo de casa e tempo sem treinar, mais o briefing de 7 campos. "
               "Serve para comparar com a mensagem escolhida pelo Jev e para cobrir um perfil que o banco ainda não tem. "
               "O texto gerado aqui **não** é enviado: só o que passou pela revisão humana vai para o banco."),
-        mo.md("_Sem mensagem para este assinante (parado, abaixo do corte, fora da janela ou sem chave)._") if _bloqueado
+        mo.md("_Sem mensagem para este assinante (parado, abaixo do corte ou fora da janela)._") if _bloqueado
         else mo.hstack([modelo_ia, botao_ia], justify="start"),
     ])
     return
@@ -314,7 +313,7 @@ def _(botao_ia, briefing, cliente, genai, mo, modelo_ia):
 
 @app.cell(hide_code=True)
 def _(LOG, botao_ia, briefing, cliente, datetime, genai, json, mensagens, mo, modelo_ia):
-    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro" or not genai.tem_chave())
+    mo.stop(cliente["persona"] == "Pagante parado" or briefing["tipo"] == "outro")
     mo.stop(not botao_ia.value, mo.md("_Clique no botão para a IA escrever uma mensagem para este assinante._"))
     with mo.status.spinner(title="A IA está escrevendo..."):
         try:
@@ -322,7 +321,8 @@ def _(LOG, botao_ia, briefing, cliente, datetime, genai, json, mensagens, mo, mo
             _erro = None
         except Exception as e:  # noqa: BLE001
             _g, _erro = None, str(e)
-    mo.stop(_erro is not None, mo.callout(mo.md(f"Erro ao chamar a IA: {_erro}"), kind="danger"))
+    mo.stop(_erro is not None, mo.callout(mo.md(f"**A IA generativa não respondeu:** {_erro}. A mensagem do passo 4 continua "
+                                                "valendo: ela vem do banco aprovado e não depende desta chamada."), kind="warn"))
     _chk = genai.conferir(_g["texto"], briefing)
     with open(LOG, "a", encoding="utf-8") as _f:
         _f.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "origem": "geracao_ao_vivo",

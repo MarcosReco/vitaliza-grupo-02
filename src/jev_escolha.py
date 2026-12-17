@@ -102,20 +102,28 @@ def escolher(c: dict, variante: str = "A") -> dict:
     if len(cands) == 1:
         return {**base, "mensagem": cands[0], "quem_decidiu": "regra (um único candidato)", "confianca": None}
 
+    def sem_jev(motivo: str) -> dict:
+        # O Jev não respondeu: vale a regra por chave, o texto aprovado mais próximo do perfil.
+        return {**base, "mensagem": regra, "quem_decidiu": "regra por chave (Jev indisponível)", "confianca": None,
+                "aviso": f"O Jev não respondeu ({motivo}). Decidiu a regra por chave: o texto aprovado mais próximo do perfil."}
+
     chave = os.getenv("OPENROUTER_API_KEY")
     if not chave:
-        raise RuntimeError("Falta OPENROUTER_API_KEY no .env da raiz do projeto.")
+        return sem_jev("falta a chave OPENROUTER_API_KEY no .env")
     pergunta = {"melhor": {"type": "choice", "instructions": INSTRUCOES, "criteria": {m["id"]: m["texto"] for m in cands}}}
     t0 = time.perf_counter()
-    r = httpx.post(URL, timeout=60, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - Jev"},
-                   json={"model": MODELO, "state": base["estado"], "questions": pergunta})
+    try:
+        r = httpx.post(URL, timeout=60, headers={"Authorization": f"Bearer {chave}", "X-Title": "Vitaliza Grupo 2 - Jev"},
+                       json={"model": MODELO, "state": base["estado"], "questions": pergunta})
+    except httpx.HTTPError:
+        return sem_jev(genai.motivo_falha(None))
     ms = round((time.perf_counter() - t0) * 1000)
     if r.status_code != 200:
-        raise RuntimeError(f"Jev respondeu {r.status_code}: {r.text[:300]}")
+        return sem_jev(genai.motivo_falha(r.status_code, r.text))
     j = r.json()
-    a = j["answers"]["melhor"]
+    a = j.get("answers", {}).get("melhor", {})
     if a.get("type") != "choice":
-        raise RuntimeError(f"Jev recusou a pergunta: {json.dumps(a)[:300]}")
+        return sem_jev("o Jev recusou a pergunta")
     por_id = {m["id"]: m for m in cands}
     conf = a["confidence"]
     if conf >= CONF_MIN:
