@@ -2,7 +2,7 @@
 
 Registro da terceira etapa da trilha de tecnologia. O código, com as saídas e os gráficos, está em
 [`notebooks/03_segmentacao.ipynb`](../notebooks/03_segmentacao.ipynb); o resumo dos perfis, em
-[`saidas/perfis.md`](../saidas/perfis.md); as decisões, no [`decisoes.md`](../decisoes.md). O
+[`saidas/perfis.md`](../saidas/perfis.md); as decisões, no [registro de decisões](../README.md#apêndice--registro-de-decisões). O
 trabalho foi feito no branch `cluster-v1` e entra na `main` por pull request.
 
 > **Revisto em 12/12/2026, após a correção do professor.** Os 833 sem treino viraram Parados por regra, minutos por treino saiu e o k-means rodou só em quem treinou (k = 4). Os esporádicos passaram a 38% das saídas (eram 37%) e 54% de saída entre quem podia sair (eram 52%). Ver [`docs/05_Revisao pos-devolutiva.md`](05_Revisao%20pos-devolutiva.md).

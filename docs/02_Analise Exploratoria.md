@@ -2,7 +2,7 @@
 
 Registro da segunda etapa da trilha de tecnologia. O código, com as saídas e os gráficos, está em
 [`notebooks/02_analise_exploratoria.ipynb`](../notebooks/02_analise_exploratoria.ipynb); as
-decisões pontuais estão no [`decisoes.md`](../decisoes.md).
+decisões pontuais estão no [registro de decisões](../README.md#apêndice--registro-de-decisões).
 
 > **Revisto em 12/12/2026, após a correção do professor.** O limiar de 8 dias foi refeito em três janelas e virou a faixa de 8 a 10 dias. Ver [`docs/05_Revisao pos-devolutiva.md`](05_Revisao%20pos-devolutiva.md).
 

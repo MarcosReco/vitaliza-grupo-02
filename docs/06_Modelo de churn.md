@@ -3,7 +3,7 @@
 Registro da sexta etapa, a primeira do Artefato 2 na trilha de tecnologia. O código, com as saídas e os
 gráficos, está em [`notebooks/06_modelo_churn.ipynb`](../notebooks/06_modelo_churn.ipynb). As tabelas estão em
 `dados/processados/scores_30set.csv` e `saidas/modelo/`, e cada número tem a célula de origem em
-[`saidas/modelo/metricas.md`](../saidas/modelo/metricas.md). As decisões estão no [`decisoes.md`](../decisoes.md).
+[`saidas/modelo/metricas.md`](../saidas/modelo/metricas.md). As decisões estão no [registro de decisões](../README.md#apêndice--registro-de-decisões).
 O trabalho foi feito no branch `modelo-v1`.
 
 **Pergunta:** dá para apontar, com informação de hoje, quem vai sair nos próximos 60 dias, a tempo de agir?

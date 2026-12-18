@@ -16,7 +16,7 @@ quem sai, por quê e em quem vale a pena agir. Enunciado e dicionário de dados 
 - Antes de uma tarefa com mais de um passo, apresente o plano e espere a aprovação.
 - Código em notebooks/ ou src/; resultados em saidas/; tabelas intermediárias em dados/processados/.
 - Mostre os números intermediários: linhas antes e depois de cada filtro e de cada junção.
-- Toda decisão de limpeza (corrigir, remover ou marcar) vai para decisoes.md, com motivo,
+- Toda decisão de limpeza (corrigir, remover ou marcar) vai para o registro de decisões, no apêndice do README.md, com motivo,
   critério e quantidade de linhas afetadas.
 - Quando o significado de uma coluna não estiver claro, consulte o dicionário e diga o que
   não encontrou, em vez de supor.

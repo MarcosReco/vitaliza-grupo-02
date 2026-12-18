@@ -3,7 +3,7 @@
 Registro da quarta etapa, a primeira da trilha de negócios. O código, com as saídas e os gráficos,
 está em [`notebooks/04_personas.ipynb`](../notebooks/04_personas.ipynb); as tabelas, em
 `dados/processados/personas_31jul.csv` e `saidas/personas/`; as decisões, no
-[`decisoes.md`](../decisoes.md). O trabalho foi feito no branch `personas-v1` e entra na `main` por
+[registro de decisões](../README.md#apêndice--registro-de-decisões). O trabalho foi feito no branch `personas-v1` e entra na `main` por
 pull request.
 
 > **Revisto em 12/12/2026, após a correção do professor.** As personas foram refeitas com os segmentos

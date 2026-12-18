@@ -31,7 +31,7 @@ CORTE_INICIO = pd.Timestamp("2026-10-01")  # tudo deve ser anterior a 01/10/2026
 
 
 def contas_de_teste() -> set:
-    """Critério único das contas de teste: e-mail da própria empresa (decisoes.md)."""
+    """Critério único das contas de teste: e-mail da própria empresa (registro de decisões, no README.md)."""
     u = pd.read_csv(BRUTOS / "usuarios.csv", dtype=str, keep_default_na=False)
     teste = set(u.loc[u["email"].str.endswith("@vitaliza.com.br"), "user_id"])
     print(f"[teste] contas com e-mail @vitaliza.com.br: {len(teste):,}")
