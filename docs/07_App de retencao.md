@@ -104,7 +104,7 @@ não importa muito, e aí a regra decide.
 **Comparação dos modelos que escrevem o banco** (`src/compara_modelos.py`, 15/12/2026): Haiku 5.5, Gemini 3.8
 Flash e GPT-5.6 Terra passaram em 100% das checagens; Sonnet 5.5 em 93%; DeepSeek V4 Pro foi descartado. Com as notas
 cegas do Rogerio e do Marcos, nenhum modelo passou na regra (média ≥ 4), e o Sonnet continua escrevendo o banco
-(`decisoes.md`); para trocar, basta rodar `gera_banco.py --modelo` com outro.
+(registro de decisões, no apêndice do `README.md`); para trocar, basta rodar `gera_banco.py --modelo` com outro.
 
 
 ### Geração ao vivo (passo 5 do app)

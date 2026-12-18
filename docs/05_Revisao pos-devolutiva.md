@@ -3,7 +3,7 @@
 Registro do que mudamos depois da correção da entrega parcial (semana 5). O código, com as saídas e os
 gráficos, está em [`notebooks/05_revisao_pos_devolutiva.ipynb`](../notebooks/05_revisao_pos_devolutiva.ipynb);
 o perfil revisto, em [`saidas/perfis_v2.md`](../saidas/perfis_v2.md); as decisões, no
-[`decisoes.md`](../decisoes.md). O trabalho foi feito no branch `devolutiva-tecnologia`.
+[registro de decisões](../README.md#apêndice--registro-de-decisões). O trabalho foi feito no branch `devolutiva-tecnologia`.
 
 **O que não mudamos:** o notebook `03_segmentacao.ipynb`, o `segmentos_31jul.csv` e o `perfis.md` ficam como foram
 entregues. As tabelas novas têm o sufixo `_v2` ou a data de 30/09, e a página mostra o número antigo ao lado do
